@@ -141,7 +141,7 @@ FDHDDAQWriter::FDHDDAQWriter(fhicl::ParameterSet const& p)
   , fMaxFileSizeBytes{p.get<uint64_t>("MaxFileSizeMB", 0) * 1024 * 1024}
   , fTriggerType{p.get<uint64_t>("TriggerType", 1)}
   , fDAQEthHeaderVersion{p.get<unsigned int>("DAQEthHeaderVersion", 0)}
-  , fWIBEthHeaderVersion{p.get<unsigned int>("WIBEthHeaderVersion", 0)}
+  , fWIBEthHeaderVersion{p.get<unsigned int>("WIBEthHeaderVersion", 5)}
 {}
 
 // SourceIDs only need to be unique, so they count up from 1 in (crate, slot, stream) order.
@@ -269,8 +269,9 @@ std::unique_ptr<dunedaq::daqdataformats::Fragment> FDHDDAQWriter::makeFragment(
     frame.header.link_valid = 3;
     frame.header.wib_sync = 1;
     frame.header.femb_sync = 3;
-    frame.header.ready = 1;
     frame.header.version = fWIBEthHeaderVersion;
+    /* As in ProtoDUNE-HD data: streams 0-3 and 64-67 of a WIB carry channel 0-7. */
+    frame.header.channel = ((stream.stream >> 6) << 2) | (stream.stream & 0x3);
   }
 
   return std::make_unique<dunedaq::daqdataformats::Fragment>(frames.data(), nFrames * sizeof(WIBEthFrame));
