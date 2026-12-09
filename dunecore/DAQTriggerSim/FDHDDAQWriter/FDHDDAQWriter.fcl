@@ -13,7 +13,7 @@ FDHDdaqwriter:
   MaxFileSizeMB:         0                 # start a new file once this much is written; 0: one file per run
   TriggerType:           1                 # trigger_type bits of the TriggerRecordHeader
   DAQEthHeaderVersion:   0                 # version field of each frame's DAQEthHeader
-  WIBEthHeaderVersion:   0                 # version field of each frame's WIBEthHeader
+  WIBEthHeaderVersion:   5                 # version field of each frame's WIBEthHeader (5 in ProtoDUNE-HD data)
 }
 
 FDHDWIBEthBinaryWriter:
