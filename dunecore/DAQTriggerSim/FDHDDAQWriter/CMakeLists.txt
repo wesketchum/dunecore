@@ -1,5 +1,7 @@
 include_directories("${dunedaqdataformats_DIR}/../../../include")
 include_directories("${dunedetdataformats_DIR}/../../../include")
+include_directories("${nlohmann_json_DIR}/../../../include")
+include_directories("${HighFive_DIR}/../../../include")
 
 art_make(MODULE_LIBRARIES
                         lardataobj::RawData
@@ -13,6 +15,7 @@ art_make(MODULE_LIBRARIES
 			HDF5::HDF5
                         dunecore::ChannelMap_FDHDChannelMapService_service
                         dunecore::ChannelMap_TPCChannelMapService_service
+                        dunecore::dunedaqhdf5utils3
                         BASENAME_ONLY
 )
 

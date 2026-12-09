@@ -1,13 +1,19 @@
 BEGIN_PROLOG
 
+# Writes raw::RawDigits to a DUNE-DAQ HDF5 raw data file: one TriggerRecord per event,
+# one WIBEth fragment per electronics stream.  Needs services.TPCChannelMapService
+# (fdhdwibethchannelmap in FDHDChannelMapService.fcl).
+# The simulated 500 ns samples are written as 512 ns WIBEth samples without resampling.
 FDHDdaqwriter:
 {
-  module_type:                 "FDHDDAQWriter"
-  filename:                    "FDHDrawsim.hdf5"
-  rawdigitlabel:               "tpcrawdecoder:daq"
-  operational_environment:     "FDHD"
-  CollectionPedestalOffset:    900    # to be added to all collection-plane ADC values
-  InductionPedestalOffset:     2000   # to be added to all induction-plane ADC values
+  module_type:           "FDHDDAQWriter"
+  rawdigitlabel:         "tpcrawdecoder:daq"
+  FileNamePrefix:        "fdhdsim_raw"     # files are <prefix>_run<6 digits>_<4-digit file index>.hdf5
+  ApplicationName:       "FDHDDAQWriter"   # stored in the file's application_name attribute
+  MaxFileSizeMB:         0                 # start a new file once this much is written; 0: one file per run
+  TriggerType:           1                 # trigger_type bits of the TriggerRecordHeader
+  DAQEthHeaderVersion:   0                 # version field of each frame's DAQEthHeader
+  WIBEthHeaderVersion:   0                 # version field of each frame's WIBEthHeader
 }
 
 FDHDWIBEthBinaryWriter:
