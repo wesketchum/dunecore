@@ -1,0 +1,33 @@
+# Write the raw digits of a dune10kt 1x2x6 detsim file to a DUNE-DAQ HDF5 raw data file.
+# The input must hold raw digits: make it with detsim_dune10kt_1x2x6_notpcsigproc.fcl
+# (the standard detsim keeps only signal-processed wires).
+#
+#   lar -c fdhddaqwriter_dune10kt_1x2x6.fcl -s detsim.root --no-output
+
+#include "services_dune.fcl"
+#include "FDHDChannelMapService.fcl"
+#include "FDHDDAQWriter.fcl"
+
+process_name: DAQWriter
+
+services:
+{
+  message:              @local::dune_message_services_prod
+  TPCChannelMapService: @local::fdhdwibethchannelmap
+}
+
+source:
+{
+  module_type: RootInput
+  maxEvents:   -1
+}
+
+physics:
+{
+  analyzers:
+  {
+    fdhdhdf5writer: @local::FDHDdaqwriter
+  }
+  ana:       [ fdhdhdf5writer ]
+  end_paths: [ ana ]
+}
