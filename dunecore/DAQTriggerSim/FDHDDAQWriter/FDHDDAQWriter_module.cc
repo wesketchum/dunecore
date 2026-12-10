@@ -73,12 +73,24 @@ namespace {
 
   // One electronics stream: the unit that fills a WIBEth frame and gets its own SourceID.
   struct Stream {
-    uint32_t source_id = 0;
     unsigned int crate = 0;
     unsigned int slot = 0;
     unsigned int stream = 0;
     std::array<uint32_t, kChannelsPerStream> offline_channel{};
     size_t nMapped = 0; // how many of the 64 stream channels the input digits cover
+  };
+
+  using StreamKey_t = std::tuple<unsigned int, unsigned int, unsigned int>; // crate, slot, stream
+
+  // A trigger record being collected.  Consecutive art events with the same run and event
+  // number each add the streams of their digits, so that a detector too large to simulate in
+  // one job can be given in pieces.
+  struct PendingRecord {
+    uint32_t run = 0;
+    uint32_t event = 0;
+    size_t nFrames = 0;
+    uint64_t window_begin = 0;
+    std::map<StreamKey_t, std::unique_ptr<dunedaq::daqdataformats::Fragment>> fragments;
   };
 
   uint64_t now_in_daq_clock_ticks()
@@ -103,11 +115,11 @@ public:
   FDHDDAQWriter& operator=(FDHDDAQWriter&&) = delete;
 
   void analyze(art::Event const& e) override;
-  void endRun(art::Run const& run) override;
   void endJob() override;
 
 private:
-  void buildStreams(std::vector<raw::RawDigit> const& digits);
+  std::vector<Stream> buildStreams(std::vector<raw::RawDigit> const& digits) const;
+  void writeRecord();
   void openFile(uint32_t run);
   void closeFile();
   std::unique_ptr<dunedaq::daqdataformats::Fragment> makeFragment(
@@ -128,7 +140,8 @@ private:
   std::unique_ptr<dunedaq::hdf5libs::HDF5RawDataFile> fFile;
   uint32_t fFileRun = 0;
   size_t fFileIndex = 0;
-  std::vector<Stream> fStreams;
+  std::map<StreamKey_t, uint32_t> fSourceIDs;
+  std::unique_ptr<PendingRecord> fPending;
   bool fWarnedClamp = false;
   bool fWarnedDropped = false;
 };
@@ -144,12 +157,11 @@ FDHDDAQWriter::FDHDDAQWriter(fhicl::ParameterSet const& p)
   , fWIBEthHeaderVersion{p.get<unsigned int>("WIBEthHeaderVersion", 5)}
 {}
 
-// SourceIDs only need to be unique, so they count up from 1 in (crate, slot, stream) order.
-void FDHDDAQWriter::buildStreams(std::vector<raw::RawDigit> const& digits)
+std::vector<Stream> FDHDDAQWriter::buildStreams(std::vector<raw::RawDigit> const& digits) const
 {
   art::ServiceHandle<dune::TPCChannelMapService> channelMap;
 
-  std::map<std::tuple<unsigned int, unsigned int, unsigned int>, Stream> streams;
+  std::map<StreamKey_t, Stream> streams;
   for (auto const& digit : digits) {
     auto info = channelMap->GetChanInfoFromOfflChan(digit.Channel());
     if (!info.valid) {
@@ -168,24 +180,24 @@ void FDHDDAQWriter::buildStreams(std::vector<raw::RawDigit> const& digits)
     ++s.nMapped;
   }
 
-  fStreams.clear();
+  std::vector<Stream> complete;
   size_t nIncomplete = 0;
-  for (auto& [key, s] : streams) {
+  for (auto const& [key, s] : streams) {
     if (s.nMapped != kChannelsPerStream) {
       ++nIncomplete;
       continue;
     }
-    s.source_id = fStreams.size() + 1;
-    fStreams.push_back(s);
+    complete.push_back(s);
   }
   if (nIncomplete > 0) {
     mf::LogWarning("FDHDDAQWriter")
       << nIncomplete << " electronics streams have digits for only some of their " << kChannelsPerStream
       << " channels and are not written";
   }
-  if (fStreams.empty()) {
+  if (complete.empty()) {
     throw cet::exception("FDHDDAQWriter") << "No complete electronics stream in " << fRawDigitLabel;
   }
+  return complete;
 }
 
 void FDHDDAQWriter::openFile(uint32_t run)
@@ -195,13 +207,13 @@ void FDHDDAQWriter::openFile(uint32_t run)
        << fFileIndex << ".hdf5";
 
   dunedaq::hdf5libs::hdf5rawdatafile::SrcIDGeoIDMap geo_id_map;
-  for (auto const& s : fStreams) {
+  for (auto const& [key, source_id] : fSourceIDs) {
     dunedaq::hdf5libs::hdf5rawdatafile::GeoID geo_id;
     geo_id.det_id = static_cast<int>(dunedaq::detdataformats::DetID::Subdetector::kHD_TPC);
-    geo_id.crate_id = s.crate;
-    geo_id.slot_id = s.slot;
-    geo_id.stream_id = s.stream;
-    geo_id_map.push_back({s.source_id, geo_id});
+    geo_id.crate_id = std::get<0>(key);
+    geo_id.slot_id = std::get<1>(key);
+    geo_id.stream_id = std::get<2>(key);
+    geo_id_map.push_back({source_id, geo_id});
   }
 
   // default layout parameters: TriggerRecord<6 digits>.<4 digits>/RawData/<SourceID>_<type>
@@ -211,7 +223,7 @@ void FDHDDAQWriter::openFile(uint32_t run)
   fFile = std::make_unique<dunedaq::hdf5libs::HDF5RawDataFile>(
     name.str(), run, fFileIndex, fApplicationName, layout, geo_id_map, ".writing", HighFive::File::Truncate);
   fFileRun = run;
-  mf::LogInfo("FDHDDAQWriter") << "Opened " << name.str() << " with " << fStreams.size() << " WIBEth streams";
+  mf::LogInfo("FDHDDAQWriter") << "Opened " << name.str() << " with " << fSourceIDs.size() << " WIBEth streams";
 }
 
 void FDHDDAQWriter::closeFile()
@@ -232,9 +244,7 @@ std::unique_ptr<dunedaq::daqdataformats::Fragment> FDHDDAQWriter::makeFragment(
   const size_t nSamples = nFrames * kSamplesPerFrame;
   std::vector<short> adcs;
   for (size_t chan = 0; chan < kChannelsPerStream; ++chan) {
-    auto found = digit_index.find(stream.offline_channel[chan]);
-    if (found == digit_index.end()) return nullptr;
-    auto const& digit = digits[found->second];
+    auto const& digit = digits[digit_index.at(stream.offline_channel[chan])];
     adcs.resize(digit.Samples());
     raw::Uncompress(digit.ADCs(), adcs, static_cast<int>(digit.GetPedestal() + 0.5), digit.Compression());
     for (size_t sample = 0; sample < nSamples; ++sample) {
@@ -308,53 +318,90 @@ void FDHDDAQWriter::analyze(art::Event const& e)
     fWarnedDropped = true;
   }
 
+  if (fPending && (fPending->run != e.run() || fPending->event != e.event())) {
+    writeRecord();
+  }
+  if (!fPending) {
+    fPending = std::make_unique<PendingRecord>();
+    fPending->run = e.run();
+    fPending->event = e.event();
+    fPending->nFrames = nFrames;
+    fPending->window_begin = now_in_daq_clock_ticks();
+  }
+  else if (fPending->nFrames != nFrames) {
+    throw cet::exception("FDHDDAQWriter")
+      << "Event " << e.event() << " has digits of " << nFrames << " and of " << fPending->nFrames << " frames";
+  }
+
+  const uint64_t window_begin = fPending->window_begin;
+  for (auto const& stream : buildStreams(digits)) {
+    auto fragment = makeFragment(stream, digits, digit_index, nFrames, window_begin);
+    fragment->set_trigger_number(e.event());
+    fragment->set_trigger_timestamp(window_begin);
+    fragment->set_window_begin(window_begin);
+    fragment->set_window_end(window_begin + nFrames * kClockTicksPerFrame);
+    fragment->set_run_number(e.run());
+    fragment->set_detector_id(static_cast<uint16_t>(dunedaq::detdataformats::DetID::Subdetector::kHD_TPC));
+    fragment->set_type(FragmentType::kWIBEth);
+    fragment->set_sequence_number(0);
+    const StreamKey_t key{stream.crate, stream.slot, stream.stream};
+    if (!fPending->fragments.emplace(key, std::move(fragment)).second) {
+      throw cet::exception("FDHDDAQWriter")
+        << "Event " << e.event() << " has crate " << stream.crate << " slot " << stream.slot << " stream "
+        << stream.stream << " more than once";
+    }
+  }
+}
+
+void FDHDDAQWriter::writeRecord()
+{
+  using namespace dunedaq::daqdataformats;
+
+  const auto pending = std::move(fPending);
+
   // A DAQ file holds one run and a fixed set of sources.
-  if (fFile && fFileRun != e.run()) {
+  if (fFile && fFileRun != pending->run) {
     closeFile();
     fFileIndex = 0;
   }
   if (!fFile) {
-    if (fStreams.empty()) buildStreams(digits);
-    openFile(e.run());
+    // SourceIDs only need to be unique, so they count up from 1 in (crate, slot, stream) order.
+    if (fSourceIDs.empty()) {
+      uint32_t source_id = 0;
+      for (auto const& entry : pending->fragments) {
+        ++source_id;
+        fSourceIDs[entry.first] = source_id;
+      }
+    }
+    openFile(pending->run);
   }
 
-  const uint64_t window_begin = now_in_daq_clock_ticks();
-  const uint64_t window_end = window_begin + nFrames * kClockTicksPerFrame;
-  const uint64_t trigger_timestamp = window_begin;
-  const uint16_t det_id = static_cast<uint16_t>(dunedaq::detdataformats::DetID::Subdetector::kHD_TPC);
-
+  const uint64_t window_end = pending->window_begin + pending->nFrames * kClockTicksPerFrame;
   std::vector<std::unique_ptr<Fragment>> fragments;
   std::vector<ComponentRequest> requests;
-  size_t nMissing = 0;
-  for (auto const& stream : fStreams) {
-    auto fragment = makeFragment(stream, digits, digit_index, nFrames, window_begin);
-    if (!fragment) {
-      ++nMissing;
+  size_t nUnknown = 0;
+  for (auto& [key, fragment] : pending->fragments) {
+    auto found = fSourceIDs.find(key);
+    if (found == fSourceIDs.end()) {
+      ++nUnknown;
       continue;
     }
-    const SourceID source_id(SourceID::Subsystem::kDetectorReadout, stream.source_id);
-    fragment->set_trigger_number(e.event());
-    fragment->set_trigger_timestamp(trigger_timestamp);
-    fragment->set_window_begin(window_begin);
-    fragment->set_window_end(window_end);
-    fragment->set_run_number(e.run());
+    const SourceID source_id(SourceID::Subsystem::kDetectorReadout, found->second);
     fragment->set_element_id(source_id);
-    fragment->set_detector_id(det_id);
-    fragment->set_type(FragmentType::kWIBEth);
-    fragment->set_sequence_number(0);
-    requests.emplace_back(source_id, window_begin, window_end);
+    requests.emplace_back(source_id, pending->window_begin, window_end);
     fragments.push_back(std::move(fragment));
   }
-  if (nMissing > 0) {
+  if (nUnknown > 0 || fragments.size() != fSourceIDs.size()) {
     mf::LogWarning("FDHDDAQWriter")
-      << "Event " << e.event() << ": " << nMissing
-      << " streams present when the file was opened have no digits and are not written";
+      << "Event " << pending->event << " is written with " << fragments.size() << " of the "
+      << fSourceIDs.size() << " streams of the first record; " << nUnknown
+      << " streams not in the first record are dropped";
   }
 
   TriggerRecordHeader header(requests);
-  header.set_trigger_number(e.event());
-  header.set_trigger_timestamp(trigger_timestamp);
-  header.set_run_number(e.run());
+  header.set_trigger_number(pending->event);
+  header.set_trigger_timestamp(pending->window_begin);
+  header.set_run_number(pending->run);
   header.set_trigger_type(fTriggerType);
   header.set_sequence_number(0);
   header.set_max_sequence_number(0);
@@ -370,14 +417,11 @@ void FDHDDAQWriter::analyze(art::Event const& e)
   }
 }
 
-void FDHDDAQWriter::endRun(art::Run const&)
-{
-  closeFile();
-  fFileIndex = 0;
-}
-
 void FDHDDAQWriter::endJob()
 {
+  if (fPending) {
+    writeRecord();
+  }
   closeFile();
 }
 
