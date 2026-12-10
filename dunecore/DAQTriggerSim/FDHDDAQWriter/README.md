@@ -33,6 +33,7 @@ Any generator fcl can replace the first step. For another job, add the module as
 
 - A file holds one run. A new run, or reaching `MaxFileSizeMB`, closes the file and opens another.
 - The trigger number is the art event number.
+- Consecutive art events with the same run and event number are written as one TriggerRecord, each adding the streams of its own digits. A detector too large to simulate in one job can then be simulated in pieces and given to the writer one piece at a time, with all the pieces of an event before the next event. The record's fragments are held in memory until the event number changes.
 - Electronics addresses (crate, slot, stream) come from the channel map. SourceIDs count up from 1 in (crate, slot, stream) order, and the file's `source_id_geo_id_map` attribute records the correspondence.
 - ADC values and pedestals are those of the simulation, unchanged.
 
