@@ -16,9 +16,11 @@
 // detector too large to simulate in one job can be given in pieces.
 //
 // Known limitations:
-//  - The simulation samples at 500 ns.  Samples are written unchanged
-//    and labelled 32 ticks of the 62.5 MHz DAQ clock (512 ns) apart, for
-//    both frame types; nothing is resampled.
+//  - The simulation samples at 500 ns.  Samples are written unchanged;
+//    nothing is resampled.  TDEEth frames are stamped 2000 ticks of the
+//    62.5 MHz DAQ clock apart (500 ns samples, as the top electronics),
+//    WIBEth frames 2048 ticks apart (512 ns samples), so the WIBEth
+//    samples are labelled 2.4% further apart than they were simulated.
 //  - The simulation has no absolute time.  Each record is stamped with
 //    the wall-clock time at which it is written.
 //  - Samples beyond the last whole 64-sample frame are dropped.
@@ -74,9 +76,12 @@ namespace {
 
   constexpr size_t kChannelsPerStream = WIBEthFrame::s_num_channels;
   constexpr size_t kSamplesPerFrame = WIBEthFrame::s_time_samples_per_frame;
-  // DAQ clock ticks (62.5 MHz) between samples (512 ns) and between frames
-  constexpr uint64_t kClockTicksPerSample = 32;
-  constexpr uint64_t kClockTicksPerFrame = kClockTicksPerSample * kSamplesPerFrame;
+  // DAQ clock ticks (62.5 MHz) from one frame to the next: 64 samples of 512 ns (WIBEth)
+  // or of 500 ns (TDEEth), as the DAQ readout expects of each
+  template <class Frame>
+  constexpr uint64_t kClockTicksPerFrame = 2048;
+  template <>
+  constexpr uint64_t kClockTicksPerFrame<TDEEthFrame> = 2000;
   constexpr int kMaxADC = (1 << WIBEthFrame::s_bits_per_adc) - 1;
 
   // One electronics stream: the unit that fills a frame and gets its own SourceID.
@@ -149,6 +154,7 @@ private:
   std::string fRawDigitModuleLabel;         // with no tags given: only collections of this module ("" for any)
   std::string fFileNamePrefix;
   std::string fApplicationName;
+  std::string fOperationalEnvironment;
   uint64_t fMaxFileSizeBytes; // 0: no limit
   uint64_t fTriggerType;
   unsigned int fDAQEthHeaderVersion;
@@ -170,6 +176,7 @@ FDDAQWriter::FDDAQWriter(fhicl::ParameterSet const& p)
   , fRawDigitModuleLabel{p.get<std::string>("RawDigitModuleLabel", "tpcrawdecoder")}
   , fFileNamePrefix{p.get<std::string>("FileNamePrefix", "fdsim_raw")}
   , fApplicationName{p.get<std::string>("ApplicationName", "FDDAQWriter")}
+  , fOperationalEnvironment{p.get<std::string>("OperationalEnvironment", "fdsim")}
   , fMaxFileSizeBytes{p.get<uint64_t>("MaxFileSizeMB", 0) * 1024 * 1024}
   , fTriggerType{p.get<uint64_t>("TriggerType", 1)}
   , fDAQEthHeaderVersion{p.get<unsigned int>("DAQEthHeaderVersion", 0)}
@@ -269,6 +276,8 @@ void FDDAQWriter::openFile(uint32_t run)
   // an existing file of the same name is replaced, as for art output files
   fFile = std::make_unique<dunedaq::hdf5libs::HDF5RawDataFile>(
     name.str(), run, fFileIndex, fApplicationName, layout, geo_id_map, ".writing", HighFive::File::Truncate);
+  // DAQ tools read this attribute to choose a channel map
+  fFile->write_attribute("operational_environment", fOperationalEnvironment);
   fFileRun = run;
   mf::LogInfo("FDDAQWriter") << "Opened " << name.str() << " with " << fSourceIDs.size() << " streams";
 }
@@ -329,7 +338,7 @@ std::unique_ptr<dunedaq::daqdataformats::Fragment> FDDAQWriter::makeFragment(Str
 
   for (size_t i = 0; i < nFrames; ++i) {
     auto& frame = frames[i];
-    const uint64_t timestamp = window_begin + i * kClockTicksPerFrame;
+    const uint64_t timestamp = window_begin + i * kClockTicksPerFrame<Frame>;
     frame.daq_header.version = fDAQEthHeaderVersion;
     frame.daq_header.det_id = stream.detid;
     frame.daq_header.crate_id = stream.crate;
@@ -392,7 +401,7 @@ void FDDAQWriter::analyze(art::Event const& e)
     fragment->set_trigger_number(e.event());
     fragment->set_trigger_timestamp(window_begin);
     fragment->set_window_begin(window_begin);
-    fragment->set_window_end(window_begin + nFrames * kClockTicksPerFrame);
+    fragment->set_window_end(window_begin + nFrames * (tde ? kClockTicksPerFrame<TDEEthFrame> : kClockTicksPerFrame<WIBEthFrame>));
     fragment->set_run_number(e.run());
     fragment->set_detector_id(static_cast<uint16_t>(stream.detid));
     fragment->set_type(tde ? FragmentType::kTDEEth : FragmentType::kWIBEth);
@@ -429,7 +438,6 @@ void FDDAQWriter::writeRecord()
     openFile(pending->run);
   }
 
-  const uint64_t window_end = pending->window_begin + pending->nFrames * kClockTicksPerFrame;
   std::vector<std::unique_ptr<Fragment>> fragments;
   std::vector<ComponentRequest> requests;
   size_t nUnknown = 0;
@@ -441,7 +449,7 @@ void FDDAQWriter::writeRecord()
     }
     const SourceID source_id(SourceID::Subsystem::kDetectorReadout, found->second);
     fragment->set_element_id(source_id);
-    requests.emplace_back(source_id, pending->window_begin, window_end);
+    requests.emplace_back(source_id, fragment->get_window_begin(), fragment->get_window_end());
     fragments.push_back(std::move(fragment));
   }
   if (nUnknown > 0 || fragments.size() != fSourceIDs.size()) {

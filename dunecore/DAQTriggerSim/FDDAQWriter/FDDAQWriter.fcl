@@ -4,7 +4,7 @@ BEGIN_PROLOG
 # and vertical drift: one TriggerRecord per event, one Fragment per electronics stream
 # (WIBEth, or TDEEth for the top vertical drift electronics).  Needs
 # services.TPCChannelMapService for the detector (fdhdwibethchannelmap or fdvdsimchannelmap).
-# The simulated 500 ns samples are written as 512 ns samples without resampling.
+# Samples are written without resampling: 500 ns apart in TDEEth frames, labelled 512 ns apart in WIBEth frames.
 FDdaqwriter:
 {
   module_type:           "FDDAQWriter"
@@ -12,6 +12,7 @@ FDdaqwriter:
   RawDigitModuleLabel:   "tpcrawdecoder"   # used when RawDigitTags is empty; "" takes every collection in the event
   FileNamePrefix:        "fdsim_raw"       # files are <prefix>_run<6 digits>_<4-digit file index>.hdf5
   ApplicationName:       "FDDAQWriter"     # stored in the file's application_name attribute
+  OperationalEnvironment: "fdsim"          # stored in the file's operational_environment attribute
   MaxFileSizeMB:         0                 # start a new file once this much is written; 0: one file per run
   TriggerType:           1                 # trigger_type bits of the TriggerRecordHeader
   DAQEthHeaderVersion:   0                 # version field of each frame's DAQEthHeader
