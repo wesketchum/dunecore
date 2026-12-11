@@ -7,6 +7,7 @@ add_subdirectory(HardwareMapperTest)
 add_subdirectory(Service)
 
 add_subdirectory(FDHDDAQWriter)
+add_subdirectory(FDDAQWriter)
 
 #install_fhicl()
 #install_headers()

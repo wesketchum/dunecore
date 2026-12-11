@@ -1,0 +1,11 @@
+BEGIN_PROLOG
+
+# FD-VD electronics channel map for simulation (TPCChannelMapService).
+# No map of the real far detector exists: this one copies the wiring of a ProtoDUNE-VD
+# CRP onto every CRP (see mapmakers/fdvd/make_fdvd_sim_map.py).
+
+fdvdsimchannelmap: {
+  FileName:               "FDVDChannelMap_Sim_v1.txt"  # bottom CRPs: detector id 10, WIBEth; top CRPs: detector id 11, TDEEth
+}
+
+END_PROLOG
