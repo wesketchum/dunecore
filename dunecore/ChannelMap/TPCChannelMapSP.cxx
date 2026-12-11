@@ -116,7 +116,7 @@ size_t dune::TPCChannelMapSP::make_hash( unsigned int detid,   //6 bits
 					 ) const
 {
   size_t hashval = (((size_t)detid & 0x3f)<<34);
-  hashval ^=((crate & 0x3ff)<<24);
+  hashval ^=(((size_t)crate & 0x3ff)<<24);
   hashval ^=((slot & 0xf)<<20);
   hashval ^=((stream & 0xff)<<12);
   hashval ^=(streamch & 0xfff);
