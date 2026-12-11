@@ -1,0 +1,37 @@
+# Write the raw digits of the full far detector vertical drift module to a DUNE-DAQ HDF5
+# raw data file.  The input must hold raw digits, one collection per Wire-Cell anode
+# (the standard detsim keeps only signal-processed wires).  When the detector is simulated
+# in groups of anodes, give the files so that all groups of one event come before the next
+# event: they are written as one TriggerRecord.
+#
+#   lar -c fddaqwriter_dunevd10kt.fcl -S list_of_detsim_files.txt --no-output
+
+#include "services_dune.fcl"
+#include "FDVDChannelMapService.fcl"
+#include "FDDAQWriter.fcl"
+
+process_name: DAQWriter
+
+services:
+{
+  message:              @local::dune_message_services_prod
+  TPCChannelMapService: @local::fdvdsimchannelmap
+}
+
+source:
+{
+  module_type: RootInput
+  maxEvents:   -1
+}
+
+physics:
+{
+  analyzers:
+  {
+    fdhdf5writer: @local::FDdaqwriter
+  }
+  ana:       [ fdhdf5writer ]
+  end_paths: [ ana ]
+}
+
+physics.analyzers.fdhdf5writer.FileNamePrefix: "fdvdsim_raw"

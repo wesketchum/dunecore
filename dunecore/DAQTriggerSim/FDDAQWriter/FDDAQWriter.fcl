@@ -1,0 +1,22 @@
+BEGIN_PROLOG
+
+# Writes far detector TPC raw::RawDigits to a DUNE-DAQ HDF5 raw data file, for horizontal
+# and vertical drift: one TriggerRecord per event, one Fragment per electronics stream
+# (WIBEth, or TDEEth for the top vertical drift electronics).  Needs
+# services.TPCChannelMapService for the detector (fdhdwibethchannelmap or fdvdsimchannelmap).
+# The simulated 500 ns samples are written as 512 ns samples without resampling.
+FDdaqwriter:
+{
+  module_type:           "FDDAQWriter"
+  RawDigitTags:          []                # raw digit collections to write; empty: all those of RawDigitModuleLabel
+  RawDigitModuleLabel:   "tpcrawdecoder"   # used when RawDigitTags is empty; "" takes every collection in the event
+  FileNamePrefix:        "fdsim_raw"       # files are <prefix>_run<6 digits>_<4-digit file index>.hdf5
+  ApplicationName:       "FDDAQWriter"     # stored in the file's application_name attribute
+  MaxFileSizeMB:         0                 # start a new file once this much is written; 0: one file per run
+  TriggerType:           1                 # trigger_type bits of the TriggerRecordHeader
+  DAQEthHeaderVersion:   0                 # version field of each frame's DAQEthHeader
+  WIBEthHeaderVersion:   5                 # version field of each WIBEth frame's header (5 in ProtoDUNE-HD data)
+  TDEEthHeaderVersion:   0                 # version field of each TDEEth frame's header (not checked against data)
+}
+
+END_PROLOG

@@ -1,0 +1,35 @@
+# Write the raw digits of a far detector horizontal drift detsim file (any dune10kt
+# geometry) to a DUNE-DAQ HDF5 raw data file with FDDAQWriter.  The input must hold raw
+# digits (the standard detsim keeps only signal-processed wires).
+#
+#   lar -c fddaqwriter_dune10kt.fcl -s detsim.root --no-output
+
+#include "services_dune.fcl"
+#include "FDHDChannelMapService.fcl"
+#include "FDDAQWriter.fcl"
+
+process_name: DAQWriter
+
+services:
+{
+  message:              @local::dune_message_services_prod
+  TPCChannelMapService: @local::fdhdwibethchannelmap
+}
+
+source:
+{
+  module_type: RootInput
+  maxEvents:   -1
+}
+
+physics:
+{
+  analyzers:
+  {
+    fdhdf5writer: @local::FDdaqwriter
+  }
+  ana:       [ fdhdf5writer ]
+  end_paths: [ ana ]
+}
+
+physics.analyzers.fdhdf5writer.FileNamePrefix: "fdhdsim_raw"
