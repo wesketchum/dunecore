@@ -1,0 +1,15 @@
+# Radiological backgrounds alone in the full dune10kt HD detector
+# (see radiological_decay0_dune10kt_full.fcl).
+
+#include "radiological_decay0_dune10kt_full.fcl"
+#include "prodbackground_radiological_decay0_dune10kt_common.fcl"
+
+physics.producers:
+{
+   @table::physics.producers
+   @table::dunefd_horizdrift_full_producers
+}
+
+physics.simulate: [ rns, @sequence::dunefd_hd_backgrounds_full ]
+
+outputs.out1.fileName: "prodradiological_decay0_dune10kt_full_gen.root"

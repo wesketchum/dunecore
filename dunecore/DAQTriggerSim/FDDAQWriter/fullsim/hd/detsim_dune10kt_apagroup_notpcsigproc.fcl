@@ -1,0 +1,45 @@
+# Raw-digit detector simulation of one group of APAs of the full dune10kt
+# horizontal drift detector.  The 150 APAs do not fit in memory in one job,
+# so run it once per group over the same g4 file, changing
+#   physics.producers.tpcrawdecoder.wcls_main.structs.anode_first
+# (0, 12, 24, ... for the default group of 12).  Only the raw digits are
+# kept, one output file per event.
+
+#include "standard_detsim_dune10kt.fcl"
+
+physics.producers.tpcrawdecoder:
+{
+  module_type: WireCellToolkit
+  wcls_main:
+  {
+    tool_type: WCLS
+    apps:      ["Pgrapher"]
+    logsinks:  ["stdout:info"]
+    loglevels: ["info"]
+    plugins:   ["WireCellPgraph", "WireCellGen", "WireCellSio", "WireCellRoot", "WireCellLarsoft", "WireCellTbb"]
+    configs:   ["pgrapher/experiment/dune10kt-hd/wcls-sim-drift-digits-apagroup.jsonnet"]
+    inputers:  ["wclsSimDepoSource:"]
+    outputers: ["wclsFrameSaver:simdigits"]
+    params:    {}
+    structs:
+    {
+      anode_first: 0
+      anode_count: 12
+      elecGain:    @local::ASICGainInMVPerFC_standard
+      Nbit:        @local::Nbit_standard
+      # 3 ms, as in the 1x2x6 raw-digit simulation (dunefd_detproperties.NumberTimeSamples is 4492)
+      nticks:      6000
+      DL:          @local::dunefd_largeantparameters.LongitudinalDiffusion
+      DT:          @local::dunefd_largeantparameters.TransverseDiffusion
+      lifetime:    @local::dunefd_detproperties.Electronlifetime
+      driftSpeed:  1.60563
+      G4RefTime:   @local::dunefd_detectorclocks.G4RefTime
+    }
+  }
+}
+
+physics.simulate: [ rns, tpcrawdecoder ]
+
+outputs.out1.outputCommands: [ "drop *", "keep raw::RawDigits_*_*_*" ]
+outputs.out1.fileName:       "detsim_apagroup_evt%#.root"
+outputs.out1.fileProperties: { maxEvents: 1 }

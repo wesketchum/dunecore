@@ -1,0 +1,67 @@
+# Raw-digit detector simulation of the full far detector vertical drift module
+# (dunevd10kt), for a list of Wire-Cell anodes (CRUs) given by an overlay made with
+# make-multisim-fcl.py --base detsim_dunevd10kt_rawdigits.fcl --producer tpcrawdecoder <anodes>
+#
+# The standard job (standard_detsim_dunevd10kt.fcl) simulates all 320 anodes in
+# one graph and keeps only signal-processed wires.  Here Wire-Cell runs in
+# "multi-sim" mode: each anode in structs.process_anode_indices gets its own
+# raw::RawDigit product (instance daq<anode>).  The whole detector does not fit
+# in memory in one job, so run it once per group of anodes over the same g4 file.
+# Only the raw digits are kept, one output file per event.
+
+#include "standard_detsim_dunevd10kt.fcl"
+
+services.WireSchemaService: @local::dune10ktvd_wire_schema_service
+
+physics.producers.tpcrawdecoder:
+{
+  module_type: WireCellToolkit
+  wcls_main:
+  {
+    tool_type: WCLS
+    apps:      ["TbbFlow"]
+    logsinks:  ["stdout:info"]
+    loglevels: ["info"]
+    plugins:   ["WireCellPgraph", "WireCellGen", "WireCellSio", "WireCellRoot", "WireCellLarsoft", "WireCellTbb"]
+    configs:   ["pgrapher/experiment/dune10kt-vd/wcls-fdvd-sim-sigproc.jsonnet"]
+    inputers:  ["wclsSimDepoSetSource:"]
+    # replaced by the overlay: one postdrift<k>, simdigits<k>, spsignals<k> per anode
+    outputers: ["wclsDepoFluxWriter:postdrift0", "wclsFrameSaver:simdigits0", "wclsFrameSaver:spsignals0"]
+    params:
+    {
+      wire_schema:        "service"
+      drift_planes:       "service"
+      files_wires:        "dunevd10kt_3view_30deg_v6_refactored.json.bz2"
+      files_fields:       "protodunevd_FR_imbalance3p_260501.json.bz2"
+      geo_planeid_labels: "default"
+      input_depos_tag:    "IonAndScint"
+      process_mode:       "multi-sim"
+      frame_tag_pattern:  "daq%d"
+      engine:             "TbbFlow"
+    }
+    structs:
+    {
+      elecGain:              7.8
+      nticks:                @local::dunefdvd_detproperties.NumberTimeSamples
+      DL:                    @local::dunefd_largeantparameters.LongitudinalDiffusion
+      DT:                    @local::dunefd_largeantparameters.TransverseDiffusion
+      lifetime:              10.4e3
+      efield:                @local::dunefdvd_detproperties.Efield[0]
+      temperature:           @local::dunefdvd_detproperties.Temperature
+      G4RefTime:             @local::dunefd_detectorclocks.G4RefTime
+      response_plane:        18.1
+      process_anode_index:   0
+      process_anode_indices: [0]
+      # false: an anode without energy deposits is still simulated, so it has noise-only digits
+      use_hydra:             false
+      save_rawdigits:        true
+      use_dnnroi:            false
+      adc_resolution:        14
+      max_threads:           8
+    }
+  }
+}
+
+outputs.out1.outputCommands: [ "drop *", "keep raw::RawDigits_*_*_*" ]
+outputs.out1.fileName:       "detsim_vd_evt%#.root"
+outputs.out1.fileProperties: { maxEvents: 1 }

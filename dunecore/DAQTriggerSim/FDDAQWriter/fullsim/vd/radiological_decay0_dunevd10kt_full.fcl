@@ -1,0 +1,143 @@
+# Radiological backgrounds for the full dunevd10kt vertical drift detector
+# (dunevd10kt_3view_30deg_v6_refactored.gdml: two drift volumes, 160 CRPs),
+# built from the 1x8x14 model (workflow_radiological_decay0_dunevd10kt.fcl,
+# model v3.6, nominal external rates).
+#
+# The 1x8x14 geometry is one drift volume: anode at x = +325 cm, cathode at
+# x = -325 cm, 14 CRMs along z.  The full detector has anodes at x = +-652 cm
+# and the cathode at x = 0 (faces at -1.92 and +2.08 cm), 40 CRMs along z.
+#
+# - Decays in the argon, the cathode, the anode plates and the photon
+#   detectors are placed by geometry volume name, so the 1x8x14 generators are
+#   used as they are, with their rates.
+# - The x profile of the radon daughters in the argon is the 1x8x14
+#   polynomial in the distance from the anode, |325 - x|, evaluated at the
+#   distance from the nearer anode, |652 - |x||, so that it is the same in
+#   both drift volumes (rising toward the cathode).
+# - Ions that drift onto the cathode mesh: the 1x8x14 model puts them in a
+#   0.5 cm wide layer 5 cm above the cathode, with a number of decays per
+#   event worked out from the area of that geometry.  Here there is one layer
+#   5 cm from each face of the cathode (x = +7.08 and -6.92 cm), and the
+#   number per event is the 1x8x14 one times 2 (two drift volumes) times
+#   6156/2256 (length along z, in the model's own nominal dimensions:
+#   20 x 300 cm + 2 x 78 cm against 7 x 300 cm + 2 x 78 cm).
+# - The backgrounds from outside the cryostat come from 1 cm planes with the
+#   1x8x14 rates and distances from the active volume (78 cm in y, 103 cm in
+#   z, 25 cm above the top anode).  The 1x8x14 model has no plane below,
+#   where its volume ends at the cathode; the full detector has a bottom
+#   anode with the cryostat floor under it, so a sixth plane is added 25 cm
+#   below the bottom anode.
+# - Decays cover -4.285 ms to +4.285 ms as in the 1x8x14 model, which is
+#   enough for a readout of 8500 samples (4.25 ms) after the longest drift
+#   (4.06 ms).
+#
+# The mesh layers on both cathode faces, their scaled rates, the bottom plane
+# and the form of the x profile are choices made here and have not been
+# reviewed by the authors of the model.
+
+#include "workflow_radiological_decay0_dunevd10kt.fcl"
+
+BEGIN_PROLOG
+
+# Order of the planes: upstream, downstream, low y, high y, top, bottom.
+# Active volume: x -651.92 to 652.08, y -672.30 to 672.30, z 0.5 to 5976.3 cm.
+dunevd10kt_full_gammas_from_cavernwall_atLAr:
+{
+   module_type: "RadioGen"
+   PathToFile:  "Flux/Radionuclides/v03_06/"
+   Nuclide:     [ "FDcavernGammasAtLArFlux", "FDcavernGammasAtLArFlux", "FDcavernGammasAtLArFlux", "FDcavernGammasAtLArFlux", "FDcavernGammasAtLArFlux", "FDcavernGammasAtLArFlux" ]
+   Material:    [ ".*", ".*", ".*", ".*", ".*", ".*" ]
+   BqPercc:     [ 1.05104, 1.05104, 1.05104, 1.05104, 1.05104, 1.05104 ]
+   T0:          [ -4285000., -4285000., -4285000., -4285000., -4285000., -4285000. ]
+   T1:          [  4285000.,  4285000.,  4285000.,  4285000.,  4285000.,  4285000. ]
+   X0:          [ -677. , -677. , -677. , -677. ,  677. , -678.  ]
+   X1:          [  677. ,  677. ,  677. ,  677. ,  678. , -677.  ]
+   Y0:          [ -750. , -750. , -751. ,  750. , -750. , -750.  ]
+   Y1:          [  750. ,  750. , -750. ,  751. ,  750. ,  750.  ]
+   Z0:          [ -103.5, 6079.5, -103. , -103. , -103. , -103.  ]
+   Z1:          [ -102.5, 6080.5, 6080. , 6080. , 6080. , 6080.  ]
+}
+
+dunevd10kt_full_gammas_from_foam_atLAr:         @local::dunevd10kt_full_gammas_from_cavernwall_atLAr
+dunevd10kt_full_gammas_from_foam_atLAr.Nuclide: [ "FDfoamGammasAtLArFlux", "FDfoamGammasAtLArFlux", "FDfoamGammasAtLArFlux", "FDfoamGammasAtLArFlux", "FDfoamGammasAtLArFlux", "FDfoamGammasAtLArFlux" ]
+dunevd10kt_full_gammas_from_foam_atLAr.BqPercc: [ 0.0441274, 0.0441274, 0.0441274, 0.0441274, 0.0441274, 0.0441274 ]
+
+dunevd10kt_full_neutrons_from_cavernwall_atLAr:            @local::dunevd10kt_full_gammas_from_cavernwall_atLAr
+dunevd10kt_full_neutrons_from_cavernwall_atLAr.Nuclide:    [ "FDcavernNeutronsAtLArFlux", "FDcavernNeutronsAtLArFlux", "FDcavernNeutronsAtLArFlux", "FDcavernNeutronsAtLArFlux", "FDcavernNeutronsAtLArFlux", "FDcavernNeutronsAtLArFlux" ]
+dunevd10kt_full_neutrons_from_cavernwall_atLAr.PathToFile: "Flux/Radionuclides/v03_02_01/" # as in the 1x8x14 model
+dunevd10kt_full_neutrons_from_cavernwall_atLAr.BqPercc:    [ 0.00000026996, 0.00000026996, 0.00000026996, 0.00000026996, 0.00000026996, 0.00000026996 ]
+
+dunevd10kt_full_CryostatNGammas_from_CavernNeutrons_atLAr:         @local::dunevd10kt_full_gammas_from_cavernwall_atLAr
+dunevd10kt_full_CryostatNGammas_from_CavernNeutrons_atLAr.Nuclide: [ "FDcryostatNGammasAtLArFluxFromCavernNeutrons", "FDcryostatNGammasAtLArFluxFromCavernNeutrons", "FDcryostatNGammasAtLArFluxFromCavernNeutrons", "FDcryostatNGammasAtLArFluxFromCavernNeutrons", "FDcryostatNGammasAtLArFluxFromCavernNeutrons", "FDcryostatNGammasAtLArFluxFromCavernNeutrons" ]
+dunevd10kt_full_CryostatNGammas_from_CavernNeutrons_atLAr.BqPercc: [ 0.0000016793, 0.0000016793, 0.0000016793, 0.0000016793, 0.0000016793, 0.0000016793 ]
+
+dunevd10kt_full_CavernNGammas_atLAr:         @local::dunevd10kt_full_gammas_from_cavernwall_atLAr
+dunevd10kt_full_CavernNGammas_atLAr.Nuclide: [ "FDcavernNGammasAtLArFlux", "FDcavernNGammasAtLArFlux", "FDcavernNGammasAtLArFlux", "FDcavernNGammasAtLArFlux", "FDcavernNGammasAtLArFlux", "FDcavernNGammasAtLArFlux" ]
+dunevd10kt_full_CavernNGammas_atLAr.BqPercc: [ 0.0000005439, 0.0000005439, 0.0000005439, 0.0000005439, 0.0000005439, 0.0000005439 ]
+
+dunefd_vertdrift_full_producers:
+{
+   @table::dunefd_vertdrift_common_producers
+
+   # Ions drifted onto the cathode mesh, from both drift volumes
+   K42From42ArGenInCathodeMeshFull:         @local::dunevd10kt_1x8x14_42Kfrom42Ar_in_upperCathodeMesh
+   Rn222ChainFromPo218GenInCathodeMeshFull: @local::dunevd10kt_1x8x14_222Rn_chain_218PoOnly_in_upperCathodeMesh
+   Rn222ChainFromPb214GenInCathodeMeshFull: @local::dunevd10kt_1x8x14_222Rn_chain_214PbOnly_in_upperCathodeMesh
+   Rn222ChainFromBi214GenInCathodeMeshFull: @local::dunevd10kt_1x8x14_222Rn_chain_214BiOnly_in_upperCathodeMesh
+   Rn222ChainFromPb210GenInCathodeMeshFull: @local::dunevd10kt_1x8x14_222Rn_chain_210PbOnly_in_upperCathodeMesh
+   Rn222ChainFromBi210GenInCathodeMeshFull: @local::dunevd10kt_1x8x14_222Rn_chain_from210Bi_in_upperCathodeMesh
+   Rn220ChainFromPb212GenInCathodeMeshFull: @local::dunevd10kt_1x8x14_220Rn_chain_from212Pb_in_upperCathodeMesh
+
+   # Externals
+   CavernwallGammasAtLArFull:   @local::dunevd10kt_full_gammas_from_cavernwall_atLAr
+   foamGammasAtLArFull:         @local::dunevd10kt_full_gammas_from_foam_atLAr
+   CavernwallNeutronsAtLArFull: @local::dunevd10kt_full_neutrons_from_cavernwall_atLAr
+   CryostatNGammasAtLArFull:    @local::dunevd10kt_full_CryostatNGammas_from_CavernNeutrons_atLAr
+   CavernNGammasAtLArFull:      @local::dunevd10kt_full_CavernNGammas_atLAr
+}
+
+# Radon daughters in the argon: the 1x8x14 polynomials in the distance from the nearer anode, TMath::Abs(652.-TMath::Abs(x))
+dunefd_vertdrift_full_producers.Rn222ChainPo218GenInLAr.distrib_x: "10255.2+(41.3788*TMath::Abs(652.-TMath::Abs(x)))-(0.135462*TMath::Power(652.-TMath::Abs(x),2))+(0.000203379*TMath::Power(TMath::Abs(652.-TMath::Abs(x)),3))-(1.14356e-007*TMath::Power(TMath::Abs(652.-TMath::Abs(x)),4))"
+dunefd_vertdrift_full_producers.Rn222ChainPb214GenInLAr.distrib_x: "6520.63+(26.8336*TMath::Abs(652.-TMath::Abs(x)))-(0.0516248*TMath::Power(652.-TMath::Abs(x),2))+(3.858e-005*TMath::Power(TMath::Abs(652.-TMath::Abs(x)),3))"
+dunefd_vertdrift_full_producers.Rn222ChainBi214GenInLAr.distrib_x: "2997.66+(14.8718*TMath::Abs(652.-TMath::Abs(x)))-(0.00824868*TMath::Power(652.-TMath::Abs(x),2))"
+dunefd_vertdrift_full_producers.Rn222ChainPb210GenInLAr.distrib_x: "1863.42+(9.70072*TMath::Abs(652.-TMath::Abs(x)))-(0.0057322*TMath::Power(652.-TMath::Abs(x),2))"
+
+# Mesh layers 5 cm from each cathode face; decays per event = 1x8x14 value x 2 x 6156/2256 (= 5.45745)
+dunefd_vertdrift_full_producers.K42From42ArGenInCathodeMeshFull.distrib_x:         "(7.2257e+4*(TMath::Exp(-(x-7.08)*(x-7.08)/(2.*0.5*0.5))+TMath::Exp(-(x+6.92)*(x+6.92)/(2.*0.5*0.5))))+1."
+dunefd_vertdrift_full_producers.Rn222ChainFromPo218GenInCathodeMeshFull.distrib_x: "(7.2257e+4*(TMath::Exp(-(x-7.08)*(x-7.08)/(2.*0.5*0.5))+TMath::Exp(-(x+6.92)*(x+6.92)/(2.*0.5*0.5))))+1."
+dunefd_vertdrift_full_producers.Rn222ChainFromPb214GenInCathodeMeshFull.distrib_x: "(7.2257e+4*(TMath::Exp(-(x-7.08)*(x-7.08)/(2.*0.5*0.5))+TMath::Exp(-(x+6.92)*(x+6.92)/(2.*0.5*0.5))))+1."
+dunefd_vertdrift_full_producers.Rn222ChainFromBi214GenInCathodeMeshFull.distrib_x: "(7.2257e+4*(TMath::Exp(-(x-7.08)*(x-7.08)/(2.*0.5*0.5))+TMath::Exp(-(x+6.92)*(x+6.92)/(2.*0.5*0.5))))+1."
+dunefd_vertdrift_full_producers.Rn222ChainFromPb210GenInCathodeMeshFull.distrib_x: "(7.2257e+4*(TMath::Exp(-(x-7.08)*(x-7.08)/(2.*0.5*0.5))+TMath::Exp(-(x+6.92)*(x+6.92)/(2.*0.5*0.5))))+1."
+dunefd_vertdrift_full_producers.Rn222ChainFromBi210GenInCathodeMeshFull.distrib_x: "(7.2257e+4*(TMath::Exp(-(x-7.08)*(x-7.08)/(2.*0.5*0.5))+TMath::Exp(-(x+6.92)*(x+6.92)/(2.*0.5*0.5))))+1."
+dunefd_vertdrift_full_producers.Rn220ChainFromPb212GenInCathodeMeshFull.distrib_x: "(7.2257e+4*(TMath::Exp(-(x-7.08)*(x-7.08)/(2.*0.5*0.5))+TMath::Exp(-(x+6.92)*(x+6.92)/(2.*0.5*0.5))))+1."
+dunefd_vertdrift_full_producers.K42From42ArGenInCathodeMeshFull.rate:         10.6078   # 1.94372 x 5.45745
+dunefd_vertdrift_full_producers.Rn222ChainFromPo218GenInCathodeMeshFull.rate: 10.4112   # 1.90771 x 5.45745
+dunefd_vertdrift_full_producers.Rn222ChainFromPb214GenInCathodeMeshFull.rate: 46.4031   # 8.5027  x 5.45745
+dunefd_vertdrift_full_producers.Rn222ChainFromBi214GenInCathodeMeshFull.rate: 82.8850   # 15.1875 x 5.45745
+dunefd_vertdrift_full_producers.Rn222ChainFromPb210GenInCathodeMeshFull.rate: 105.4456  # 19.3214 x 5.45745
+dunefd_vertdrift_full_producers.Rn222ChainFromBi210GenInCathodeMeshFull.rate: 105.4456  # 19.3214 x 5.45745
+dunefd_vertdrift_full_producers.Rn220ChainFromPb212GenInCathodeMeshFull.rate: 32.2753   # 5.91399 x 5.45745
+
+dunefdvd_backgrounds_full_specific:
+[
+   K42From42ArGenInCathodeMeshFull,
+   Rn222ChainFromPo218GenInCathodeMeshFull,
+   Rn222ChainFromPb214GenInCathodeMeshFull,
+   Rn222ChainFromBi214GenInCathodeMeshFull,
+   Rn222ChainFromPb210GenInCathodeMeshFull,
+   Rn222ChainFromBi210GenInCathodeMeshFull,
+   Rn220ChainFromPb212GenInCathodeMeshFull,
+   CavernwallGammasAtLArFull,
+   foamGammasAtLArFull,
+   CavernwallNeutronsAtLArFull,
+   CryostatNGammasAtLArFull,
+   CavernNGammasAtLArFull
+]
+
+dunefdvd_backgrounds_full:
+[
+   @sequence::dunefdvd_backgrounds_common,
+   @sequence::dunefdvd_backgrounds_full_specific
+]
+
+END_PROLOG
