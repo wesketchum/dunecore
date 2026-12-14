@@ -1,0 +1,147 @@
+# Radiological backgrounds for the full dune10kt horizontal drift detector
+# (dune10kt_v6_refactored.gdml, 150 APAs), built from the 1x2x6 model
+# (workflow_radiological_decay0_dune10kt.fcl, model v3.6).
+#
+# - Decays in the argon, CPAs, APA frames and photon detectors are placed by
+#   geometry volume name, so the 1x2x6 generators are used as they are, with
+#   their rates.
+# - The x profile of the radon daughters in the argon is the 1x2x6 polynomial,
+#   evaluated at the distance to the nearest APA plane (x = 0 and +-727.05 cm,
+#   CPAs at +-363.53 cm) so that it repeats in each drift volume.  The 1x2x6
+#   form, a polynomial in |x|, goes negative beyond one drift volume.
+# - The backgrounds from outside the cryostat come from six planes, 1 cm
+#   thick, just inside the six faces of the liquid argon, each with the rate
+#   the 1x2x6 model gives its outer planes.  The 1x2x6 plane at the centre
+#   APA, which stands in for the side walls, is not needed.
+# - The gammas from the APA boards are left out: their boxes have 1x2x6
+#   coordinates.
+# - Decays cover -2.246 ms to +3 ms, for a readout of 6000 samples (3 ms)
+#   after the longest drift (2.246 ms).  The default covers 4492 samples.
+#
+# The plane positions, the unchanged rates and the form of the x profile are
+# choices made here and have not been reviewed by the authors of the model.
+
+#include "workflow_radiological_decay0_dune10kt.fcl"
+
+BEGIN_PROLOG
+
+# Order of the planes: low x, high x, bottom, top, upstream, downstream.
+# Liquid argon: x -746.03 to 746.03, y -656.83 to 648.33 (gas above),
+# z -301.68 to 5857.67 cm.
+dune10kt_full_gammas_from_cavernwall_atLAr:
+{
+   module_type: "RadioGen"
+   PathToFile:  "Flux/Radionuclides/v03_06/"
+   Nuclide:     [ "FDcavernGammasAtLArFlux", "FDcavernGammasAtLArFlux", "FDcavernGammasAtLArFlux", "FDcavernGammasAtLArFlux", "FDcavernGammasAtLArFlux", "FDcavernGammasAtLArFlux" ]
+   Material:    [ ".*", ".*", ".*", ".*", ".*", ".*" ]
+   BqPercc:     [ 1.05104, 1.05104, 1.05104, 1.05104, 1.05104, 1.05104 ]
+   T0:          [ -2246000., -2246000., -2246000., -2246000., -2246000., -2246000. ]
+   T1:          [  3000000.,  3000000.,  3000000.,  3000000.,  3000000.,  3000000. ]
+   X0:          [ -746. ,  745. , -746. , -746. , -746. , -746.  ]
+   X1:          [ -745. ,  746. ,  746. ,  746. ,  746. ,  746.  ]
+   Y0:          [ -656.8, -656.8, -656.8,  647.3, -656.8, -656.8 ]
+   Y1:          [  648.3,  648.3, -655.8,  648.3,  648.3,  648.3 ]
+   Z0:          [ -301.6, -301.6, -301.6, -301.6, -301.6, 5856.6 ]
+   Z1:          [ 5857.6, 5857.6, 5857.6, 5857.6, -300.6, 5857.6 ]
+}
+
+dune10kt_full_gammas_from_foam_atLAr:         @local::dune10kt_full_gammas_from_cavernwall_atLAr
+dune10kt_full_gammas_from_foam_atLAr.Nuclide: [ "FDfoamGammasAtLArFlux", "FDfoamGammasAtLArFlux", "FDfoamGammasAtLArFlux", "FDfoamGammasAtLArFlux", "FDfoamGammasAtLArFlux", "FDfoamGammasAtLArFlux" ]
+dune10kt_full_gammas_from_foam_atLAr.BqPercc: [ 0.0441274, 0.0441274, 0.0441274, 0.0441274, 0.0441274, 0.0441274 ]
+
+dune10kt_full_neutrons_from_cavernwall_atLAr:         @local::dune10kt_full_gammas_from_cavernwall_atLAr
+dune10kt_full_neutrons_from_cavernwall_atLAr.Nuclide: [ "FDcavernNeutronsAtLArFlux", "FDcavernNeutronsAtLArFlux", "FDcavernNeutronsAtLArFlux", "FDcavernNeutronsAtLArFlux", "FDcavernNeutronsAtLArFlux", "FDcavernNeutronsAtLArFlux" ]
+dune10kt_full_neutrons_from_cavernwall_atLAr.PathToFile: "Flux/Radionuclides/v03_02_01/" # as in the 1x2x6 model; v03_06 has no neutron spectrum
+dune10kt_full_neutrons_from_cavernwall_atLAr.BqPercc: [ 0.00000026996, 0.00000026996, 0.00000026996, 0.00000026996, 0.00000026996, 0.00000026996 ]
+
+dune10kt_full_CryostatNGammas_from_CavernNeutrons_atLAr:         @local::dune10kt_full_gammas_from_cavernwall_atLAr
+dune10kt_full_CryostatNGammas_from_CavernNeutrons_atLAr.Nuclide: [ "FDcryostatNGammasAtLArFluxFromCavernNeutrons", "FDcryostatNGammasAtLArFluxFromCavernNeutrons", "FDcryostatNGammasAtLArFluxFromCavernNeutrons", "FDcryostatNGammasAtLArFluxFromCavernNeutrons", "FDcryostatNGammasAtLArFluxFromCavernNeutrons", "FDcryostatNGammasAtLArFluxFromCavernNeutrons" ]
+dune10kt_full_CryostatNGammas_from_CavernNeutrons_atLAr.BqPercc: [ 0.0000016793, 0.0000016793, 0.0000016793, 0.0000016793, 0.0000016793, 0.0000016793 ]
+
+dune10kt_full_CavernNGammas_atLAr:         @local::dune10kt_full_gammas_from_cavernwall_atLAr
+dune10kt_full_CavernNGammas_atLAr.Nuclide: [ "FDcavernNGammasAtLArFlux", "FDcavernNGammasAtLArFlux", "FDcavernNGammasAtLArFlux", "FDcavernNGammasAtLArFlux", "FDcavernNGammasAtLArFlux", "FDcavernNGammasAtLArFlux" ]
+dune10kt_full_CavernNGammas_atLAr.BqPercc: [ 0.0000005439, 0.0000005439, 0.0000005439, 0.0000005439, 0.0000005439, 0.0000005439 ]
+
+dunefd_horizdrift_full_producers:
+{
+   @table::dunefd_horizdrift_common_producers
+   CavernwallGammasAtLArFull:   @local::dune10kt_full_gammas_from_cavernwall_atLAr
+   foamGammasAtLArFull:         @local::dune10kt_full_gammas_from_foam_atLAr
+   CavernwallNeutronsAtLArFull: @local::dune10kt_full_neutrons_from_cavernwall_atLAr
+   CryostatNGammasAtLArFull:    @local::dune10kt_full_CryostatNGammas_from_CavernNeutrons_atLAr
+   CavernNGammasAtLArFull:      @local::dune10kt_full_CavernNGammas_atLAr
+}
+
+# Distance to the nearest APA plane: TMath::Abs(TMath::Abs(x)-727.05*(TMath::Abs(x)>363.53))
+dunefd_horizdrift_full_producers.Rn222ChainPo218GenInLAr.distrib_x: "936.088+2.81714*TMath::Abs(TMath::Abs(x)-727.05*(TMath::Abs(x)>363.53))-0.00403933*TMath::Power(TMath::Abs(x)-727.05*(TMath::Abs(x)>363.53),2)-1.24485e-06*TMath::Power(TMath::Abs(TMath::Abs(x)-727.05*(TMath::Abs(x)>363.53)),3)"
+dunefd_horizdrift_full_producers.Rn222ChainPb214GenInLAr.distrib_x: "590.016+1.83392*TMath::Abs(TMath::Abs(x)-727.05*(TMath::Abs(x)>363.53))+0.00012101*TMath::Power(TMath::Abs(x)-727.05*(TMath::Abs(x)>363.53),2)-5.42539e-06*TMath::Power(TMath::Abs(TMath::Abs(x)-727.05*(TMath::Abs(x)>363.53)),3)"
+dunefd_horizdrift_full_producers.Rn222ChainBi214GenInLAr.distrib_x: "263.835+1.32691*TMath::Abs(TMath::Abs(x)-727.05*(TMath::Abs(x)>363.53))-0.000128904*TMath::Power(TMath::Abs(x)-727.05*(TMath::Abs(x)>363.53),2)-1.64996e-06*TMath::Power(TMath::Abs(TMath::Abs(x)-727.05*(TMath::Abs(x)>363.53)),3)"
+dunefd_horizdrift_full_producers.Rn222ChainPb210GenInLAr.distrib_x: "259.482+1.58444*TMath::Abs(TMath::Abs(x)-727.05*(TMath::Abs(x)>363.53))-0.00214077*TMath::Power(TMath::Abs(x)-727.05*(TMath::Abs(x)>363.53),2)+1.95097e-06*TMath::Power(TMath::Abs(TMath::Abs(x)-727.05*(TMath::Abs(x)>363.53)),3)"
+dunefd_horizdrift_full_producers.Rn220ChainPb212GenInLAr.distrib_x: "259.482+1.58444*TMath::Abs(TMath::Abs(x)-727.05*(TMath::Abs(x)>363.53))-0.00214077*TMath::Power(TMath::Abs(x)-727.05*(TMath::Abs(x)>363.53),2)+1.95097e-06*TMath::Power(TMath::Abs(TMath::Abs(x)-727.05*(TMath::Abs(x)>363.53)),3)"
+
+# Time window in ns.
+dunefd_horizdrift_full_producers.Ar39GenInLAr.T0:                -2246000.
+dunefd_horizdrift_full_producers.Ar39GenInLAr.T1:                 3000000.
+dunefd_horizdrift_full_producers.Kr85GenInLAr.T0:                -2246000.
+dunefd_horizdrift_full_producers.Kr85GenInLAr.T1:                 3000000.
+dunefd_horizdrift_full_producers.Ar42GenInLAr.T0:                -2246000.
+dunefd_horizdrift_full_producers.Ar42GenInLAr.T1:                 3000000.
+dunefd_horizdrift_full_producers.K42From42ArGenInLAr.T0:         -2246000.
+dunefd_horizdrift_full_producers.K42From42ArGenInLAr.T1:          3000000.
+dunefd_horizdrift_full_producers.Rn222ChainRn222GenInLAr.T0:     -2246000.
+dunefd_horizdrift_full_producers.Rn222ChainRn222GenInLAr.T1:      3000000.
+dunefd_horizdrift_full_producers.Rn222ChainPo218GenInLAr.T0:     -2246000.
+dunefd_horizdrift_full_producers.Rn222ChainPo218GenInLAr.T1:      3000000.
+dunefd_horizdrift_full_producers.Rn222ChainPb214GenInLAr.T0:     -2246000.
+dunefd_horizdrift_full_producers.Rn222ChainPb214GenInLAr.T1:      3000000.
+dunefd_horizdrift_full_producers.Rn222ChainBi214GenInLAr.T0:     -2246000.
+dunefd_horizdrift_full_producers.Rn222ChainBi214GenInLAr.T1:      3000000.
+dunefd_horizdrift_full_producers.Rn222ChainPb210GenInLAr.T0:     -2246000.
+dunefd_horizdrift_full_producers.Rn222ChainPb210GenInLAr.T1:      3000000.
+dunefd_horizdrift_full_producers.Rn220ChainPb212GenInLAr.T0:     -2246000.
+dunefd_horizdrift_full_producers.Rn220ChainPb212GenInLAr.T1:      3000000.
+dunefd_horizdrift_full_producers.K40GenInCPA.T0:                 -2246000.
+dunefd_horizdrift_full_producers.K40GenInCPA.T1:                  3000000.
+dunefd_horizdrift_full_producers.U238ChainGenInCPA.T0:           -2246000.
+dunefd_horizdrift_full_producers.U238ChainGenInCPA.T1:            3000000.
+dunefd_horizdrift_full_producers.Th232ChainGenInCPA.T0:          -2246000.
+dunefd_horizdrift_full_producers.Th232ChainGenInCPA.T1:           3000000.
+dunefd_horizdrift_full_producers.K42From42ArGenInCPA.T0:         -2246000.
+dunefd_horizdrift_full_producers.K42From42ArGenInCPA.T1:          3000000.
+dunefd_horizdrift_full_producers.Rn222ChainPo218GenInCPA.T0:     -2246000.
+dunefd_horizdrift_full_producers.Rn222ChainPo218GenInCPA.T1:      3000000.
+dunefd_horizdrift_full_producers.Rn222ChainPb214GenInCPA.T0:     -2246000.
+dunefd_horizdrift_full_producers.Rn222ChainPb214GenInCPA.T1:      3000000.
+dunefd_horizdrift_full_producers.Rn222ChainBi214GenInCPA.T0:     -2246000.
+dunefd_horizdrift_full_producers.Rn222ChainBi214GenInCPA.T1:      3000000.
+dunefd_horizdrift_full_producers.Rn222ChainPb210GenInCPA.T0:     -2246000.
+dunefd_horizdrift_full_producers.Rn222ChainPb210GenInCPA.T1:      3000000.
+dunefd_horizdrift_full_producers.Rn222ChainFromBi210GenInCPA.T0: -2246000.
+dunefd_horizdrift_full_producers.Rn222ChainFromBi210GenInCPA.T1:  3000000.
+dunefd_horizdrift_full_producers.Rn220ChainFromPb212GenInCPA.T0: -2246000.
+dunefd_horizdrift_full_producers.Rn220ChainFromPb212GenInCPA.T1:  3000000.
+dunefd_horizdrift_full_producers.Co60GenInAPA.T0:                -2246000.
+dunefd_horizdrift_full_producers.Co60GenInAPA.T1:                 3000000.
+dunefd_horizdrift_full_producers.U238ChainGenInAPA.T0:           -2246000.
+dunefd_horizdrift_full_producers.U238ChainGenInAPA.T1:            3000000.
+dunefd_horizdrift_full_producers.Th232ChainGenInAPA.T0:          -2246000.
+dunefd_horizdrift_full_producers.Th232ChainGenInAPA.T1:           3000000.
+dunefd_horizdrift_full_producers.Rn222ChainGenInPDS.T0:          -2246000.
+dunefd_horizdrift_full_producers.Rn222ChainGenInPDS.T1:           3000000.
+
+dunefd_backgrounds_full_specific:
+[
+   CavernwallGammasAtLArFull,
+   foamGammasAtLArFull,
+   CavernwallNeutronsAtLArFull,
+   CryostatNGammasAtLArFull,
+   CavernNGammasAtLArFull
+]
+
+dunefd_hd_backgrounds_full:
+[
+   @sequence::dunefd_backgrounds_common,
+   @sequence::dunefd_backgrounds_full_specific
+]
+
+END_PROLOG

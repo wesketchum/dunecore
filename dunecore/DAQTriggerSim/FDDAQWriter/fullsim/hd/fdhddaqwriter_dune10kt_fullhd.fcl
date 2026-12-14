@@ -1,0 +1,8 @@
+# Write the raw digits of the full dune10kt HD detector, simulated in groups of APAs
+# (detsim_dune10kt_apagroup_notpcsigproc.fcl), to a DUNE-DAQ HDF5 raw data file.
+# The input files must be ordered so that all the groups of one event come before
+# the next event.
+
+#include "fdhddaqwriter_dune10kt_1x2x6.fcl"
+
+physics.analyzers.fdhdhdf5writer.FileNamePrefix: "fdhdsim_full_raw"

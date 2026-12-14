@@ -1,0 +1,26 @@
+# Radiological backgrounds generated inside the full dune10kt HD detector:
+# the decays in the liquid argon, CPAs, APA frames and photon detectors, which
+# are placed by geometry volume name.  The backgrounds from outside the
+# cryostat and from the APA boards are left out: their generators use boxes
+# with 1x2x2 or 1x2x6 coordinates.
+
+#include "prodbackground_radiological_decay0_dune10kt_common.fcl"
+
+physics.producers:
+{
+   @table::physics.producers
+   @table::dunefd_horizdrift_common_producers
+}
+
+# The x profiles of the radon daughters in the argon are polynomials fitted
+# for |x| < 3.6 m (one APA plane); they go negative across the full width and
+# the generator stops.  Without a profile the decays are uniform in the argon.
+physics.producers.Rn222ChainPo218GenInLAr.distrib_x: @erase
+physics.producers.Rn222ChainPb214GenInLAr.distrib_x: @erase
+physics.producers.Rn222ChainBi214GenInLAr.distrib_x: @erase
+physics.producers.Rn222ChainPb210GenInLAr.distrib_x: @erase
+physics.producers.Rn220ChainPb212GenInLAr.distrib_x: @erase
+
+physics.simulate: [ rns, @sequence::dunefd_backgrounds_common ]
+
+outputs.out1.fileName: "radbkg_gen.root"

@@ -1,0 +1,12 @@
+# Print the generator-level truth of the neutrino interaction.
+process_name: DumpTruth
+source: { module_type: RootInput }
+physics:
+{
+  analyzers:
+  {
+    dump: { module_type: DumpMCTruth  InputTruth: [ "generator" ]  OutputCategory: "DumpMCTruth"  PointsPerLine: 2 }
+  }
+  ana:       [ dump ]
+  end_paths: [ ana ]
+}

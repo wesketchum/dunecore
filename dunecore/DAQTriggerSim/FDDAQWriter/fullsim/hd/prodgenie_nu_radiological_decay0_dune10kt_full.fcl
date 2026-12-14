@@ -1,0 +1,16 @@
+# Beam neutrino interactions (prodgenie_nu_dune10kt.fcl) with radiological
+# backgrounds in the same event, in the full dune10kt HD detector
+# (see radiological_decay0_dune10kt_full.fcl).
+
+#include "radiological_decay0_dune10kt_full.fcl"
+#include "prodgenie_nu_dune10kt.fcl"
+
+physics.producers:
+{
+   @table::physics.producers
+   @table::dunefd_horizdrift_full_producers
+}
+
+physics.simulate: [ @sequence::physics.simulate, @sequence::dunefd_hd_backgrounds_full ]
+
+outputs.out1.fileName: "prodgenie_nu_radiological_decay0_dune10kt_full_gen.root"
