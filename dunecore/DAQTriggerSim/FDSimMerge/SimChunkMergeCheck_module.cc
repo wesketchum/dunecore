@@ -112,6 +112,8 @@ void dune::SimChunkMergeCheck::analyze(art::Event const& e)
   art::FindOneP<simb::MCTruth, sim::GeneratedParticleInfo> const truthOf(
     particleHandle, e, fParticleLabel);
   std::size_t nNoTruth = 0, nPrimaryNoIndex = 0, nPrimaryMismatch = 0, nSecondaryMismatch = 0;
+  std::size_t nPdgMismatch = 0, nPositionMismatch = 0, nMomentumMismatch = 0, nEnergyMismatch = 0;
+  int nExamples = 0;
   std::set<art::Ptr<simb::MCTruth>> truths;
   for (std::size_t k = 0; k < particles.size(); ++k) {
     auto const& p = particles[k];
@@ -133,10 +135,26 @@ void dune::SimChunkMergeCheck::analyze(art::Event const& e)
         continue;
       }
       auto const& g = truth->GetParticle(index);
-      bool const same = g.PdgCode() == p.PdgCode() && std::abs(g.Vx() - p.Vx()) < 1e-3 &&
-                        std::abs(g.Vy() - p.Vy()) < 1e-3 && std::abs(g.Vz() - p.Vz()) < 1e-3 &&
-                        std::abs(g.E() - p.E()) < 1e-6 * (1. + std::abs(g.E()));
-      if (!same) ++nPrimaryMismatch;
+      bool const samePdg = g.PdgCode() == p.PdgCode();
+      bool const samePosition = std::abs(g.Vx() - p.Vx()) < 1e-3 &&
+                                std::abs(g.Vy() - p.Vy()) < 1e-3 &&
+                                std::abs(g.Vz() - p.Vz()) < 1e-3;
+      bool const sameMomentum = std::abs(g.P() - p.P()) < 1e-6 * (1. + std::abs(g.P()));
+      bool const sameEnergy = std::abs(g.E() - p.E()) < 1e-6 * (1. + std::abs(g.E()));
+      if (!samePdg) ++nPdgMismatch;
+      if (!samePosition) ++nPositionMismatch;
+      if (!sameMomentum) ++nMomentumMismatch;
+      if (!sameEnergy) ++nEnergyMismatch;
+      if (!(samePdg && samePosition && sameMomentum)) ++nPrimaryMismatch;
+      if (!(samePdg && samePosition && sameMomentum && sameEnergy) && nExamples < 8) {
+        ++nExamples;
+        std::cout << tag << "example id " << p.TrackId() << " pdg " << p.PdgCode() << "/"
+                  << g.PdgCode() << " x " << p.Vx() << "/" << g.Vx() << " y " << p.Vy() << "/"
+                  << g.Vy() << " z " << p.Vz() << "/" << g.Vz() << " P " << p.P() << "/" << g.P()
+                  << " E " << p.E() << "/" << g.E() << " mass " << p.Mass() << "/" << g.Mass()
+                  << " status " << g.StatusCode() << " index " << index << " of "
+                  << truth->NParticles() << "\n";
+      }
     }
     else {
       auto const mother = indexOfId.find(p.Mother());
@@ -146,8 +164,11 @@ void dune::SimChunkMergeCheck::analyze(art::Event const& e)
   nErrors += nNoTruth + nPrimaryNoIndex + nPrimaryMismatch + nSecondaryMismatch;
   std::cout << tag << "particles_without_truth " << nNoTruth << " truth_products "
             << truths.size() << " primaries_without_generator_index " << nPrimaryNoIndex
-            << " primaries_not_matching_generator " << nPrimaryMismatch
-            << " secondaries_with_other_truth_than_mother " << nSecondaryMismatch << "\n";
+            << " primaries_not_matching_generator " << nPrimaryMismatch << " (pdg "
+            << nPdgMismatch << " position " << nPositionMismatch << " momentum "
+            << nMomentumMismatch << ") energy_only_differs "
+            << nEnergyMismatch << " secondaries_with_other_truth_than_mother "
+            << nSecondaryMismatch << "\n";
 
   std::unordered_set<int> depositIds;
   for (auto const& label : fDepositLabels) {
