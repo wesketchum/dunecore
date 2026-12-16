@@ -1,0 +1,24 @@
+BEGIN_PROLOG
+
+# Merges the Geant4 products of the chunks of one event (see SimChunkMerger_module.cc).
+# Set InputLabels to the module labels of the chunks. Name the module "largeant" in the
+# merge job and everything downstream finds the merged products under the usual label.
+dune_sim_chunk_merger:
+{
+  module_type:            "SimChunkMerger"
+  InputLabels:            []
+  TrackIDOffsetStep:      10000000
+  EnergyDepositInstances: [ "LArG4DetectorServicevolTPCActive" ]
+  Prune:                  true
+  ReleaseInputs:          true
+}
+
+dune_sim_chunk_merge_check:
+{
+  module_type:   "SimChunkMergeCheck"
+  ParticleLabel: "largeant"
+  DepositLabels: [ "largeant:LArG4DetectorServicevolTPCActive" ]
+  FailOnError:   true
+}
+
+END_PROLOG

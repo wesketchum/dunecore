@@ -8,6 +8,7 @@ add_subdirectory(Service)
 
 add_subdirectory(FDHDDAQWriter)
 add_subdirectory(FDDAQWriter)
+add_subdirectory(FDSimMerge)
 
 #install_fhicl()
 #install_headers()
