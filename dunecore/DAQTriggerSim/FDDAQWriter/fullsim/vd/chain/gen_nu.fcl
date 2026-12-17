@@ -1,0 +1,8 @@
+# First generation step of the chain: the beam neutrino alone.
+# The radiological backgrounds are added by gen_rad.fcl in a second step, which keeps
+# each step's memory well under 2 GB (together they reach 2.0 GB).
+
+#include "prodgenie_nu_dunevd10kt.fcl"
+
+services.TimeTracker:   {}
+services.MemoryTracker: {}

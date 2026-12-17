@@ -1,0 +1,166 @@
+# Second generation step of the chain: the radiological backgrounds of the full dunevd10kt
+# detector (radiological_decay0_dunevd10kt_full.fcl), added to an event that already has
+# the neutrino (gen_nu.fcl).
+#
+# Two sources have too many primaries for one Geant4 step in a 2 GB slot, so they are
+# generated in pieces that Geant4 can take one at a time (run_chain.sh):
+#  - Ar-39 in the argon: two generators of half the rate each;
+#  - the cavern-wall gammas: one generator per plane instead of one for all six, and the
+#    four large planes (top, bottom, low y, high y) as two generators of half the rate each.
+# Two independent Poisson sources of half the rate are the same source as one of the full
+# rate, so the physics content is unchanged. The planes, rates and time window are those of
+# dunevd10kt_full_gammas_from_cavernwall_atLAr. The six-plane generator
+# CavernwallGammasAtLArFull is not run.
+
+#include "prodgenie_nu_radiological_decay0_dunevd10kt_full.fcl"
+
+process_name: RadGen
+
+services.TimeTracker:   {}
+services.MemoryTracker: {}
+
+source: { module_type: RootInput }
+
+physics.producers.Ar39GenInLAr.BqPercc: 0.705e-3   # half of 1.41e-3
+physics.producers.Ar39GenInLArB: { module_type: "Decay0Gen"  isotope: "Ar39"  material: "LAr"  volume_rand: "volCryostat"  BqPercc: 0.705e-3 }
+
+# One plane each, in two generators of half the rate (0.52552 = 1.05104 / 2).
+physics.producers.CavernwallGammasTopA: @local::dunevd10kt_full_gammas_from_cavernwall_atLAr
+physics.producers.CavernwallGammasTopA.Nuclide:  [ "FDcavernGammasAtLArFlux" ]
+physics.producers.CavernwallGammasTopA.Material: [ ".*" ]
+physics.producers.CavernwallGammasTopA.BqPercc:  [ 0.52552 ]
+physics.producers.CavernwallGammasTopA.T0: [ -4285000. ]
+physics.producers.CavernwallGammasTopA.T1: [ 4285000. ]
+physics.producers.CavernwallGammasTopA.X0: [ 677. ]
+physics.producers.CavernwallGammasTopA.X1: [ 678. ]
+physics.producers.CavernwallGammasTopA.Y0: [ -750. ]
+physics.producers.CavernwallGammasTopA.Y1: [ 750. ]
+physics.producers.CavernwallGammasTopA.Z0: [ -103. ]
+physics.producers.CavernwallGammasTopA.Z1: [ 6080. ]
+
+physics.producers.CavernwallGammasTopB: @local::dunevd10kt_full_gammas_from_cavernwall_atLAr
+physics.producers.CavernwallGammasTopB.Nuclide:  [ "FDcavernGammasAtLArFlux" ]
+physics.producers.CavernwallGammasTopB.Material: [ ".*" ]
+physics.producers.CavernwallGammasTopB.BqPercc:  [ 0.52552 ]
+physics.producers.CavernwallGammasTopB.T0: [ -4285000. ]
+physics.producers.CavernwallGammasTopB.T1: [ 4285000. ]
+physics.producers.CavernwallGammasTopB.X0: [ 677. ]
+physics.producers.CavernwallGammasTopB.X1: [ 678. ]
+physics.producers.CavernwallGammasTopB.Y0: [ -750. ]
+physics.producers.CavernwallGammasTopB.Y1: [ 750. ]
+physics.producers.CavernwallGammasTopB.Z0: [ -103. ]
+physics.producers.CavernwallGammasTopB.Z1: [ 6080. ]
+
+physics.producers.CavernwallGammasBottomA: @local::dunevd10kt_full_gammas_from_cavernwall_atLAr
+physics.producers.CavernwallGammasBottomA.Nuclide:  [ "FDcavernGammasAtLArFlux" ]
+physics.producers.CavernwallGammasBottomA.Material: [ ".*" ]
+physics.producers.CavernwallGammasBottomA.BqPercc:  [ 0.52552 ]
+physics.producers.CavernwallGammasBottomA.T0: [ -4285000. ]
+physics.producers.CavernwallGammasBottomA.T1: [ 4285000. ]
+physics.producers.CavernwallGammasBottomA.X0: [ -678. ]
+physics.producers.CavernwallGammasBottomA.X1: [ -677. ]
+physics.producers.CavernwallGammasBottomA.Y0: [ -750. ]
+physics.producers.CavernwallGammasBottomA.Y1: [ 750. ]
+physics.producers.CavernwallGammasBottomA.Z0: [ -103. ]
+physics.producers.CavernwallGammasBottomA.Z1: [ 6080. ]
+
+physics.producers.CavernwallGammasBottomB: @local::dunevd10kt_full_gammas_from_cavernwall_atLAr
+physics.producers.CavernwallGammasBottomB.Nuclide:  [ "FDcavernGammasAtLArFlux" ]
+physics.producers.CavernwallGammasBottomB.Material: [ ".*" ]
+physics.producers.CavernwallGammasBottomB.BqPercc:  [ 0.52552 ]
+physics.producers.CavernwallGammasBottomB.T0: [ -4285000. ]
+physics.producers.CavernwallGammasBottomB.T1: [ 4285000. ]
+physics.producers.CavernwallGammasBottomB.X0: [ -678. ]
+physics.producers.CavernwallGammasBottomB.X1: [ -677. ]
+physics.producers.CavernwallGammasBottomB.Y0: [ -750. ]
+physics.producers.CavernwallGammasBottomB.Y1: [ 750. ]
+physics.producers.CavernwallGammasBottomB.Z0: [ -103. ]
+physics.producers.CavernwallGammasBottomB.Z1: [ 6080. ]
+
+physics.producers.CavernwallGammasLowYA: @local::dunevd10kt_full_gammas_from_cavernwall_atLAr
+physics.producers.CavernwallGammasLowYA.Nuclide:  [ "FDcavernGammasAtLArFlux" ]
+physics.producers.CavernwallGammasLowYA.Material: [ ".*" ]
+physics.producers.CavernwallGammasLowYA.BqPercc:  [ 0.52552 ]
+physics.producers.CavernwallGammasLowYA.T0: [ -4285000. ]
+physics.producers.CavernwallGammasLowYA.T1: [ 4285000. ]
+physics.producers.CavernwallGammasLowYA.X0: [ -677. ]
+physics.producers.CavernwallGammasLowYA.X1: [ 677. ]
+physics.producers.CavernwallGammasLowYA.Y0: [ -751. ]
+physics.producers.CavernwallGammasLowYA.Y1: [ -750. ]
+physics.producers.CavernwallGammasLowYA.Z0: [ -103. ]
+physics.producers.CavernwallGammasLowYA.Z1: [ 6080. ]
+
+physics.producers.CavernwallGammasLowYB: @local::dunevd10kt_full_gammas_from_cavernwall_atLAr
+physics.producers.CavernwallGammasLowYB.Nuclide:  [ "FDcavernGammasAtLArFlux" ]
+physics.producers.CavernwallGammasLowYB.Material: [ ".*" ]
+physics.producers.CavernwallGammasLowYB.BqPercc:  [ 0.52552 ]
+physics.producers.CavernwallGammasLowYB.T0: [ -4285000. ]
+physics.producers.CavernwallGammasLowYB.T1: [ 4285000. ]
+physics.producers.CavernwallGammasLowYB.X0: [ -677. ]
+physics.producers.CavernwallGammasLowYB.X1: [ 677. ]
+physics.producers.CavernwallGammasLowYB.Y0: [ -751. ]
+physics.producers.CavernwallGammasLowYB.Y1: [ -750. ]
+physics.producers.CavernwallGammasLowYB.Z0: [ -103. ]
+physics.producers.CavernwallGammasLowYB.Z1: [ 6080. ]
+
+physics.producers.CavernwallGammasHighYA: @local::dunevd10kt_full_gammas_from_cavernwall_atLAr
+physics.producers.CavernwallGammasHighYA.Nuclide:  [ "FDcavernGammasAtLArFlux" ]
+physics.producers.CavernwallGammasHighYA.Material: [ ".*" ]
+physics.producers.CavernwallGammasHighYA.BqPercc:  [ 0.52552 ]
+physics.producers.CavernwallGammasHighYA.T0: [ -4285000. ]
+physics.producers.CavernwallGammasHighYA.T1: [ 4285000. ]
+physics.producers.CavernwallGammasHighYA.X0: [ -677. ]
+physics.producers.CavernwallGammasHighYA.X1: [ 677. ]
+physics.producers.CavernwallGammasHighYA.Y0: [ 750. ]
+physics.producers.CavernwallGammasHighYA.Y1: [ 751. ]
+physics.producers.CavernwallGammasHighYA.Z0: [ -103. ]
+physics.producers.CavernwallGammasHighYA.Z1: [ 6080. ]
+
+physics.producers.CavernwallGammasHighYB: @local::dunevd10kt_full_gammas_from_cavernwall_atLAr
+physics.producers.CavernwallGammasHighYB.Nuclide:  [ "FDcavernGammasAtLArFlux" ]
+physics.producers.CavernwallGammasHighYB.Material: [ ".*" ]
+physics.producers.CavernwallGammasHighYB.BqPercc:  [ 0.52552 ]
+physics.producers.CavernwallGammasHighYB.T0: [ -4285000. ]
+physics.producers.CavernwallGammasHighYB.T1: [ 4285000. ]
+physics.producers.CavernwallGammasHighYB.X0: [ -677. ]
+physics.producers.CavernwallGammasHighYB.X1: [ 677. ]
+physics.producers.CavernwallGammasHighYB.Y0: [ 750. ]
+physics.producers.CavernwallGammasHighYB.Y1: [ 751. ]
+physics.producers.CavernwallGammasHighYB.Z0: [ -103. ]
+physics.producers.CavernwallGammasHighYB.Z1: [ 6080. ]
+
+# The two z planes together, full rate.
+physics.producers.CavernwallGammasZ: @local::dunevd10kt_full_gammas_from_cavernwall_atLAr
+physics.producers.CavernwallGammasZ.Nuclide:  [ "FDcavernGammasAtLArFlux", "FDcavernGammasAtLArFlux" ]
+physics.producers.CavernwallGammasZ.Material: [ ".*", ".*" ]
+physics.producers.CavernwallGammasZ.BqPercc:  [ 1.05104, 1.05104 ]
+physics.producers.CavernwallGammasZ.T0: [ -4285000., -4285000. ]
+physics.producers.CavernwallGammasZ.T1: [  4285000.,  4285000. ]
+physics.producers.CavernwallGammasZ.X0: [ -677., -677. ]
+physics.producers.CavernwallGammasZ.X1: [  677.,  677. ]
+physics.producers.CavernwallGammasZ.Y0: [ -750., -750. ]
+physics.producers.CavernwallGammasZ.Y1: [  750.,  750. ]
+physics.producers.CavernwallGammasZ.Z0: [ -103.5, 6079.5 ]
+physics.producers.CavernwallGammasZ.Z1: [ -102.5, 6080.5 ]
+
+# Everything but the neutrino and the six-plane gamma generator. run_chain.sh reads the
+# lists "small" and "large" from this file to build the Geant4 chunks: the small sources go
+# into one chunk with the neutrino, each large one is a chunk of its own.
+# small: K40GenInAnode U238ChainGenInAnode Th232ChainGenInAnode K40GenInCathode U238ChainGenInCathode Th232ChainGenInCathode Kr85GenInLAr Ar42GenInLAr K42From42ArGenInLAr K42From42ArGenInCathodeMeshFull Rn222ChainRn222GenInLAr Rn222ChainPo218GenInLAr Rn222ChainPb214GenInLAr Rn222ChainBi214GenInLAr Rn222ChainPb210GenInLAr Rn220ChainPb212GenInLAr Rn222ChainGenInPDS Rn222ChainFromPo218GenInCathodeMeshFull Rn222ChainFromPb214GenInCathodeMeshFull Rn222ChainFromBi214GenInCathodeMeshFull Rn222ChainFromPb210GenInCathodeMeshFull Rn222ChainFromBi210GenInCathodeMeshFull Rn220ChainFromPb212GenInCathodeMeshFull foamGammasAtLArFull CavernwallNeutronsAtLArFull CryostatNGammasAtLArFull CavernNGammasAtLArFull
+# large: Ar39GenInLAr Ar39GenInLArB CavernwallGammasTopA CavernwallGammasTopB CavernwallGammasBottomA CavernwallGammasBottomB CavernwallGammasLowYA CavernwallGammasLowYB CavernwallGammasHighYA CavernwallGammasHighYB CavernwallGammasZ
+physics.simulate: [
+  K40GenInAnode, U238ChainGenInAnode, Th232ChainGenInAnode,
+  K40GenInCathode, U238ChainGenInCathode, Th232ChainGenInCathode,
+  Kr85GenInLAr, Ar42GenInLAr, K42From42ArGenInLAr, K42From42ArGenInCathodeMeshFull,
+  Rn222ChainRn222GenInLAr, Rn222ChainPo218GenInLAr, Rn222ChainPb214GenInLAr,
+  Rn222ChainBi214GenInLAr, Rn222ChainPb210GenInLAr, Rn220ChainPb212GenInLAr,
+  Rn222ChainGenInPDS,
+  Rn222ChainFromPo218GenInCathodeMeshFull, Rn222ChainFromPb214GenInCathodeMeshFull,
+  Rn222ChainFromBi214GenInCathodeMeshFull, Rn222ChainFromPb210GenInCathodeMeshFull,
+  Rn222ChainFromBi210GenInCathodeMeshFull, Rn220ChainFromPb212GenInCathodeMeshFull,
+  foamGammasAtLArFull, CavernwallNeutronsAtLArFull, CryostatNGammasAtLArFull, CavernNGammasAtLArFull,
+  Ar39GenInLAr, Ar39GenInLArB,
+  CavernwallGammasTopA, CavernwallGammasTopB, CavernwallGammasBottomA, CavernwallGammasBottomB,
+  CavernwallGammasLowYA, CavernwallGammasLowYB, CavernwallGammasHighYA, CavernwallGammasHighYB,
+  CavernwallGammasZ
+]
