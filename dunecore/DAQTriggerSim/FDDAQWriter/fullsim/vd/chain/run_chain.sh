@@ -2,7 +2,15 @@
 # One event of the full dunevd10kt detector (beam neutrino plus radiologicals), simulated as a
 # chain of lar processes that each stay well under 2 GB.
 #
-#   run_chain.sh [-a anodes per Wire-Cell step] [-n number of anodes] stage [stage ...]
+#   run_chain.sh [-g generator fcl] [-a anodes per Wire-Cell step] [-n number of anodes]
+#                [-w grid spec name] stage [stage ...]
+#
+# -g  the first step's configuration: gen_nu.fcl (beam neutrino, the default), gen_atm.fcl
+#     (atmospheric neutrino) or gen_cosmic.fcl (one MUSUN muon). Radiologicals are always added.
+# -w  run nothing: write every step's configuration into the current directory, with copies
+#     of the fcl files they include, and grid_steps.json, the grid_tarball and grid_test steps
+#     of the dunesw job service for the same chain under the given spec name (see ../grid).
+#     The directory must be <area>/runs/<name>.
 #
 # Stages:
 #   sim   generation (2 steps), Geant4 in chunks (12 steps), merge and prune, IonAndScint
@@ -28,21 +36,35 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 VD=$(dirname "$HERE")
 per_step=""
 nanodes=320
-while getopts "a:n:" opt; do
+gen=gen_nu.fcl
+write=""
+usage="usage: run_chain.sh [-g generator fcl] [-a anodes per step] [-n anodes] [-w grid spec name] sim|raw|wire ..."
+while getopts "a:n:g:w:" opt; do
   case $opt in
     a) per_step=$OPTARG ;;
     n) nanodes=$OPTARG ;;
-    *) echo "usage: run_chain.sh [-a anodes per step] [-n anodes] sim|raw|wire ..."; exit 2 ;;
+    g) gen=$OPTARG ;;
+    w) write=$OPTARG ;;
+    *) echo "$usage"; exit 2 ;;
   esac
 done
 shift $((OPTIND - 1))
-[ $# -gt 0 ] || { echo "usage: run_chain.sh [-a anodes per step] [-n anodes] sim|raw|wire ..."; exit 2; }
+[ $# -gt 0 ] || { echo "$usage"; exit 2; }
+[ -f "$HERE/$gen" ] || { echo "run_chain.sh: no $gen in $HERE"; exit 2; }
 export FHICL_FILE_PATH=$PWD:$HERE:$VD:$FHICL_FILE_PATH
 wirecell_path_base=${WIRECELL_PATH:-}
+if [ -n "$write" ]; then
+  case $PWD in */runs/*) ;; *) echo "run_chain.sh -w: run it in <area>/runs/<name>"; exit 2 ;; esac
+  : > stages.txt
+fi
 
-step() { # step <tag> <lar arguments>: run one lar process, record it, stop the chain if it fails
+step() { # step <tag> -c <fcl> <lar arguments>: run one lar process, record it, stop the chain if it fails
   local tag=$1
   shift
+  if [ -n "$write" ]; then # the grid job runs the same steps in this order
+    echo "$tag $2" >> stages.txt
+    return 0
+  fi
   /usr/bin/time -v lar "$@" > "$tag.log" 2>&1
   local status=$?
   local peak wall
@@ -64,11 +86,11 @@ sim_stage() {
   small=$(sed -n 's/^# small: //p' "$HERE/gen_rad.fcl")
   large=$(sed -n 's/^# large: //p' "$HERE/gen_rad.fcl")
 
-  step gen_nu -c gen_nu.fcl -n 1 -o gen_nu.root
-  step gen_rad -c gen_rad.fcl -s gen_nu.root -o gen.root
-  rm -f gen_nu.root
+  step gen -c "$gen" -n 1 -o gen_first.root
+  step rad -c gen_rad.fcl -s gen_first.root -o gen.root
+  rm -f gen_first.root
 
-  # Geant4: the neutrino with the small sources, then each large source on its own.
+  # Geant4: the first generator (label "generator") with the small sources, then each large source on its own.
   local k=0 in=gen.root labels="" inputs
   for chunk in "generator $small" $large; do
     inputs=$(quoted $chunk)
@@ -126,8 +148,33 @@ source: { module_type: RootInput }
 physics: { analyzers: { check: @local::dune_sim_chunk_merge_check }  e: [ check ]  end_paths: [ e ] }
 physics.analyzers.check.DepositLabels: [ "IonAndScint" ]
 EOF
+  # The check writes no file, so it is not a step of the grid job.
+  [ -n "$write" ] && return 0
   step check -c check.fcl -s sim.root
   grep -h SIMCHUNKCHECK check.log | grep -v example | tee -a chain_summary.txt
+}
+
+wirecell_config() { # wirecell_config raw|wire <overlay>: the Wire-Cell configuration of a mode, as
+  # files in the current directory that refer to each other by base name (a grid job gets them
+  # in one flat directory). fdsimchain-<mode>.jsonnet is the release's entry point with its
+  # imports of the modified files redirected; everything else still comes from the release.
+  local mode=$1 dir=$HERE/$2/pgrapher/experiment/dune10kt-vd
+  local rel=pgrapher/experiment/dune10kt-vd/wcls-fdvd-sim-sigproc top="" d part
+  local IFS=:
+  for d in $wirecell_path_base; do
+    [ -f "$d/$rel.jsonnet" ] && { top=$d/$rel.jsonnet; break; }
+  done
+  unset IFS
+  [ -n "$top" ] || { echo "run_chain.sh: $rel.jsonnet is not on WIRECELL_PATH"; exit 1; }
+  cp "$top" "fdsimchain-$mode.jsonnet"
+  chmod u+w "fdsimchain-$mode.jsonnet"
+  for part in common multi; do
+    [ -f "$dir/wcls-fdvd-sim-sigproc-$part.jsonnet" ] || continue
+    cp "$dir/wcls-fdvd-sim-sigproc-$part.jsonnet" "fdsimchain-$mode-$part.jsonnet"
+    sed -i "s,'$rel-$part.jsonnet','fdsimchain-$mode-$part.jsonnet'," "fdsimchain-$mode.jsonnet"
+    grep -q "'fdsimchain-$mode-$part.jsonnet'" "fdsimchain-$mode.jsonnet" ||
+      { echo "run_chain.sh: $top does not import $rel-$part.jsonnet as expected"; exit 1; }
+  done
 }
 
 wirecell_stage() { # wirecell_stage raw|wire
@@ -137,8 +184,9 @@ wirecell_stage() { # wirecell_stage raw|wire
   else
     per=${per_step:-16}; overlay=sp; extra="--no-rawdigits"; level=1
   fi
-  [ -f sim.root ] || { echo "run_chain.sh: no sim.root here; run the sim stage first"; exit 1; }
-  export WIRECELL_PATH=$HERE/$overlay:$wirecell_path_base
+  [ -n "$write" ] || [ -f sim.root ] || { echo "run_chain.sh: no sim.root here; run the sim stage first"; exit 1; }
+  wirecell_config "$mode" "$overlay"
+  export WIRECELL_PATH=$PWD:$wirecell_path_base
   local in=sim.root first last tag
   for first in $(seq 0 "$per" $((nanodes - 1))); do
     last=$((first + per - 1))
@@ -149,6 +197,7 @@ wirecell_stage() { # wirecell_stage raw|wire
     [ "$mode" = raw ] && sed -i 's/, "wclsFrameSaver:spsignals[0-9]*"//' "$tag.fcl"
     cat >> "$tag.fcl" <<EOF
 process_name: detsim$tag
+physics.producers.tpcrawdecoder.wcls_main.configs: [ "fdsimchain-$mode.jsonnet" ]
 # One anode at a time: with TbbFlow the peak depends on how many anodes are in flight.
 physics.producers.tpcrawdecoder.wcls_main.params.engine: "Pgrapher"
 physics.producers.tpcrawdecoder.wcls_main.apps: [ "Pgrapher" ]
@@ -166,6 +215,7 @@ EOF
     [ $in != sim.root ] && rm -f $in
     in=$tag.root
   done
+  [ -n "$write" ] && return 0
   mv $in event_$mode.root
   root -l -b -q "$HERE/branch_sizes.C(\"event_$mode.root\")" 2>&1 | grep SIZES | tee -a chain_summary.txt
 }
@@ -178,4 +228,23 @@ for stage in "$@"; do
     *) echo "run_chain.sh: unknown stage $stage"; exit 2 ;;
   esac
 done
-ls -la ./*.root
+if [ -z "$write" ]; then
+  ls -la ./*.root
+  exit 0
+fi
+
+# -w: everything a grid job needs, in this directory, and the job service's steps for it.
+for f in "$HERE"/*.fcl "$VD"/*.fcl; do
+  [ -f "$(basename "$f")" ] || cp "$f" .
+done
+python3 - "$write" "runs/${PWD##*/runs/}" <<'PY'
+import glob, json, sys
+name, rel = sys.argv[1], sys.argv[2]
+stages = [dict(zip(("label", "fcl"), line.split())) for line in open("stages.txt")]
+files = sorted(glob.glob("*.fcl") + glob.glob("*.jsonnet"))
+steps = [{"grid_tarball": {"files": ["%s/%s" % (rel, f) for f in files], "products": True}},
+         {"grid_test": {"name": name, "events": 1,
+                        "stages": [{"fcl": s["fcl"], "label": s["label"]} for s in stages]}}]
+json.dump(steps, open("grid_steps.json", "w"), indent=1)
+print("run_chain.sh: %d stages, %d files to ship, steps in grid_steps.json" % (len(stages), len(files)))
+PY
