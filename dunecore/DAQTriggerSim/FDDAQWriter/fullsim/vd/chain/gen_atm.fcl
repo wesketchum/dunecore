@@ -1,0 +1,8 @@
+# First generation step of the chain for atmospheric neutrinos: one GENIE interaction from the
+# Honda flux at solar maximum, weighted, inside the active volume of the full dunevd10kt
+# detector. The radiological backgrounds are added by gen_rad.fcl in the next step.
+
+#include "prodgenie_atmnu_max_weighted_dunevd10kt.fcl"
+
+services.TimeTracker:   {}
+services.MemoryTracker: {}
