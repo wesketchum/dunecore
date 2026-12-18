@@ -28,8 +28,8 @@
 # not switch output files (outputs.out1.fileProperties is erased) and has its own process name.
 #
 # Run it in an empty directory, with this directory and its parent (fullsim/vd) left where
-# they are. Needs dunecore with SimChunkMerger; the raw stage needs larwirecell with the
-# wclsFrameSaver "compression" option. Each step's log is <tag>.log; chain_summary.txt has one
+# they are. Needs dunecore with SimChunkMerger, and larwirecell with wclsRandom and (for the
+# raw stage) the wclsFrameSaver "compression" option. Each step's log is <tag>.log; chain_summary.txt has one
 # line per step with its exit status, peak memory and wall time.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -168,6 +168,12 @@ wirecell_config() { # wirecell_config raw|wire <overlay>: the Wire-Cell configur
   [ -n "$top" ] || { echo "run_chain.sh: $rel.jsonnet is not on WIRECELL_PATH"; exit 1; }
   cp "$top" "fdsimchain-$mode.jsonnet"
   chmod u+w "fdsimchain-$mode.jsonnet"
+  # Wire-Cell's own Random starts every process from the same fixed seeds. wclsRandom is seeded
+  # at each event from run, subrun and event, then the first anode of the step, so noise and
+  # charge fluctuations differ between events, jobs and steps, and a job can be repeated.
+  sed -i "s|^local tools_base = tools_maker(params);|local tools_base = tools_maker(params) { random: { type: 'wclsRandom', name: '', data: { generator: 'default', seeds: [fcl_params.process_anode_indices[0]] } } };|" "fdsimchain-$mode.jsonnet"
+  grep -q "type: 'wclsRandom'" "fdsimchain-$mode.jsonnet" ||
+    { echo "run_chain.sh: $top does not make its tools as expected"; exit 1; }
   for part in common multi; do
     [ -f "$dir/wcls-fdvd-sim-sigproc-$part.jsonnet" ] || continue
     cp "$dir/wcls-fdvd-sim-sigproc-$part.jsonnet" "fdsimchain-$mode-$part.jsonnet"
@@ -198,6 +204,8 @@ wirecell_stage() { # wirecell_stage raw|wire
     cat >> "$tag.fcl" <<EOF
 process_name: detsim$tag
 physics.producers.tpcrawdecoder.wcls_main.configs: [ "fdsimchain-$mode.jsonnet" ]
+# wclsRandom first: it is seeded from the event before anything else runs
+physics.producers.tpcrawdecoder.wcls_main.inputers: [ "wclsRandom:", "wclsSimDepoSetSource:" ]
 # One anode at a time: with TbbFlow the peak depends on how many anodes are in flight.
 physics.producers.tpcrawdecoder.wcls_main.params.engine: "Pgrapher"
 physics.producers.tpcrawdecoder.wcls_main.apps: [ "Pgrapher" ]
