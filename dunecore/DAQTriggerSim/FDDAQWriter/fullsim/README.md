@@ -61,6 +61,18 @@ Measured for 10 events of neutrinos plus radiologicals on a 128-core host:
 - The standard Geant4 job with photon simulation took 311 s and 12.9 GB for one such event, against 66 s and 5.6 GB for the charge-only job.
 - Geant4 memory did not grow from 1 event to 10. Reducing it further has not been looked at.
 
+## Vertical drift in 2 GB (`vd/chain/`)
+
+`vd/chain/run_chain.sh` simulates one event of the whole detector as a chain of `lar` processes that each stay below 2 GB, and writes it as one art event with one collection per anode: Fibonacci-compressed `raw::RawDigit` (stage `raw`) or `recob::Wire` (stage `wire`), with all `simb::MCTruth` and the particles that lead to charge in the TPC. It does not write DAQ HDF5 files.
+
+```
+mkdir run && cd run
+<this directory>/vd/chain/run_chain.sh sim raw              # beam neutrino, raw digits
+<this directory>/vd/chain/run_chain.sh -g gen_cosmic.fcl sim wire
+```
+
+The header of the script describes the stages, the options (`-g` for the generator, `-w` to write the configuration of a grid job without running) and what a step must respect. It needs this branch of dunecore built (`FDSimMerge`), and larwirecell branch `wketchum/framesaver_compression` built for the `compression` option of `wclsFrameSaver` and for `wclsRandom`.
+
 ## Horizontal drift (`hd/`)
 
 Copy `hd/` to a run directory and, in it:
