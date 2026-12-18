@@ -9,7 +9,7 @@
 #     (atmospheric neutrino) or gen_cosmic.fcl (one MUSUN muon). Radiologicals are always added.
 # -w  run nothing: write every step's configuration into the current directory, with copies
 #     of the fcl files they include, and grid_steps.json, the grid_tarball and grid_test steps
-#     of the dunesw job service for the same chain under the given spec name (see ../grid).
+#     of the dunesw job service for the same chain under the given spec name.
 #     The directory must be <area>/runs/<name>.
 #
 # Stages:
