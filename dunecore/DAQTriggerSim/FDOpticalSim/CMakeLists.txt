@@ -1,0 +1,23 @@
+art_make(MODULE_LIBRARIES
+                        larsim::PhotonPropagation
+                        larsim::IonizationScintillation
+                        larcorealg::Geometry
+                        larcore::Geometry_Geometry_service
+                        lardataobj::Simulation
+                        dunecore::DuneObj
+                        nurandom::RandomUtils_NuRandomService_service
+                        art::Framework_Core
+                        art::Framework_Principal
+                        art::Framework_Services_Registry
+                        art::Utilities
+                        canvas::canvas
+                        messagefacility::MF_MessageLogger
+                        fhiclcpp::fhiclcpp
+                        cetlib::cetlib
+                        cetlib_except::cetlib_except
+                        CLHEP::Random
+                        BASENAME_ONLY
+)
+
+install_fhicl()
+install_source()
