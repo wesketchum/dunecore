@@ -9,6 +9,7 @@ add_subdirectory(Service)
 add_subdirectory(FDHDDAQWriter)
 add_subdirectory(FDDAQWriter)
 add_subdirectory(FDSimMerge)
+add_subdirectory(FDOpticalSim)
 
 #install_fhicl()
 #install_headers()
