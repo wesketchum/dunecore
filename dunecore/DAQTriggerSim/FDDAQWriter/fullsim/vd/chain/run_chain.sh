@@ -17,7 +17,9 @@
 #         -> sim.root: all MCTruth, the MCParticles that lead to charge in the TPC, deposits
 #   raw   Wire-Cell without signal processing, on sim.root
 #         -> event_raw.root: sim.root plus one raw::RawDigit and one sim::SimChannel
-#            collection per anode (tpcrawdecoder:daq<k>, simpleSC<k>), digits Fibonacci-compressed
+#            collection per anode (tpcrawdecoder:daq<k>, simpleSC<k>), digits Fibonacci-compressed,
+#            and the trigger primitives of each step's anodes (absolute running sum, one
+#            collection per step: tpmakerTPCAbsRunningSum::detsimraw<first anode>)
 #   wire  Wire-Cell with signal processing and no raw digits, on sim.root
 #         -> event_wire.root: sim.root plus recob::Wire (gauss<k>, wiener<k>) and
 #            sim::SimChannel collections per anode
@@ -29,7 +31,8 @@
 #
 # Run it in an empty directory, with this directory and its parent (fullsim/vd) left where
 # they are. Needs dunecore with SimChunkMerger, and larwirecell with wclsRandom and (for the
-# raw stage) the wclsFrameSaver "compression" option. Each step's log is <tag>.log; chain_summary.txt has one
+# raw stage) the wclsFrameSaver "compression" option and dunetrigger with a TP maker that reads
+# compressed digits and the VD absolute running sum makers. Each step's log is <tag>.log; chain_summary.txt has one
 # line per step with its exit status, peak memory and wall time.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -183,6 +186,31 @@ wirecell_config() { # wirecell_config raw|wire <overlay>: the Wire-Cell configur
   done
 }
 
+# Anodes 0-159 are in the bottom drift volume, 160-319 in the top one (anode k is TPCs 2k and 2k+1).
+first_top_anode=160
+
+tpg_config() { # tpg_config <fcl> <first anode> <last anode>: add trigger primitive generation
+  # (dunetrigger, absolute running sum) on the digits the step makes. The maker's default tag
+  # tpcrawdecoder:daq.* has no process name, so it matches only the newest process that made
+  # such digits: this step. Top and bottom electronics have different noise and so different
+  # thresholds (trigger_primitive_makers_vd_cfg.fcl): a step must not mix the two.
+  local fcl=$1 first=$2 last=$3 maker
+  if [ "$last" -lt "$first_top_anode" ]; then
+    maker=tpmakerTPC_ABSRunningSum_vd_bottom
+  elif [ "$first" -ge "$first_top_anode" ]; then
+    maker=tpmakerTPC_ABSRunningSum_vd_top
+  else
+    echo "run_chain.sh: the step of anodes $first-$last mixes bottom and top; use an -a that divides $first_top_anode"
+    exit 2
+  fi
+  # A prolog file must be included before the first line that is not prolog.
+  sed -i '0,/^#include/s//#include "trigger_primitive_makers_vd_cfg.fcl"\n#include/' "$fcl"
+  cat >> "$fcl" <<EOF
+physics.producers.tpmakerTPCAbsRunningSum: @local::$maker
+physics.simulate: [ @sequence::physics.simulate, tpmakerTPCAbsRunningSum ]
+EOF
+}
+
 wirecell_stage() { # wirecell_stage raw|wire
   local mode=$1 per overlay extra level
   if [ "$mode" = raw ]; then
@@ -201,6 +229,7 @@ wirecell_stage() { # wirecell_stage raw|wire
     python3 "$VD/make-multisim-fcl.py" --base detsim_dunevd10kt_rawdigits.fcl --producer tpcrawdecoder $extra "$first-$last" -o "$tag.fcl" 2> /dev/null
     # nosp_fibonacci has no signal processing, so no spsignals converters
     [ "$mode" = raw ] && sed -i 's/, "wclsFrameSaver:spsignals[0-9]*"//' "$tag.fcl"
+    [ "$mode" = raw ] && tpg_config "$tag.fcl" "$first" "$last"
     cat >> "$tag.fcl" <<EOF
 process_name: detsim$tag
 physics.producers.tpcrawdecoder.wcls_main.configs: [ "fdsimchain-$mode.jsonnet" ]
