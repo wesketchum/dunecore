@@ -3,7 +3,7 @@
 # chain of lar processes that each stay well under 2 GB.
 #
 #   run_chain.sh [-g generator fcl] [-a anodes per Wire-Cell step] [-n number of anodes]
-#                [-w grid spec name] stage [stage ...]
+#                [-p photon detector groups] [-w grid spec name] stage [stage ...]
 #
 # -g  the first step's configuration: gen_nu.fcl (beam neutrino, the default), gen_atm.fcl
 #     (atmospheric neutrino) or gen_cosmic.fcl (one MUSUN muon). Radiologicals are always added.
@@ -23,6 +23,16 @@
 #   wire  Wire-Cell with signal processing and no raw digits, on sim.root
 #         -> event_wire.root: sim.root plus recob::Wire (gauss<k>, wiener<k>) and
 #            sim::SimChannel collections per anode
+#   optical  photon simulation of the TPC active volume on sim.root, in -p groups of optical
+#         detectors (default 6): argon and xenon light with PDFastSimPARGroup (the release's
+#         semi-analytical model, one group per step), then per group the SiPM response and
+#         the digitiser (the release's detsim modules)
+#         -> sim.root, replaced, with per group g<k>: sim::SimPhotonsLite and
+#            sim::OpDetBacktrackerRecord (PDFastSimAr:g<k>, PDFastSimXe:g<k>), sim::OpDetDivRec
+#            (sipmAr10ppmG<k>, sipmXe10ppmG<k>) and raw::OpDetWaveform (opdigi10ppmG<k>).
+#            Run it before raw or wire (run_chain.sh sim optical raw) to have both in one file.
+#            Not simulated: light from outside the active volume (the release's photon-library
+#            modules, which are made for the 1x8x14 geometry).
 #
 # Every step reads the output of the step before it as its primary input. art then copies
 # the earlier products to the new file without loading them (fast cloning), so a step holds
@@ -39,14 +49,16 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 VD=$(dirname "$HERE")
 per_step=""
 nanodes=320
+pdgroups=6
 gen=gen_nu.fcl
 write=""
-usage="usage: run_chain.sh [-g generator fcl] [-a anodes per step] [-n anodes] [-w grid spec name] sim|raw|wire ..."
-while getopts "a:n:g:w:" opt; do
+usage="usage: run_chain.sh [-g generator fcl] [-a anodes per step] [-n anodes] [-p photon detector groups] [-w grid spec name] sim|optical|raw|wire ..."
+while getopts "a:n:g:p:w:" opt; do
   case $opt in
     a) per_step=$OPTARG ;;
     n) nanodes=$OPTARG ;;
     g) gen=$OPTARG ;;
+    p) pdgroups=$OPTARG ;;
     w) write=$OPTARG ;;
     *) echo "$usage"; exit 2 ;;
   esac
@@ -55,6 +67,7 @@ shift $((OPTIND - 1))
 [ $# -gt 0 ] || { echo "$usage"; exit 2; }
 [ -f "$HERE/$gen" ] || { echo "run_chain.sh: no $gen in $HERE"; exit 2; }
 export FHICL_FILE_PATH=$PWD:$HERE:$VD:$FHICL_FILE_PATH
+export FW_SEARCH_PATH=$PWD:${FW_SEARCH_PATH:-}
 wirecell_path_base=${WIRECELL_PATH:-}
 if [ -n "$write" ]; then
   case $PWD in */runs/*) ;; *) echo "run_chain.sh -w: run it in <area>/runs/<name>"; exit 2 ;; esac
@@ -257,10 +270,100 @@ EOF
   root -l -b -q "$HERE/branch_sizes.C(\"event_$mode.root\")" 2>&1 | grep SIZES | tee -a chain_summary.txt
 }
 
+# Optical detectors of dunevd10kt (geo::GeometryCore::NOpDets() with the full geometry).
+nopdets=672
+
+optical_stage() {
+  [ -n "$write" ] || [ -f sim.root ] || { echo "run_chain.sh: no sim.root here; run the sim stage first"; exit 1; }
+  # The release's WireReadout for dunevd10kt maps optical detectors with the ProtoDUNE-VD table
+  # (40 detectors; geometry_dune.fcl marks the right one as still to be made), so detectors 40
+  # and up have no readout channel and the digitiser crashes. One readout channel per detector
+  # here, numbered as the detectors.
+  python3 -c '
+import json, sys
+n = int(sys.argv[1])
+json.dump([{"channel": i, "pd_type": "unknown", "eff_Ar": 0.03, "eff_Xe": 0.03, "name": "OpDet%d" % i,
+            "HardwareChannel": [{"Slot": 0, "Link": 0, "DaphneChannel": 0, "OfflineChannel": i}]}
+           for i in range(n)], sys.stdout)' "$nopdets" > dunevd10kt_pds_identity_map.json
+  cat > optical_services.fcl <<EOF
+# Services of standard_g4_dunevd10kt.fcl without the photon library, the back trackers and Geant4.
+services.PhotonVisibilityService: @erase
+services.ParticleInventoryService: @erase
+services.BackTrackerService: @erase
+services.PhotonBackTrackerService: @erase
+services.LArG4Detector: @erase
+services.PhysicsList: @erase
+services.PhysicsListHolder: @erase
+services.ActionHolder: @erase
+services.DetectorHolder: @erase
+services.MCTruthEventAction: @erase
+services.ParticleListAction: @erase
+services.LArVoxelCalculator: @erase
+services.LArFFT: @erase
+services.SignalShapingServiceDUNE: @erase
+services.TFileService.fileName: "optical_hist.root"
+services.WireReadout.PDMapTool.MappingFile: "dunevd10kt_pds_identity_map.json"
+outputs.out1.outputCommands: [ "keep *" ]
+EOF
+  local in=sim.root k first last tag species S per=$(( (nopdets + pdgroups - 1) / pdgroups ))
+  # Light: every step simulates all detectors with the same random numbers (seeded from the
+  # event and BaseSeed) and stores only its group, so the groups together are one simulation.
+  for species in ar xe; do
+    if [ $species = ar ]; then S=Ar; else S=Xe; fi
+    for k in $(seq 0 $((pdgroups - 1))); do
+      first=$((k * per)); last=$((first + per - 1)); [ $last -ge $nopdets ] && last=$((nopdets - 1))
+      tag=opt$species$k
+      cat > $tag.fcl <<EOF
+#include "standard_g4_dunevd10kt.fcl"
+#include "optical_services.fcl"
+process_name: Opt$S$k
+physics.producers: { PDFastSim$S: @local::dunevd_pdfastsim_par_$species }
+physics.producers.PDFastSim$S.module_type: "PDFastSimPARGroup"
+physics.producers.PDFastSim$S.BaseSeed: 20261219
+physics.producers.PDFastSim$S.SeedSalt: "$species"
+physics.producers.PDFastSim$S.Instance: "g$k"
+physics.producers.PDFastSim$S.OpDetGroup: [ $first, $last ]
+physics.simulate: [ PDFastSim$S ]
+EOF
+      step $tag -c $tag.fcl -s $in -o $tag.root
+      [ $in != sim.root ] && rm -f $in
+      in=$tag.root
+    done
+  done
+  # SiPM response and digitiser, one group per step: the release's sipmAr10ppm, sipmXe10ppm
+  # and opdigi10ppm (workflow_detsim_dunevd10kt.fcl) on that group's collections.
+  for k in $(seq 0 $((pdgroups - 1))); do
+    tag=optdet$k
+    cat > $tag.fcl <<EOF
+#include "workflow_detsim_dunevd10kt.fcl"
+#include "standard_g4_dunevd10kt.fcl"
+#include "optical_services.fcl"
+process_name: OptDet$k
+physics.producers: {
+  sipmAr10ppmG$k: @local::dunefdvd_xarapuca_ar_xe10ppm
+  sipmXe10ppmG$k: @local::dunefdvd_xarapuca_xe_xe10ppm
+  opdigi10ppmG$k: @local::standard_vddaphne_xe10ppm
+}
+physics.producers.sipmAr10ppmG$k.InputTag: "PDFastSimAr:g$k"
+physics.producers.sipmXe10ppmG$k.InputTag: "PDFastSimXe:g$k"
+physics.producers.opdigi10ppmG$k.InputTags: [ "sipmAr10ppmG$k", "sipmXe10ppmG$k" ]
+physics.simulate: [ sipmAr10ppmG$k, sipmXe10ppmG$k, opdigi10ppmG$k ]
+EOF
+    step $tag -c $tag.fcl -s $in -o $tag.root
+    rm -f $in
+    in=$tag.root
+  done
+  [ -n "$write" ] && return 0
+  rm -f optical_hist.root
+  mv $in sim.root
+  root -l -b -q "$HERE/branch_sizes.C(\"sim.root\")" 2>&1 | grep SIZES | tee -a chain_summary.txt
+}
+
 for stage in "$@"; do
   echo "== stage $stage  $(date '+%Y-%m-%d %H:%M:%S')" | tee -a chain_summary.txt
   case $stage in
     sim) sim_stage ;;
+    optical) optical_stage ;;
     raw | wire) wirecell_stage $stage ;;
     *) echo "run_chain.sh: unknown stage $stage"; exit 2 ;;
   esac
@@ -278,7 +381,7 @@ python3 - "$write" "runs/${PWD##*/runs/}" <<'PY'
 import glob, json, sys
 name, rel = sys.argv[1], sys.argv[2]
 stages = [dict(zip(("label", "fcl"), line.split())) for line in open("stages.txt")]
-files = sorted(glob.glob("*.fcl") + glob.glob("*.jsonnet"))
+files = sorted(glob.glob("*.fcl") + glob.glob("*.jsonnet") + glob.glob("*.json"))
 steps = [{"grid_tarball": {"files": ["%s/%s" % (rel, f) for f in files], "products": True}},
          {"grid_test": {"name": name, "events": 1,
                         "stages": [{"fcl": s["fcl"], "label": s["label"]} for s in stages]}}]
