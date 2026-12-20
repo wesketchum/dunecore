@@ -37,4 +37,5 @@ art_make_library(
 install_fw(LIST
            PDVD_PDS_Mapping_v04152025.json 
            PDVD_PDS_Mapping_v07082025.json
-           PDVD_PDS_Mapping_v09162025.json)
+           PDVD_PDS_Mapping_v09162025.json
+           FDVD_PDS_Mapping_identity_672.json)

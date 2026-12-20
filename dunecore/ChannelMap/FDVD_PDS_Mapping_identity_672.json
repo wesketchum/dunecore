@@ -1,0 +1,10082 @@
+[
+{
+"channel": 0,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet0",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 0
+}
+]
+},
+{
+"channel": 1,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet1",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 1
+}
+]
+},
+{
+"channel": 2,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet2",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 2
+}
+]
+},
+{
+"channel": 3,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet3",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 3
+}
+]
+},
+{
+"channel": 4,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet4",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 4
+}
+]
+},
+{
+"channel": 5,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet5",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 5
+}
+]
+},
+{
+"channel": 6,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet6",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 6
+}
+]
+},
+{
+"channel": 7,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet7",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 7
+}
+]
+},
+{
+"channel": 8,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet8",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 8
+}
+]
+},
+{
+"channel": 9,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet9",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 9
+}
+]
+},
+{
+"channel": 10,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet10",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 10
+}
+]
+},
+{
+"channel": 11,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet11",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 11
+}
+]
+},
+{
+"channel": 12,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet12",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 12
+}
+]
+},
+{
+"channel": 13,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet13",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 13
+}
+]
+},
+{
+"channel": 14,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet14",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 14
+}
+]
+},
+{
+"channel": 15,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet15",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 15
+}
+]
+},
+{
+"channel": 16,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet16",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 16
+}
+]
+},
+{
+"channel": 17,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet17",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 17
+}
+]
+},
+{
+"channel": 18,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet18",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 18
+}
+]
+},
+{
+"channel": 19,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet19",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 19
+}
+]
+},
+{
+"channel": 20,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet20",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 20
+}
+]
+},
+{
+"channel": 21,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet21",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 21
+}
+]
+},
+{
+"channel": 22,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet22",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 22
+}
+]
+},
+{
+"channel": 23,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet23",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 23
+}
+]
+},
+{
+"channel": 24,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet24",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 24
+}
+]
+},
+{
+"channel": 25,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet25",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 25
+}
+]
+},
+{
+"channel": 26,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet26",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 26
+}
+]
+},
+{
+"channel": 27,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet27",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 27
+}
+]
+},
+{
+"channel": 28,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet28",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 28
+}
+]
+},
+{
+"channel": 29,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet29",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 29
+}
+]
+},
+{
+"channel": 30,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet30",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 30
+}
+]
+},
+{
+"channel": 31,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet31",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 31
+}
+]
+},
+{
+"channel": 32,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet32",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 32
+}
+]
+},
+{
+"channel": 33,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet33",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 33
+}
+]
+},
+{
+"channel": 34,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet34",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 34
+}
+]
+},
+{
+"channel": 35,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet35",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 35
+}
+]
+},
+{
+"channel": 36,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet36",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 36
+}
+]
+},
+{
+"channel": 37,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet37",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 37
+}
+]
+},
+{
+"channel": 38,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet38",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 38
+}
+]
+},
+{
+"channel": 39,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet39",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 39
+}
+]
+},
+{
+"channel": 40,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet40",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 40
+}
+]
+},
+{
+"channel": 41,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet41",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 41
+}
+]
+},
+{
+"channel": 42,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet42",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 42
+}
+]
+},
+{
+"channel": 43,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet43",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 43
+}
+]
+},
+{
+"channel": 44,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet44",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 44
+}
+]
+},
+{
+"channel": 45,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet45",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 45
+}
+]
+},
+{
+"channel": 46,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet46",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 46
+}
+]
+},
+{
+"channel": 47,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet47",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 47
+}
+]
+},
+{
+"channel": 48,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet48",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 48
+}
+]
+},
+{
+"channel": 49,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet49",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 49
+}
+]
+},
+{
+"channel": 50,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet50",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 50
+}
+]
+},
+{
+"channel": 51,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet51",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 51
+}
+]
+},
+{
+"channel": 52,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet52",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 52
+}
+]
+},
+{
+"channel": 53,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet53",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 53
+}
+]
+},
+{
+"channel": 54,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet54",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 54
+}
+]
+},
+{
+"channel": 55,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet55",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 55
+}
+]
+},
+{
+"channel": 56,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet56",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 56
+}
+]
+},
+{
+"channel": 57,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet57",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 57
+}
+]
+},
+{
+"channel": 58,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet58",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 58
+}
+]
+},
+{
+"channel": 59,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet59",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 59
+}
+]
+},
+{
+"channel": 60,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet60",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 60
+}
+]
+},
+{
+"channel": 61,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet61",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 61
+}
+]
+},
+{
+"channel": 62,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet62",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 62
+}
+]
+},
+{
+"channel": 63,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet63",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 63
+}
+]
+},
+{
+"channel": 64,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet64",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 64
+}
+]
+},
+{
+"channel": 65,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet65",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 65
+}
+]
+},
+{
+"channel": 66,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet66",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 66
+}
+]
+},
+{
+"channel": 67,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet67",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 67
+}
+]
+},
+{
+"channel": 68,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet68",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 68
+}
+]
+},
+{
+"channel": 69,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet69",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 69
+}
+]
+},
+{
+"channel": 70,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet70",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 70
+}
+]
+},
+{
+"channel": 71,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet71",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 71
+}
+]
+},
+{
+"channel": 72,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet72",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 72
+}
+]
+},
+{
+"channel": 73,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet73",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 73
+}
+]
+},
+{
+"channel": 74,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet74",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 74
+}
+]
+},
+{
+"channel": 75,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet75",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 75
+}
+]
+},
+{
+"channel": 76,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet76",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 76
+}
+]
+},
+{
+"channel": 77,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet77",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 77
+}
+]
+},
+{
+"channel": 78,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet78",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 78
+}
+]
+},
+{
+"channel": 79,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet79",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 79
+}
+]
+},
+{
+"channel": 80,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet80",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 80
+}
+]
+},
+{
+"channel": 81,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet81",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 81
+}
+]
+},
+{
+"channel": 82,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet82",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 82
+}
+]
+},
+{
+"channel": 83,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet83",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 83
+}
+]
+},
+{
+"channel": 84,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet84",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 84
+}
+]
+},
+{
+"channel": 85,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet85",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 85
+}
+]
+},
+{
+"channel": 86,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet86",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 86
+}
+]
+},
+{
+"channel": 87,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet87",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 87
+}
+]
+},
+{
+"channel": 88,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet88",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 88
+}
+]
+},
+{
+"channel": 89,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet89",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 89
+}
+]
+},
+{
+"channel": 90,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet90",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 90
+}
+]
+},
+{
+"channel": 91,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet91",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 91
+}
+]
+},
+{
+"channel": 92,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet92",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 92
+}
+]
+},
+{
+"channel": 93,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet93",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 93
+}
+]
+},
+{
+"channel": 94,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet94",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 94
+}
+]
+},
+{
+"channel": 95,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet95",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 95
+}
+]
+},
+{
+"channel": 96,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet96",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 96
+}
+]
+},
+{
+"channel": 97,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet97",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 97
+}
+]
+},
+{
+"channel": 98,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet98",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 98
+}
+]
+},
+{
+"channel": 99,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet99",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 99
+}
+]
+},
+{
+"channel": 100,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet100",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 100
+}
+]
+},
+{
+"channel": 101,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet101",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 101
+}
+]
+},
+{
+"channel": 102,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet102",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 102
+}
+]
+},
+{
+"channel": 103,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet103",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 103
+}
+]
+},
+{
+"channel": 104,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet104",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 104
+}
+]
+},
+{
+"channel": 105,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet105",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 105
+}
+]
+},
+{
+"channel": 106,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet106",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 106
+}
+]
+},
+{
+"channel": 107,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet107",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 107
+}
+]
+},
+{
+"channel": 108,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet108",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 108
+}
+]
+},
+{
+"channel": 109,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet109",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 109
+}
+]
+},
+{
+"channel": 110,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet110",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 110
+}
+]
+},
+{
+"channel": 111,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet111",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 111
+}
+]
+},
+{
+"channel": 112,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet112",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 112
+}
+]
+},
+{
+"channel": 113,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet113",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 113
+}
+]
+},
+{
+"channel": 114,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet114",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 114
+}
+]
+},
+{
+"channel": 115,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet115",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 115
+}
+]
+},
+{
+"channel": 116,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet116",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 116
+}
+]
+},
+{
+"channel": 117,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet117",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 117
+}
+]
+},
+{
+"channel": 118,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet118",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 118
+}
+]
+},
+{
+"channel": 119,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet119",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 119
+}
+]
+},
+{
+"channel": 120,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet120",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 120
+}
+]
+},
+{
+"channel": 121,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet121",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 121
+}
+]
+},
+{
+"channel": 122,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet122",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 122
+}
+]
+},
+{
+"channel": 123,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet123",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 123
+}
+]
+},
+{
+"channel": 124,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet124",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 124
+}
+]
+},
+{
+"channel": 125,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet125",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 125
+}
+]
+},
+{
+"channel": 126,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet126",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 126
+}
+]
+},
+{
+"channel": 127,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet127",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 127
+}
+]
+},
+{
+"channel": 128,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet128",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 128
+}
+]
+},
+{
+"channel": 129,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet129",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 129
+}
+]
+},
+{
+"channel": 130,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet130",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 130
+}
+]
+},
+{
+"channel": 131,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet131",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 131
+}
+]
+},
+{
+"channel": 132,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet132",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 132
+}
+]
+},
+{
+"channel": 133,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet133",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 133
+}
+]
+},
+{
+"channel": 134,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet134",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 134
+}
+]
+},
+{
+"channel": 135,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet135",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 135
+}
+]
+},
+{
+"channel": 136,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet136",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 136
+}
+]
+},
+{
+"channel": 137,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet137",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 137
+}
+]
+},
+{
+"channel": 138,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet138",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 138
+}
+]
+},
+{
+"channel": 139,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet139",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 139
+}
+]
+},
+{
+"channel": 140,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet140",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 140
+}
+]
+},
+{
+"channel": 141,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet141",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 141
+}
+]
+},
+{
+"channel": 142,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet142",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 142
+}
+]
+},
+{
+"channel": 143,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet143",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 143
+}
+]
+},
+{
+"channel": 144,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet144",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 144
+}
+]
+},
+{
+"channel": 145,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet145",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 145
+}
+]
+},
+{
+"channel": 146,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet146",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 146
+}
+]
+},
+{
+"channel": 147,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet147",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 147
+}
+]
+},
+{
+"channel": 148,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet148",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 148
+}
+]
+},
+{
+"channel": 149,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet149",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 149
+}
+]
+},
+{
+"channel": 150,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet150",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 150
+}
+]
+},
+{
+"channel": 151,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet151",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 151
+}
+]
+},
+{
+"channel": 152,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet152",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 152
+}
+]
+},
+{
+"channel": 153,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet153",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 153
+}
+]
+},
+{
+"channel": 154,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet154",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 154
+}
+]
+},
+{
+"channel": 155,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet155",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 155
+}
+]
+},
+{
+"channel": 156,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet156",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 156
+}
+]
+},
+{
+"channel": 157,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet157",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 157
+}
+]
+},
+{
+"channel": 158,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet158",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 158
+}
+]
+},
+{
+"channel": 159,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet159",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 159
+}
+]
+},
+{
+"channel": 160,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet160",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 160
+}
+]
+},
+{
+"channel": 161,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet161",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 161
+}
+]
+},
+{
+"channel": 162,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet162",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 162
+}
+]
+},
+{
+"channel": 163,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet163",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 163
+}
+]
+},
+{
+"channel": 164,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet164",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 164
+}
+]
+},
+{
+"channel": 165,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet165",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 165
+}
+]
+},
+{
+"channel": 166,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet166",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 166
+}
+]
+},
+{
+"channel": 167,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet167",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 167
+}
+]
+},
+{
+"channel": 168,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet168",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 168
+}
+]
+},
+{
+"channel": 169,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet169",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 169
+}
+]
+},
+{
+"channel": 170,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet170",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 170
+}
+]
+},
+{
+"channel": 171,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet171",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 171
+}
+]
+},
+{
+"channel": 172,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet172",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 172
+}
+]
+},
+{
+"channel": 173,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet173",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 173
+}
+]
+},
+{
+"channel": 174,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet174",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 174
+}
+]
+},
+{
+"channel": 175,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet175",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 175
+}
+]
+},
+{
+"channel": 176,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet176",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 176
+}
+]
+},
+{
+"channel": 177,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet177",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 177
+}
+]
+},
+{
+"channel": 178,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet178",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 178
+}
+]
+},
+{
+"channel": 179,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet179",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 179
+}
+]
+},
+{
+"channel": 180,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet180",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 180
+}
+]
+},
+{
+"channel": 181,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet181",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 181
+}
+]
+},
+{
+"channel": 182,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet182",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 182
+}
+]
+},
+{
+"channel": 183,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet183",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 183
+}
+]
+},
+{
+"channel": 184,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet184",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 184
+}
+]
+},
+{
+"channel": 185,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet185",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 185
+}
+]
+},
+{
+"channel": 186,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet186",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 186
+}
+]
+},
+{
+"channel": 187,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet187",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 187
+}
+]
+},
+{
+"channel": 188,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet188",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 188
+}
+]
+},
+{
+"channel": 189,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet189",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 189
+}
+]
+},
+{
+"channel": 190,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet190",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 190
+}
+]
+},
+{
+"channel": 191,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet191",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 191
+}
+]
+},
+{
+"channel": 192,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet192",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 192
+}
+]
+},
+{
+"channel": 193,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet193",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 193
+}
+]
+},
+{
+"channel": 194,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet194",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 194
+}
+]
+},
+{
+"channel": 195,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet195",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 195
+}
+]
+},
+{
+"channel": 196,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet196",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 196
+}
+]
+},
+{
+"channel": 197,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet197",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 197
+}
+]
+},
+{
+"channel": 198,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet198",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 198
+}
+]
+},
+{
+"channel": 199,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet199",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 199
+}
+]
+},
+{
+"channel": 200,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet200",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 200
+}
+]
+},
+{
+"channel": 201,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet201",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 201
+}
+]
+},
+{
+"channel": 202,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet202",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 202
+}
+]
+},
+{
+"channel": 203,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet203",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 203
+}
+]
+},
+{
+"channel": 204,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet204",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 204
+}
+]
+},
+{
+"channel": 205,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet205",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 205
+}
+]
+},
+{
+"channel": 206,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet206",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 206
+}
+]
+},
+{
+"channel": 207,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet207",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 207
+}
+]
+},
+{
+"channel": 208,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet208",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 208
+}
+]
+},
+{
+"channel": 209,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet209",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 209
+}
+]
+},
+{
+"channel": 210,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet210",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 210
+}
+]
+},
+{
+"channel": 211,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet211",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 211
+}
+]
+},
+{
+"channel": 212,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet212",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 212
+}
+]
+},
+{
+"channel": 213,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet213",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 213
+}
+]
+},
+{
+"channel": 214,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet214",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 214
+}
+]
+},
+{
+"channel": 215,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet215",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 215
+}
+]
+},
+{
+"channel": 216,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet216",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 216
+}
+]
+},
+{
+"channel": 217,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet217",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 217
+}
+]
+},
+{
+"channel": 218,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet218",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 218
+}
+]
+},
+{
+"channel": 219,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet219",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 219
+}
+]
+},
+{
+"channel": 220,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet220",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 220
+}
+]
+},
+{
+"channel": 221,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet221",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 221
+}
+]
+},
+{
+"channel": 222,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet222",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 222
+}
+]
+},
+{
+"channel": 223,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet223",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 223
+}
+]
+},
+{
+"channel": 224,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet224",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 224
+}
+]
+},
+{
+"channel": 225,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet225",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 225
+}
+]
+},
+{
+"channel": 226,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet226",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 226
+}
+]
+},
+{
+"channel": 227,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet227",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 227
+}
+]
+},
+{
+"channel": 228,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet228",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 228
+}
+]
+},
+{
+"channel": 229,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet229",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 229
+}
+]
+},
+{
+"channel": 230,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet230",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 230
+}
+]
+},
+{
+"channel": 231,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet231",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 231
+}
+]
+},
+{
+"channel": 232,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet232",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 232
+}
+]
+},
+{
+"channel": 233,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet233",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 233
+}
+]
+},
+{
+"channel": 234,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet234",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 234
+}
+]
+},
+{
+"channel": 235,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet235",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 235
+}
+]
+},
+{
+"channel": 236,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet236",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 236
+}
+]
+},
+{
+"channel": 237,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet237",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 237
+}
+]
+},
+{
+"channel": 238,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet238",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 238
+}
+]
+},
+{
+"channel": 239,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet239",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 239
+}
+]
+},
+{
+"channel": 240,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet240",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 240
+}
+]
+},
+{
+"channel": 241,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet241",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 241
+}
+]
+},
+{
+"channel": 242,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet242",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 242
+}
+]
+},
+{
+"channel": 243,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet243",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 243
+}
+]
+},
+{
+"channel": 244,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet244",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 244
+}
+]
+},
+{
+"channel": 245,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet245",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 245
+}
+]
+},
+{
+"channel": 246,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet246",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 246
+}
+]
+},
+{
+"channel": 247,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet247",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 247
+}
+]
+},
+{
+"channel": 248,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet248",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 248
+}
+]
+},
+{
+"channel": 249,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet249",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 249
+}
+]
+},
+{
+"channel": 250,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet250",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 250
+}
+]
+},
+{
+"channel": 251,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet251",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 251
+}
+]
+},
+{
+"channel": 252,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet252",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 252
+}
+]
+},
+{
+"channel": 253,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet253",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 253
+}
+]
+},
+{
+"channel": 254,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet254",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 254
+}
+]
+},
+{
+"channel": 255,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet255",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 255
+}
+]
+},
+{
+"channel": 256,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet256",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 256
+}
+]
+},
+{
+"channel": 257,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet257",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 257
+}
+]
+},
+{
+"channel": 258,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet258",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 258
+}
+]
+},
+{
+"channel": 259,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet259",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 259
+}
+]
+},
+{
+"channel": 260,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet260",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 260
+}
+]
+},
+{
+"channel": 261,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet261",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 261
+}
+]
+},
+{
+"channel": 262,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet262",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 262
+}
+]
+},
+{
+"channel": 263,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet263",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 263
+}
+]
+},
+{
+"channel": 264,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet264",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 264
+}
+]
+},
+{
+"channel": 265,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet265",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 265
+}
+]
+},
+{
+"channel": 266,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet266",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 266
+}
+]
+},
+{
+"channel": 267,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet267",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 267
+}
+]
+},
+{
+"channel": 268,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet268",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 268
+}
+]
+},
+{
+"channel": 269,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet269",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 269
+}
+]
+},
+{
+"channel": 270,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet270",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 270
+}
+]
+},
+{
+"channel": 271,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet271",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 271
+}
+]
+},
+{
+"channel": 272,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet272",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 272
+}
+]
+},
+{
+"channel": 273,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet273",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 273
+}
+]
+},
+{
+"channel": 274,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet274",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 274
+}
+]
+},
+{
+"channel": 275,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet275",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 275
+}
+]
+},
+{
+"channel": 276,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet276",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 276
+}
+]
+},
+{
+"channel": 277,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet277",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 277
+}
+]
+},
+{
+"channel": 278,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet278",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 278
+}
+]
+},
+{
+"channel": 279,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet279",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 279
+}
+]
+},
+{
+"channel": 280,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet280",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 280
+}
+]
+},
+{
+"channel": 281,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet281",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 281
+}
+]
+},
+{
+"channel": 282,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet282",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 282
+}
+]
+},
+{
+"channel": 283,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet283",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 283
+}
+]
+},
+{
+"channel": 284,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet284",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 284
+}
+]
+},
+{
+"channel": 285,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet285",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 285
+}
+]
+},
+{
+"channel": 286,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet286",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 286
+}
+]
+},
+{
+"channel": 287,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet287",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 287
+}
+]
+},
+{
+"channel": 288,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet288",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 288
+}
+]
+},
+{
+"channel": 289,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet289",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 289
+}
+]
+},
+{
+"channel": 290,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet290",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 290
+}
+]
+},
+{
+"channel": 291,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet291",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 291
+}
+]
+},
+{
+"channel": 292,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet292",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 292
+}
+]
+},
+{
+"channel": 293,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet293",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 293
+}
+]
+},
+{
+"channel": 294,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet294",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 294
+}
+]
+},
+{
+"channel": 295,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet295",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 295
+}
+]
+},
+{
+"channel": 296,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet296",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 296
+}
+]
+},
+{
+"channel": 297,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet297",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 297
+}
+]
+},
+{
+"channel": 298,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet298",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 298
+}
+]
+},
+{
+"channel": 299,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet299",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 299
+}
+]
+},
+{
+"channel": 300,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet300",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 300
+}
+]
+},
+{
+"channel": 301,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet301",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 301
+}
+]
+},
+{
+"channel": 302,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet302",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 302
+}
+]
+},
+{
+"channel": 303,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet303",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 303
+}
+]
+},
+{
+"channel": 304,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet304",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 304
+}
+]
+},
+{
+"channel": 305,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet305",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 305
+}
+]
+},
+{
+"channel": 306,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet306",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 306
+}
+]
+},
+{
+"channel": 307,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet307",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 307
+}
+]
+},
+{
+"channel": 308,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet308",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 308
+}
+]
+},
+{
+"channel": 309,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet309",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 309
+}
+]
+},
+{
+"channel": 310,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet310",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 310
+}
+]
+},
+{
+"channel": 311,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet311",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 311
+}
+]
+},
+{
+"channel": 312,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet312",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 312
+}
+]
+},
+{
+"channel": 313,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet313",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 313
+}
+]
+},
+{
+"channel": 314,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet314",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 314
+}
+]
+},
+{
+"channel": 315,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet315",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 315
+}
+]
+},
+{
+"channel": 316,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet316",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 316
+}
+]
+},
+{
+"channel": 317,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet317",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 317
+}
+]
+},
+{
+"channel": 318,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet318",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 318
+}
+]
+},
+{
+"channel": 319,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet319",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 319
+}
+]
+},
+{
+"channel": 320,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet320",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 320
+}
+]
+},
+{
+"channel": 321,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet321",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 321
+}
+]
+},
+{
+"channel": 322,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet322",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 322
+}
+]
+},
+{
+"channel": 323,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet323",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 323
+}
+]
+},
+{
+"channel": 324,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet324",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 324
+}
+]
+},
+{
+"channel": 325,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet325",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 325
+}
+]
+},
+{
+"channel": 326,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet326",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 326
+}
+]
+},
+{
+"channel": 327,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet327",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 327
+}
+]
+},
+{
+"channel": 328,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet328",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 328
+}
+]
+},
+{
+"channel": 329,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet329",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 329
+}
+]
+},
+{
+"channel": 330,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet330",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 330
+}
+]
+},
+{
+"channel": 331,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet331",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 331
+}
+]
+},
+{
+"channel": 332,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet332",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 332
+}
+]
+},
+{
+"channel": 333,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet333",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 333
+}
+]
+},
+{
+"channel": 334,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet334",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 334
+}
+]
+},
+{
+"channel": 335,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet335",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 335
+}
+]
+},
+{
+"channel": 336,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet336",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 336
+}
+]
+},
+{
+"channel": 337,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet337",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 337
+}
+]
+},
+{
+"channel": 338,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet338",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 338
+}
+]
+},
+{
+"channel": 339,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet339",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 339
+}
+]
+},
+{
+"channel": 340,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet340",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 340
+}
+]
+},
+{
+"channel": 341,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet341",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 341
+}
+]
+},
+{
+"channel": 342,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet342",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 342
+}
+]
+},
+{
+"channel": 343,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet343",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 343
+}
+]
+},
+{
+"channel": 344,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet344",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 344
+}
+]
+},
+{
+"channel": 345,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet345",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 345
+}
+]
+},
+{
+"channel": 346,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet346",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 346
+}
+]
+},
+{
+"channel": 347,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet347",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 347
+}
+]
+},
+{
+"channel": 348,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet348",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 348
+}
+]
+},
+{
+"channel": 349,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet349",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 349
+}
+]
+},
+{
+"channel": 350,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet350",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 350
+}
+]
+},
+{
+"channel": 351,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet351",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 351
+}
+]
+},
+{
+"channel": 352,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet352",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 352
+}
+]
+},
+{
+"channel": 353,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet353",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 353
+}
+]
+},
+{
+"channel": 354,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet354",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 354
+}
+]
+},
+{
+"channel": 355,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet355",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 355
+}
+]
+},
+{
+"channel": 356,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet356",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 356
+}
+]
+},
+{
+"channel": 357,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet357",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 357
+}
+]
+},
+{
+"channel": 358,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet358",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 358
+}
+]
+},
+{
+"channel": 359,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet359",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 359
+}
+]
+},
+{
+"channel": 360,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet360",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 360
+}
+]
+},
+{
+"channel": 361,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet361",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 361
+}
+]
+},
+{
+"channel": 362,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet362",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 362
+}
+]
+},
+{
+"channel": 363,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet363",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 363
+}
+]
+},
+{
+"channel": 364,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet364",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 364
+}
+]
+},
+{
+"channel": 365,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet365",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 365
+}
+]
+},
+{
+"channel": 366,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet366",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 366
+}
+]
+},
+{
+"channel": 367,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet367",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 367
+}
+]
+},
+{
+"channel": 368,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet368",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 368
+}
+]
+},
+{
+"channel": 369,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet369",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 369
+}
+]
+},
+{
+"channel": 370,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet370",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 370
+}
+]
+},
+{
+"channel": 371,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet371",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 371
+}
+]
+},
+{
+"channel": 372,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet372",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 372
+}
+]
+},
+{
+"channel": 373,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet373",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 373
+}
+]
+},
+{
+"channel": 374,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet374",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 374
+}
+]
+},
+{
+"channel": 375,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet375",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 375
+}
+]
+},
+{
+"channel": 376,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet376",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 376
+}
+]
+},
+{
+"channel": 377,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet377",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 377
+}
+]
+},
+{
+"channel": 378,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet378",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 378
+}
+]
+},
+{
+"channel": 379,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet379",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 379
+}
+]
+},
+{
+"channel": 380,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet380",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 380
+}
+]
+},
+{
+"channel": 381,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet381",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 381
+}
+]
+},
+{
+"channel": 382,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet382",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 382
+}
+]
+},
+{
+"channel": 383,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet383",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 383
+}
+]
+},
+{
+"channel": 384,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet384",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 384
+}
+]
+},
+{
+"channel": 385,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet385",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 385
+}
+]
+},
+{
+"channel": 386,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet386",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 386
+}
+]
+},
+{
+"channel": 387,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet387",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 387
+}
+]
+},
+{
+"channel": 388,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet388",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 388
+}
+]
+},
+{
+"channel": 389,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet389",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 389
+}
+]
+},
+{
+"channel": 390,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet390",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 390
+}
+]
+},
+{
+"channel": 391,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet391",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 391
+}
+]
+},
+{
+"channel": 392,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet392",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 392
+}
+]
+},
+{
+"channel": 393,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet393",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 393
+}
+]
+},
+{
+"channel": 394,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet394",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 394
+}
+]
+},
+{
+"channel": 395,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet395",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 395
+}
+]
+},
+{
+"channel": 396,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet396",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 396
+}
+]
+},
+{
+"channel": 397,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet397",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 397
+}
+]
+},
+{
+"channel": 398,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet398",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 398
+}
+]
+},
+{
+"channel": 399,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet399",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 399
+}
+]
+},
+{
+"channel": 400,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet400",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 400
+}
+]
+},
+{
+"channel": 401,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet401",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 401
+}
+]
+},
+{
+"channel": 402,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet402",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 402
+}
+]
+},
+{
+"channel": 403,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet403",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 403
+}
+]
+},
+{
+"channel": 404,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet404",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 404
+}
+]
+},
+{
+"channel": 405,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet405",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 405
+}
+]
+},
+{
+"channel": 406,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet406",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 406
+}
+]
+},
+{
+"channel": 407,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet407",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 407
+}
+]
+},
+{
+"channel": 408,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet408",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 408
+}
+]
+},
+{
+"channel": 409,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet409",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 409
+}
+]
+},
+{
+"channel": 410,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet410",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 410
+}
+]
+},
+{
+"channel": 411,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet411",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 411
+}
+]
+},
+{
+"channel": 412,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet412",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 412
+}
+]
+},
+{
+"channel": 413,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet413",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 413
+}
+]
+},
+{
+"channel": 414,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet414",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 414
+}
+]
+},
+{
+"channel": 415,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet415",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 415
+}
+]
+},
+{
+"channel": 416,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet416",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 416
+}
+]
+},
+{
+"channel": 417,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet417",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 417
+}
+]
+},
+{
+"channel": 418,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet418",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 418
+}
+]
+},
+{
+"channel": 419,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet419",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 419
+}
+]
+},
+{
+"channel": 420,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet420",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 420
+}
+]
+},
+{
+"channel": 421,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet421",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 421
+}
+]
+},
+{
+"channel": 422,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet422",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 422
+}
+]
+},
+{
+"channel": 423,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet423",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 423
+}
+]
+},
+{
+"channel": 424,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet424",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 424
+}
+]
+},
+{
+"channel": 425,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet425",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 425
+}
+]
+},
+{
+"channel": 426,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet426",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 426
+}
+]
+},
+{
+"channel": 427,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet427",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 427
+}
+]
+},
+{
+"channel": 428,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet428",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 428
+}
+]
+},
+{
+"channel": 429,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet429",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 429
+}
+]
+},
+{
+"channel": 430,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet430",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 430
+}
+]
+},
+{
+"channel": 431,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet431",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 431
+}
+]
+},
+{
+"channel": 432,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet432",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 432
+}
+]
+},
+{
+"channel": 433,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet433",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 433
+}
+]
+},
+{
+"channel": 434,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet434",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 434
+}
+]
+},
+{
+"channel": 435,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet435",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 435
+}
+]
+},
+{
+"channel": 436,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet436",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 436
+}
+]
+},
+{
+"channel": 437,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet437",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 437
+}
+]
+},
+{
+"channel": 438,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet438",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 438
+}
+]
+},
+{
+"channel": 439,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet439",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 439
+}
+]
+},
+{
+"channel": 440,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet440",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 440
+}
+]
+},
+{
+"channel": 441,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet441",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 441
+}
+]
+},
+{
+"channel": 442,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet442",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 442
+}
+]
+},
+{
+"channel": 443,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet443",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 443
+}
+]
+},
+{
+"channel": 444,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet444",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 444
+}
+]
+},
+{
+"channel": 445,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet445",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 445
+}
+]
+},
+{
+"channel": 446,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet446",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 446
+}
+]
+},
+{
+"channel": 447,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet447",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 447
+}
+]
+},
+{
+"channel": 448,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet448",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 448
+}
+]
+},
+{
+"channel": 449,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet449",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 449
+}
+]
+},
+{
+"channel": 450,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet450",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 450
+}
+]
+},
+{
+"channel": 451,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet451",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 451
+}
+]
+},
+{
+"channel": 452,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet452",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 452
+}
+]
+},
+{
+"channel": 453,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet453",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 453
+}
+]
+},
+{
+"channel": 454,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet454",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 454
+}
+]
+},
+{
+"channel": 455,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet455",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 455
+}
+]
+},
+{
+"channel": 456,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet456",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 456
+}
+]
+},
+{
+"channel": 457,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet457",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 457
+}
+]
+},
+{
+"channel": 458,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet458",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 458
+}
+]
+},
+{
+"channel": 459,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet459",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 459
+}
+]
+},
+{
+"channel": 460,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet460",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 460
+}
+]
+},
+{
+"channel": 461,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet461",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 461
+}
+]
+},
+{
+"channel": 462,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet462",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 462
+}
+]
+},
+{
+"channel": 463,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet463",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 463
+}
+]
+},
+{
+"channel": 464,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet464",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 464
+}
+]
+},
+{
+"channel": 465,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet465",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 465
+}
+]
+},
+{
+"channel": 466,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet466",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 466
+}
+]
+},
+{
+"channel": 467,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet467",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 467
+}
+]
+},
+{
+"channel": 468,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet468",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 468
+}
+]
+},
+{
+"channel": 469,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet469",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 469
+}
+]
+},
+{
+"channel": 470,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet470",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 470
+}
+]
+},
+{
+"channel": 471,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet471",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 471
+}
+]
+},
+{
+"channel": 472,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet472",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 472
+}
+]
+},
+{
+"channel": 473,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet473",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 473
+}
+]
+},
+{
+"channel": 474,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet474",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 474
+}
+]
+},
+{
+"channel": 475,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet475",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 475
+}
+]
+},
+{
+"channel": 476,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet476",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 476
+}
+]
+},
+{
+"channel": 477,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet477",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 477
+}
+]
+},
+{
+"channel": 478,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet478",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 478
+}
+]
+},
+{
+"channel": 479,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet479",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 479
+}
+]
+},
+{
+"channel": 480,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet480",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 480
+}
+]
+},
+{
+"channel": 481,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet481",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 481
+}
+]
+},
+{
+"channel": 482,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet482",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 482
+}
+]
+},
+{
+"channel": 483,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet483",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 483
+}
+]
+},
+{
+"channel": 484,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet484",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 484
+}
+]
+},
+{
+"channel": 485,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet485",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 485
+}
+]
+},
+{
+"channel": 486,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet486",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 486
+}
+]
+},
+{
+"channel": 487,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet487",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 487
+}
+]
+},
+{
+"channel": 488,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet488",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 488
+}
+]
+},
+{
+"channel": 489,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet489",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 489
+}
+]
+},
+{
+"channel": 490,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet490",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 490
+}
+]
+},
+{
+"channel": 491,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet491",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 491
+}
+]
+},
+{
+"channel": 492,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet492",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 492
+}
+]
+},
+{
+"channel": 493,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet493",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 493
+}
+]
+},
+{
+"channel": 494,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet494",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 494
+}
+]
+},
+{
+"channel": 495,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet495",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 495
+}
+]
+},
+{
+"channel": 496,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet496",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 496
+}
+]
+},
+{
+"channel": 497,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet497",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 497
+}
+]
+},
+{
+"channel": 498,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet498",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 498
+}
+]
+},
+{
+"channel": 499,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet499",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 499
+}
+]
+},
+{
+"channel": 500,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet500",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 500
+}
+]
+},
+{
+"channel": 501,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet501",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 501
+}
+]
+},
+{
+"channel": 502,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet502",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 502
+}
+]
+},
+{
+"channel": 503,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet503",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 503
+}
+]
+},
+{
+"channel": 504,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet504",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 504
+}
+]
+},
+{
+"channel": 505,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet505",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 505
+}
+]
+},
+{
+"channel": 506,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet506",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 506
+}
+]
+},
+{
+"channel": 507,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet507",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 507
+}
+]
+},
+{
+"channel": 508,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet508",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 508
+}
+]
+},
+{
+"channel": 509,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet509",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 509
+}
+]
+},
+{
+"channel": 510,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet510",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 510
+}
+]
+},
+{
+"channel": 511,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet511",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 511
+}
+]
+},
+{
+"channel": 512,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet512",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 512
+}
+]
+},
+{
+"channel": 513,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet513",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 513
+}
+]
+},
+{
+"channel": 514,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet514",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 514
+}
+]
+},
+{
+"channel": 515,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet515",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 515
+}
+]
+},
+{
+"channel": 516,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet516",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 516
+}
+]
+},
+{
+"channel": 517,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet517",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 517
+}
+]
+},
+{
+"channel": 518,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet518",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 518
+}
+]
+},
+{
+"channel": 519,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet519",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 519
+}
+]
+},
+{
+"channel": 520,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet520",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 520
+}
+]
+},
+{
+"channel": 521,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet521",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 521
+}
+]
+},
+{
+"channel": 522,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet522",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 522
+}
+]
+},
+{
+"channel": 523,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet523",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 523
+}
+]
+},
+{
+"channel": 524,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet524",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 524
+}
+]
+},
+{
+"channel": 525,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet525",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 525
+}
+]
+},
+{
+"channel": 526,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet526",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 526
+}
+]
+},
+{
+"channel": 527,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet527",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 527
+}
+]
+},
+{
+"channel": 528,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet528",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 528
+}
+]
+},
+{
+"channel": 529,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet529",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 529
+}
+]
+},
+{
+"channel": 530,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet530",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 530
+}
+]
+},
+{
+"channel": 531,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet531",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 531
+}
+]
+},
+{
+"channel": 532,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet532",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 532
+}
+]
+},
+{
+"channel": 533,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet533",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 533
+}
+]
+},
+{
+"channel": 534,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet534",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 534
+}
+]
+},
+{
+"channel": 535,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet535",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 535
+}
+]
+},
+{
+"channel": 536,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet536",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 536
+}
+]
+},
+{
+"channel": 537,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet537",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 537
+}
+]
+},
+{
+"channel": 538,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet538",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 538
+}
+]
+},
+{
+"channel": 539,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet539",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 539
+}
+]
+},
+{
+"channel": 540,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet540",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 540
+}
+]
+},
+{
+"channel": 541,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet541",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 541
+}
+]
+},
+{
+"channel": 542,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet542",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 542
+}
+]
+},
+{
+"channel": 543,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet543",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 543
+}
+]
+},
+{
+"channel": 544,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet544",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 544
+}
+]
+},
+{
+"channel": 545,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet545",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 545
+}
+]
+},
+{
+"channel": 546,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet546",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 546
+}
+]
+},
+{
+"channel": 547,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet547",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 547
+}
+]
+},
+{
+"channel": 548,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet548",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 548
+}
+]
+},
+{
+"channel": 549,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet549",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 549
+}
+]
+},
+{
+"channel": 550,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet550",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 550
+}
+]
+},
+{
+"channel": 551,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet551",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 551
+}
+]
+},
+{
+"channel": 552,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet552",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 552
+}
+]
+},
+{
+"channel": 553,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet553",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 553
+}
+]
+},
+{
+"channel": 554,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet554",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 554
+}
+]
+},
+{
+"channel": 555,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet555",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 555
+}
+]
+},
+{
+"channel": 556,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet556",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 556
+}
+]
+},
+{
+"channel": 557,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet557",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 557
+}
+]
+},
+{
+"channel": 558,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet558",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 558
+}
+]
+},
+{
+"channel": 559,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet559",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 559
+}
+]
+},
+{
+"channel": 560,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet560",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 560
+}
+]
+},
+{
+"channel": 561,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet561",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 561
+}
+]
+},
+{
+"channel": 562,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet562",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 562
+}
+]
+},
+{
+"channel": 563,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet563",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 563
+}
+]
+},
+{
+"channel": 564,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet564",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 564
+}
+]
+},
+{
+"channel": 565,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet565",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 565
+}
+]
+},
+{
+"channel": 566,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet566",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 566
+}
+]
+},
+{
+"channel": 567,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet567",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 567
+}
+]
+},
+{
+"channel": 568,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet568",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 568
+}
+]
+},
+{
+"channel": 569,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet569",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 569
+}
+]
+},
+{
+"channel": 570,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet570",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 570
+}
+]
+},
+{
+"channel": 571,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet571",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 571
+}
+]
+},
+{
+"channel": 572,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet572",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 572
+}
+]
+},
+{
+"channel": 573,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet573",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 573
+}
+]
+},
+{
+"channel": 574,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet574",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 574
+}
+]
+},
+{
+"channel": 575,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet575",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 575
+}
+]
+},
+{
+"channel": 576,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet576",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 576
+}
+]
+},
+{
+"channel": 577,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet577",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 577
+}
+]
+},
+{
+"channel": 578,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet578",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 578
+}
+]
+},
+{
+"channel": 579,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet579",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 579
+}
+]
+},
+{
+"channel": 580,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet580",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 580
+}
+]
+},
+{
+"channel": 581,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet581",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 581
+}
+]
+},
+{
+"channel": 582,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet582",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 582
+}
+]
+},
+{
+"channel": 583,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet583",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 583
+}
+]
+},
+{
+"channel": 584,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet584",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 584
+}
+]
+},
+{
+"channel": 585,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet585",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 585
+}
+]
+},
+{
+"channel": 586,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet586",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 586
+}
+]
+},
+{
+"channel": 587,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet587",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 587
+}
+]
+},
+{
+"channel": 588,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet588",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 588
+}
+]
+},
+{
+"channel": 589,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet589",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 589
+}
+]
+},
+{
+"channel": 590,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet590",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 590
+}
+]
+},
+{
+"channel": 591,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet591",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 591
+}
+]
+},
+{
+"channel": 592,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet592",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 592
+}
+]
+},
+{
+"channel": 593,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet593",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 593
+}
+]
+},
+{
+"channel": 594,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet594",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 594
+}
+]
+},
+{
+"channel": 595,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet595",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 595
+}
+]
+},
+{
+"channel": 596,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet596",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 596
+}
+]
+},
+{
+"channel": 597,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet597",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 597
+}
+]
+},
+{
+"channel": 598,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet598",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 598
+}
+]
+},
+{
+"channel": 599,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet599",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 599
+}
+]
+},
+{
+"channel": 600,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet600",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 600
+}
+]
+},
+{
+"channel": 601,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet601",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 601
+}
+]
+},
+{
+"channel": 602,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet602",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 602
+}
+]
+},
+{
+"channel": 603,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet603",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 603
+}
+]
+},
+{
+"channel": 604,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet604",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 604
+}
+]
+},
+{
+"channel": 605,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet605",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 605
+}
+]
+},
+{
+"channel": 606,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet606",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 606
+}
+]
+},
+{
+"channel": 607,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet607",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 607
+}
+]
+},
+{
+"channel": 608,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet608",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 608
+}
+]
+},
+{
+"channel": 609,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet609",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 609
+}
+]
+},
+{
+"channel": 610,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet610",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 610
+}
+]
+},
+{
+"channel": 611,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet611",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 611
+}
+]
+},
+{
+"channel": 612,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet612",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 612
+}
+]
+},
+{
+"channel": 613,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet613",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 613
+}
+]
+},
+{
+"channel": 614,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet614",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 614
+}
+]
+},
+{
+"channel": 615,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet615",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 615
+}
+]
+},
+{
+"channel": 616,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet616",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 616
+}
+]
+},
+{
+"channel": 617,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet617",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 617
+}
+]
+},
+{
+"channel": 618,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet618",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 618
+}
+]
+},
+{
+"channel": 619,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet619",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 619
+}
+]
+},
+{
+"channel": 620,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet620",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 620
+}
+]
+},
+{
+"channel": 621,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet621",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 621
+}
+]
+},
+{
+"channel": 622,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet622",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 622
+}
+]
+},
+{
+"channel": 623,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet623",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 623
+}
+]
+},
+{
+"channel": 624,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet624",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 624
+}
+]
+},
+{
+"channel": 625,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet625",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 625
+}
+]
+},
+{
+"channel": 626,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet626",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 626
+}
+]
+},
+{
+"channel": 627,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet627",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 627
+}
+]
+},
+{
+"channel": 628,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet628",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 628
+}
+]
+},
+{
+"channel": 629,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet629",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 629
+}
+]
+},
+{
+"channel": 630,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet630",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 630
+}
+]
+},
+{
+"channel": 631,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet631",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 631
+}
+]
+},
+{
+"channel": 632,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet632",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 632
+}
+]
+},
+{
+"channel": 633,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet633",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 633
+}
+]
+},
+{
+"channel": 634,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet634",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 634
+}
+]
+},
+{
+"channel": 635,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet635",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 635
+}
+]
+},
+{
+"channel": 636,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet636",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 636
+}
+]
+},
+{
+"channel": 637,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet637",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 637
+}
+]
+},
+{
+"channel": 638,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet638",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 638
+}
+]
+},
+{
+"channel": 639,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet639",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 639
+}
+]
+},
+{
+"channel": 640,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet640",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 640
+}
+]
+},
+{
+"channel": 641,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet641",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 641
+}
+]
+},
+{
+"channel": 642,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet642",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 642
+}
+]
+},
+{
+"channel": 643,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet643",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 643
+}
+]
+},
+{
+"channel": 644,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet644",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 644
+}
+]
+},
+{
+"channel": 645,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet645",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 645
+}
+]
+},
+{
+"channel": 646,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet646",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 646
+}
+]
+},
+{
+"channel": 647,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet647",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 647
+}
+]
+},
+{
+"channel": 648,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet648",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 648
+}
+]
+},
+{
+"channel": 649,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet649",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 649
+}
+]
+},
+{
+"channel": 650,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet650",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 650
+}
+]
+},
+{
+"channel": 651,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet651",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 651
+}
+]
+},
+{
+"channel": 652,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet652",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 652
+}
+]
+},
+{
+"channel": 653,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet653",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 653
+}
+]
+},
+{
+"channel": 654,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet654",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 654
+}
+]
+},
+{
+"channel": 655,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet655",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 655
+}
+]
+},
+{
+"channel": 656,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet656",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 656
+}
+]
+},
+{
+"channel": 657,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet657",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 657
+}
+]
+},
+{
+"channel": 658,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet658",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 658
+}
+]
+},
+{
+"channel": 659,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet659",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 659
+}
+]
+},
+{
+"channel": 660,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet660",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 660
+}
+]
+},
+{
+"channel": 661,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet661",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 661
+}
+]
+},
+{
+"channel": 662,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet662",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 662
+}
+]
+},
+{
+"channel": 663,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet663",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 663
+}
+]
+},
+{
+"channel": 664,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet664",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 664
+}
+]
+},
+{
+"channel": 665,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet665",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 665
+}
+]
+},
+{
+"channel": 666,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet666",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 666
+}
+]
+},
+{
+"channel": 667,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet667",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 667
+}
+]
+},
+{
+"channel": 668,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet668",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 668
+}
+]
+},
+{
+"channel": 669,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet669",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 669
+}
+]
+},
+{
+"channel": 670,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet670",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 670
+}
+]
+},
+{
+"channel": 671,
+"pd_type": "unknown",
+"eff_Ar": 0.03,
+"eff_Xe": 0.03,
+"name": "OpDet671",
+"HardwareChannel": [
+{
+"Slot": 0,
+"Link": 0,
+"DaphneChannel": 0,
+"OfflineChannel": 671
+}
+]
+}
+]

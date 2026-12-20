@@ -277,14 +277,9 @@ optical_stage() {
   [ -n "$write" ] || [ -f sim.root ] || { echo "run_chain.sh: no sim.root here; run the sim stage first"; exit 1; }
   # The release's WireReadout for dunevd10kt maps optical detectors with the ProtoDUNE-VD table
   # (40 detectors; geometry_dune.fcl marks the right one as still to be made), so detectors 40
-  # and up have no readout channel and the digitiser crashes. One readout channel per detector
-  # here, numbered as the detectors.
-  python3 -c '
-import json, sys
-n = int(sys.argv[1])
-json.dump([{"channel": i, "pd_type": "unknown", "eff_Ar": 0.03, "eff_Xe": 0.03, "name": "OpDet%d" % i,
-            "HardwareChannel": [{"Slot": 0, "Link": 0, "DaphneChannel": 0, "OfflineChannel": i}]}
-           for i in range(n)], sys.stdout)' "$nopdets" > dunevd10kt_pds_identity_map.json
+  # and up have no readout channel and the digitiser crashes. FDVD_PDS_Mapping_identity_672.json
+  # (dunecore/ChannelMap, installed on FW_SEARCH_PATH with the build, so grid jobs find it) has
+  # one readout channel per detector, numbered as the detectors.
   cat > optical_services.fcl <<EOF
 # Services of standard_g4_dunevd10kt.fcl without the photon library, the back trackers and Geant4.
 services.PhotonVisibilityService: @erase
@@ -302,7 +297,7 @@ services.LArVoxelCalculator: @erase
 services.LArFFT: @erase
 services.SignalShapingServiceDUNE: @erase
 services.TFileService.fileName: "optical_hist.root"
-services.WireReadout.PDMapTool.MappingFile: "dunevd10kt_pds_identity_map.json"
+services.WireReadout.PDMapTool.MappingFile: "FDVD_PDS_Mapping_identity_672.json"
 outputs.out1.outputCommands: [ "keep *" ]
 EOF
   local in=sim.root k first last tag species S per=$(( (nopdets + pdgroups - 1) / pdgroups ))
