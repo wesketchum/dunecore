@@ -12,7 +12,8 @@
 #     liquid below the bottom anode), to reproduce samples made before. The option sets together the three
 #     GDML file names (Geometry, AuxDetGeometry, LArG4Detector) in every step and the cavern-wall
 #     planes of the radiological generators (gen_rad.fcl for v6, gen_rad_lar33_28.fcl), through
-#     geom_<V>.fcl and geom_<V>_geo.fcl: a job cannot be half switched. The TPCs, CRPs, optical
+#     geom_<V>.fcl and geom_<V>_geo.fcl: a job cannot be half switched (-g gen_cosmic.fcl also takes
+#     gen_cosmic_lar33_28.fcl, whose muon box follows the smaller enclosure). The TPCs, CRPs, optical
 #     detectors and the cathode are at the same coordinates in both, so the Wire-Cell wire file, the
 #     optical detector map and the trigger primitive settings are the same.
 #
@@ -99,7 +100,10 @@ case $geometry in
 esac
 geomg4=geom_$geometry.fcl         # steps with the generators or Geant4 (also LArG4Detector)
 geomgeo=geom_${geometry}_geo.fcl  # all other steps (Geometry and AuxDetGeometry)
-for f in $geomg4 $geomgeo $radfcl; do [ -f "$HERE/$f" ] || { echo "run_chain.sh: no $f in $HERE"; exit 2; }; done
+# a generator fcl may have a version for the geometry (gen_cosmic_lar33_28.fcl: the muon box follows the enclosure)
+genfcl=$gen
+[ -f "$HERE/${gen%.fcl}_$geometry.fcl" ] && genfcl=${gen%.fcl}_$geometry.fcl
+for f in $genfcl $geomg4 $geomgeo $radfcl; do [ -f "$HERE/$f" ] || { echo "run_chain.sh: no $f in $HERE"; exit 2; }; done
 export FHICL_FILE_PATH=$PWD:$HERE:$VD:$FHICL_FILE_PATH
 export FW_SEARCH_PATH=$PWD:${FW_SEARCH_PATH:-}
 wirecell_path_base=${WIRECELL_PATH:-}
@@ -136,7 +140,7 @@ sim_stage() {
   small=$(sed -n 's/^# small: //p' "$HERE/gen_rad.fcl")
   large=$(sed -n 's/^# large: //p' "$HERE/gen_rad.fcl")
 
-  printf '#include "%s"\n#include "%s"\n' "$gen" "$geomg4" > gen0.fcl
+  printf '#include "%s"\n#include "%s"\n' "$genfcl" "$geomg4" > gen0.fcl
   step gen -c gen0.fcl -n 1 -o gen_first.root
   step rad -c "$radfcl" -s gen_first.root -o gen.root
   rm -f gen_first.root
@@ -441,7 +445,7 @@ EOF
   root -l -b -q "$HERE/branch_sizes.C(\"sim.root\")" 2>&1 | grep SIZES | tee -a chain_summary.txt
 }
 
-echo "== geometry $geometry (generator planes $radfcl, GDML names from $geomg4 / $geomgeo)" | tee -a chain_summary.txt
+echo "== geometry $geometry (generator $genfcl, planes $radfcl, GDML names from $geomg4 / $geomgeo)" | tee -a chain_summary.txt
 for stage in "$@"; do
   echo "== stage $stage  $(date '+%Y-%m-%d %H:%M:%S')" | tee -a chain_summary.txt
   case $stage in
