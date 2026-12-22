@@ -1,3 +1,11 @@
-# gen_nu.fcl on the trial geometry (the neutrino vertex is drawn in the TPC active volume, which has not moved).
+# gen_nu.fcl on the corrected geometry (run_chain.sh -V lar33_28 uses it for -g gen_nu.fcl).
+#
+# GENIE draws the vertex in the argon of volCryostat inside a fiducial box, in detector coordinates. The release's
+# box (mbox: -690, -710, -40, 690, 710, 6010) is cut by the argon on the v6 side (argon from x = -757.84 to 652.17) but
+# covers all of the corrected argon (x = -680.00 to 685.16), so the number of vertices and the random stream would depend
+# on the argon around the active volume. The box below is the active volume (x -652.2 to 652.2, y -672.3 to 672.3,
+# z 0.5 to 5976.3) plus a margin, and does not depend on the liquid level. Only here: -V v6 keeps the release's box.
 #include "gen_nu.fcl"
 #include "geom_lar33_28.fcl"
+
+physics.producers.generator.FiducialCut: "mbox: -660., -690., -20., 660., 690., 6000."
