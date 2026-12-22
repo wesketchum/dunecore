@@ -23,13 +23,21 @@
 #   wire  Wire-Cell with signal processing and no raw digits, on sim.root
 #         -> event_wire.root: sim.root plus recob::Wire (gauss<k>, wiener<k>) and
 #            sim::SimChannel collections per anode
-#   optical  photon simulation of the TPC active volume on sim.root, in -p groups of optical
-#         detectors (default 6): argon and xenon light with PDFastSimPARGroup (the release's
-#         semi-analytical model, one group per step), then per group the SiPM response and
-#         the digitiser (the release's detsim modules)
+#   optical  photon simulation of the TPC active volume on sim.root, in groups of optical
+#         detectors: -p groups of consecutive detector numbers (default 6), or -G FILE with one
+#         group per line (detector numbers and ranges a-b, separated by spaces; every detector
+#         once). Argon and xenon light with PDFastSimPARGroup (the release's semi-analytical
+#         model, one group per step), then per group the SiPM response and the digitiser (the
+#         release's detsim modules).
+#         Argon light is stored as fast and slow light separately (SplitComponents) and each
+#         gets its own SiPM step with a fixed efficiency (Correction 0.65 fast, 0.65 x 0.31 =
+#         0.2015 slow) instead of the release's "late light" rule, which takes everything more
+#         than 10 ns after a detector's first photon in the event as slow light (with many
+#         deposits in an event, almost all light). -l restores the release's rule.
 #         -> sim.root, replaced, with per group g<k>: sim::SimPhotonsLite and
-#            sim::OpDetBacktrackerRecord (PDFastSimAr:g<k>, PDFastSimXe:g<k>), sim::OpDetDivRec
-#            (sipmAr10ppmG<k>, sipmXe10ppmG<k>) and raw::OpDetWaveform (opdigi10ppmG<k>).
+#            sim::OpDetBacktrackerRecord (PDFastSimAr:g<k>Fast and :g<k>Slow, or :g<k> with -l;
+#            PDFastSimXe:g<k>), sim::OpDetDivRec (sipmArFastG<k>, sipmArSlowG<k>, or
+#            sipmAr10ppmG<k> with -l; sipmXe10ppmG<k>) and raw::OpDetWaveform (opdigi10ppmG<k>).
 #            Run it before raw or wire (run_chain.sh sim optical raw) to have both in one file.
 #            Not simulated: light from outside the active volume (the release's photon-library
 #            modules, which are made for the 1x8x14 geometry).
@@ -50,15 +58,19 @@ VD=$(dirname "$HERE")
 per_step=""
 nanodes=320
 pdgroups=6
+groupfile=""
+latelight=0
 gen=gen_nu.fcl
 write=""
-usage="usage: run_chain.sh [-g generator fcl] [-a anodes per step] [-n anodes] [-p photon detector groups] [-w grid spec name] sim|optical|raw|wire ..."
-while getopts "a:n:g:p:w:" opt; do
+usage="usage: run_chain.sh [-g generator fcl] [-a anodes per step] [-n anodes] [-p photon detector groups | -G group file] [-l] [-w grid spec name] sim|optical|raw|wire ..."
+while getopts "a:n:g:p:G:lw:" opt; do
   case $opt in
     a) per_step=$OPTARG ;;
     n) nanodes=$OPTARG ;;
     g) gen=$OPTARG ;;
     p) pdgroups=$OPTARG ;;
+    G) groupfile=$OPTARG ;;
+    l) latelight=1 ;;
     w) write=$OPTARG ;;
     *) echo "$usage"; exit 2 ;;
   esac
@@ -300,13 +312,33 @@ services.TFileService.fileName: "optical_hist.root"
 services.WireReadout.PDMapTool.MappingFile: "FDVD_PDS_Mapping_identity_672.json"
 outputs.out1.outputCommands: [ "keep *" ]
 EOF
-  local in=sim.root k first last tag species S per=$(( (nopdets + pdgroups - 1) / pdgroups ))
+  local in=sim.root k first last tag species S split per=$(( (nopdets + pdgroups - 1) / pdgroups ))
+  # Group k as a fhicl list in groups[k]: from -G (lines of numbers and ranges a-b), or
+  # -p groups of consecutive detector numbers. Every detector must be in exactly one group.
+  local -a groups=()
+  if [ -n "$groupfile" ]; then
+    [ -f "$groupfile" ] || { echo "run_chain.sh: no group file $groupfile"; exit 2; }
+    while read -r line; do
+      line=${line%%#*}; [ -n "${line// }" ] || continue
+      groups+=("$(for t in $line; do case $t in *-*) seq ${t%-*} ${t#*-} ;; *) echo $t ;; esac; done | paste -sd, -)")
+    done < "$groupfile"
+  else
+    for k in $(seq 0 $((pdgroups - 1))); do
+      first=$((k * per)); last=$((first + per - 1)); [ $last -ge $nopdets ] && last=$((nopdets - 1))
+      groups+=("$(seq -s, $first $last)")
+    done
+  fi
+  pdgroups=${#groups[@]}
+  local all=$(printf '%s\n' "${groups[@]}" | tr , '\n' | sort -n)
+  [ "$(echo "$all" | uniq | wc -l)" -eq $nopdets ] && [ "$(echo "$all" | wc -l)" -eq $nopdets ] \
+    && [ "$(echo "$all" | head -1)" -eq 0 ] && [ "$(echo "$all" | tail -1)" -eq $((nopdets - 1)) ] \
+    || { echo "run_chain.sh: the optical detector groups must hold detectors 0 to $((nopdets - 1)) once each"; exit 2; }
+  if [ $latelight = 1 ]; then split=false; else split=true; fi
   # Light: every step simulates all detectors with the same random numbers (seeded from the
   # event and BaseSeed) and stores only its group, so the groups together are one simulation.
   for species in ar xe; do
     if [ $species = ar ]; then S=Ar; else S=Xe; fi
     for k in $(seq 0 $((pdgroups - 1))); do
-      first=$((k * per)); last=$((first + per - 1)); [ $last -ge $nopdets ] && last=$((nopdets - 1))
       tag=opt$species$k
       cat > $tag.fcl <<EOF
 #include "standard_g4_dunevd10kt.fcl"
@@ -317,7 +349,8 @@ physics.producers.PDFastSim$S.module_type: "PDFastSimPARGroup"
 physics.producers.PDFastSim$S.BaseSeed: 20261219
 physics.producers.PDFastSim$S.SeedSalt: "$species"
 physics.producers.PDFastSim$S.Instance: "g$k"
-physics.producers.PDFastSim$S.OpDetGroup: [ $first, $last ]
+physics.producers.PDFastSim$S.OpDetList: [ ${groups[$k]} ]
+physics.producers.PDFastSim$S.SplitComponents: $( [ $species = ar ] && echo $split || echo false )
 physics.simulate: [ PDFastSim$S ]
 EOF
       step $tag -c $tag.fcl -s $in -o $tag.root
@@ -326,9 +359,11 @@ EOF
     done
   done
   # SiPM response and digitiser, one group per step: the release's sipmAr10ppm, sipmXe10ppm
-  # and opdigi10ppm (workflow_detsim_dunevd10kt.fcl) on that group's collections.
+  # and opdigi10ppm (workflow_detsim_dunevd10kt.fcl) on that group's collections; with the
+  # split argon light, two argon SiPM steps (fast and slow) with fixed efficiencies.
   for k in $(seq 0 $((pdgroups - 1))); do
     tag=optdet$k
+    if [ $latelight = 1 ]; then
     cat > $tag.fcl <<EOF
 #include "workflow_detsim_dunevd10kt.fcl"
 #include "standard_g4_dunevd10kt.fcl"
@@ -344,6 +379,31 @@ physics.producers.sipmXe10ppmG$k.InputTag: "PDFastSimXe:g$k"
 physics.producers.opdigi10ppmG$k.InputTags: [ "sipmAr10ppmG$k", "sipmXe10ppmG$k" ]
 physics.simulate: [ sipmAr10ppmG$k, sipmXe10ppmG$k, opdigi10ppmG$k ]
 EOF
+    else
+    cat > $tag.fcl <<EOF
+#include "workflow_detsim_dunevd10kt.fcl"
+#include "standard_g4_dunevd10kt.fcl"
+#include "optical_services.fcl"
+process_name: OptDet$k
+physics.producers: {
+  sipmArFastG$k: @local::dunefdvd_xarapuca_ar_xe10ppm
+  sipmXe10ppmG$k: @local::dunefdvd_xarapuca_xe_xe10ppm
+  opdigi10ppmG$k: @local::standard_vddaphne_xe10ppm
+}
+# fast argon light: the release's efficiency (QE 0.027 x Correction 0.65), no late-light rule
+physics.producers.sipmArFastG$k.InputTag: "PDFastSimAr:g${k}Fast"
+physics.producers.sipmArFastG$k.Correction: 0.65
+physics.producers.sipmArFastG$k.LateLightCorrection: @erase
+physics.producers.sipmArFastG$k.LateLightBoundary: @erase
+# slow argon light: the release's late-light factor 0.31 applied to all of it
+physics.producers.sipmArSlowG$k: @local::physics.producers.sipmArFastG$k
+physics.producers.sipmArSlowG$k.InputTag: "PDFastSimAr:g${k}Slow"
+physics.producers.sipmArSlowG$k.Correction: 0.2015
+physics.producers.sipmXe10ppmG$k.InputTag: "PDFastSimXe:g$k"
+physics.producers.opdigi10ppmG$k.InputTags: [ "sipmArFastG$k", "sipmArSlowG$k", "sipmXe10ppmG$k" ]
+physics.simulate: [ sipmArFastG$k, sipmArSlowG$k, sipmXe10ppmG$k, opdigi10ppmG$k ]
+EOF
+    fi
     step $tag -c $tag.fcl -s $in -o $tag.root
     rm -f $in
     in=$tag.root
