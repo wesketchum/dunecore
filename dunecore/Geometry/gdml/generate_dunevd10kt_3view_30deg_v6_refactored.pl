@@ -73,7 +73,10 @@ GetOptions( "help|h" => \$help,
 	    "output|o:s" => \$output,
 	    "wires|w:s" => \$wires,
             "workspace|k:s" => \$wkspc,
-            "pdsconfig|pds:s" => \$pdsconfig);
+            "pdsconfig|pds:s" => \$pdsconfig,
+            "liqtop:f" => \$liqtop,
+            "gas:f" => \$gasHeight,
+            "floor:f" => \$floorGap);
 
 my $FieldCage_switch="on";
 my $Cathode_switch="on";
@@ -258,12 +261,37 @@ $Argon_z = 6200;
 # width of gas argon layer on top
 $HeightGaseousAr = 100;
 
+# Liquid above the top anode plane (cm). 0 (default): the gas starts at the anode, as in the
+# original v6 geometry. Options: -liqtop <cm> sets it, -gas <cm> sets the gas above the liquid
+# surface ($HeightGaseousAr), -floor <cm> sets the liquid below the bottom anode plane
+# ($xLArBuffer) and derives $Argon_x from it. Without them the geometry is the original one.
+$LiquidAboveAnode = 0;
+if ( defined $liqtop )   { $LiquidAboveAnode = $liqtop; }
+if ( defined $gasHeight ) { $HeightGaseousAr = $gasHeight; }
+# distance from the top anode plane to the roof: gas plus the liquid above the anode.
+# The structure of the detector (enclosure, field cage, lateral photon detectors, bottom
+# photon detectors) hangs on this distance, so it does not move with the liquid level.
+$HeightAboveAnode = $HeightGaseousAr + $LiquidAboveAnode;
+
+if ( defined $floorGap )
+{
+    # free floor gap: $Argon_x follows from it (inverse of the $xLArBuffer formula below)
+    if ( $nCRM_x == 1 )
+    {
+	$Argon_x = $floorGap + $driftTPCActive + $HeightAboveAnode + $heightCathode + $ReadoutPlane;
+    }
+    else
+    {
+	$Argon_x = $floorGap + 2*$driftTPCActive + $HeightAboveAnode + 2*$ReadoutPlane + $heightCathode;
+    }
+}
+
 if( $workspace != 0 )
 {
     #active tpc + 1.0 m buffer on each side
     if ( $nCRM_x == 1 ) # single drift volume
     {
-	$Argon_x = $driftTPCActive + $HeightGaseousAr + $ReadoutPlane + 100;
+	$Argon_x = $driftTPCActive + $HeightAboveAnode + $ReadoutPlane + 100;
     }
     $Argon_y = $widthTPCActive + 162;
     $Argon_z = $lengthTPCActive + 214.0;
@@ -273,14 +301,30 @@ if( $workspace != 0 )
 # size of liquid argon buffer
 if ( $nCRM_x == 1 )
 {
-    $xLArBuffer = $Argon_x - $driftTPCActive - $HeightGaseousAr - $heightCathode - $ReadoutPlane; # cathode not part of the buffer
+    $xLArBuffer = $Argon_x - $driftTPCActive - $HeightAboveAnode - $heightCathode - $ReadoutPlane; # cathode not part of the buffer
 }
 else
 {
-    $xLArBuffer = $Argon_x - 2*$driftTPCActive - $HeightGaseousAr - 2*$ReadoutPlane - $heightCathode; # cathode not part of the buffer
+    $xLArBuffer = $Argon_x - 2*$driftTPCActive - $HeightAboveAnode - 2*$ReadoutPlane - $heightCathode; # cathode not part of the buffer
 }
+if ( defined $floorGap ) { $xLArBuffer = $floorGap; } # exactly the requested value, not the round trip through $Argon_x
 $yLArBuffer = 0.5 * ($Argon_y - $widthTPCActive);
 $zLArBuffer = 0.5 * ($Argon_z - $lengthTPCActive);
+
+# gas box: with no liquid above the anode the box sits on the anode plate and is one plate
+# thinner than $HeightGaseousAr (original v6, written exactly as it was); with liquid above
+# the anode the box is $HeightGaseousAr thick and fills the roof side, the liquid is what
+# is left between the plate and the box.
+if ( $LiquidAboveAnode == 0 )
+{
+    $gasBoxThickness = $HeightGaseousAr - $anodePlateWidth;
+    $gasBoxPosX      = $Argon_x/2-$HeightGaseousAr/2+$anodePlateWidth/2;
+}
+else
+{
+    $gasBoxThickness = $HeightGaseousAr;
+    $gasBoxPosX      = $Argon_x/2 - $HeightGaseousAr/2;
+}
 
 # cryostat
 $SteelThickness = 0.12; # membrane
@@ -1280,7 +1324,7 @@ print CRYO <<EOF;
       z="$Argon_z"/>
 
     <box name="GaseousArgon" lunit="cm"
-      x="@{[$HeightGaseousAr - $anodePlateWidth]}"
+      x="@{[$gasBoxThickness]}"
       y="$Argon_y"
       z="$Argon_z"/>
 
@@ -1345,7 +1389,7 @@ print CRYO <<EOF;
 EOF
 
     # TPC Enclosure
-    $TPCEnclosure_x = $Argon_x - $HeightGaseousAr + $nCRM_x*$anodePlateWidth - $xLArBuffer;
+    $TPCEnclosure_x = $Argon_x - $HeightAboveAnode + $nCRM_x*$anodePlateWidth - $xLArBuffer;
     $TPCEnclosure_y = $nCRM_y * ($widthCRM + $borderCRP);
     $TPCEnclosure_z = $nCRM_z * ($lengthCRM + $borderCRP);
 
@@ -1522,7 +1566,7 @@ EOF
 
       <physvol>
         <volumeref ref="volGaseousArgon"/>
-        <position name="posGaseousArgon" unit="cm" x="@{[$Argon_x/2-$HeightGaseousAr/2+$anodePlateWidth/2]}" y="0" z="0"/>
+        <position name="posGaseousArgon" unit="cm" x="@{[$gasBoxPosX]}" y="0" z="0"/>
       </physvol>
       <physvol>
         <volumeref ref="volSteelShell"/>
@@ -1537,7 +1581,7 @@ EOF
 
       <physvol>
         <volumeref ref="volEnclosureTPC"/>
-        <position name="posTPCEnclosure" unit="cm" x="@{[0.5*($Argon_x-$TPCEnclosure_x)-$HeightGaseousAr+$anodePlateWidth]}" y="0" z="0"/>
+        <position name="posTPCEnclosure" unit="cm" x="@{[0.5*($Argon_x-$TPCEnclosure_x)-$HeightAboveAnode+$anodePlateWidth]}" y="0" z="0"/>
       </physvol>
 EOF
     }
@@ -1546,7 +1590,7 @@ EOF
     if ($pdsconfig == 0) {  #4-pi PDS coverage
 	#for placing the Arapucas on laterals
 	if ($nCRM_y==8) {
-	    $FrameCenter_x=0.5*$Argon_x - $HeightGaseousAr - 0.5*$padWidth; # should be -0.5*$ReadoutPlane? #anode position
+	    $FrameCenter_x=0.5*$Argon_x - $HeightAboveAnode - 0.5*$padWidth; # should be -0.5*$ReadoutPlane? #anode position
 	    $FrameCenter_z=-19*$lengthCathode/2+(40-$nCRM_z)/2*$lengthCathode/2;
 	    for($j=0;$j<$nCRM_z/2;$j++){#nCRM will give the collumn number (1 collumn per frame)
 		place_OpDetsLateral($FrameCenter_x, $FrameCenter_z, $j);
@@ -1555,7 +1599,7 @@ EOF
 
 	    #16 arapucas, 8 at y=-2.2m and 8 at y=2.2m.
 
-	    $FrameCenter_x=0.5*$Argon_x - $HeightGaseousAr - 0.5*$padWidth; # should be -0.5*$ReadoutPlane? #anode position
+	    $FrameCenter_x=0.5*$Argon_x - $HeightAboveAnode - 0.5*$padWidth; # should be -0.5*$ReadoutPlane? #anode position
 	    $FrameCenter_z=-19*$lengthCathode/2+(40-$nCRM_z)/2*$lengthCathode/2;
 	    place_OpDetsShortLateral($FrameCenter_x,-220, $FrameCenter_z);
 	    place_OpDetsShortLateral($FrameCenter_x,220, $FrameCenter_z);
@@ -1619,9 +1663,9 @@ sub place_FieldShaper()
     for ( $i=0; $i<$NFieldShapers; $i=$i+1 ) {
 	$dist=$i*$FieldShaperSeparation;
 	if ( !$reversed ) {
-	    $posX = $Argon_x/2 - $HeightGaseousAr - ($driftTPCActive + $ReadoutPlane) + ($i+0.5)*$FieldShaperSeparation;
+	    $posX = $Argon_x/2 - $HeightAboveAnode - ($driftTPCActive + $ReadoutPlane) + ($i+0.5)*$FieldShaperSeparation;
 	} else  {
-	    $posX = $Argon_x/2 - $HeightGaseousAr - ($driftTPCActive + $ReadoutPlane + $heightCathode) - ($i+0.5)*$FieldShaperSeparation;
+	    $posX = $Argon_x/2 - $HeightAboveAnode - ($driftTPCActive + $ReadoutPlane + $heightCathode) - ($i+0.5)*$FieldShaperSeparation;
 	}
 	if ($pdsconfig==0){
 	    if ($dist>250){
@@ -1755,7 +1799,7 @@ sub place_OpDetsLateral()
 	    if ($ara < 8) {
 		$Ara_X = $FrameCenter_x-$FirstFrameVertDist;
 	    } else { # bottom TPC arapucas
-		$Ara_X = -$FrameCenter_x - $HeightGaseousAr + $xLArBuffer + $FirstFrameVertDist; #FIXME: double check if cathode offset needed
+		$Ara_X = -$FrameCenter_x - $HeightAboveAnode + $xLArBuffer + $FirstFrameVertDist; #FIXME: double check if cathode offset needed
 	    }
 	} else { #other tiles separated by VerticalPDdist
 	    if ($ara < 8) {
@@ -1812,7 +1856,7 @@ sub place_OpDetsShortLateral()
 	if ($ara < 8) {
 	    $Ara_X = $FrameCenter_x-$FirstFrameVertDist;
 	} else { # bottom TPC arapucas
-	    $Ara_X = -$FrameCenter_x - $HeightGaseousAr + $xLArBuffer + $FirstFrameVertDist; #FIXME: double check if cathode offset needed
+	    $Ara_X = -$FrameCenter_x - $HeightAboveAnode + $xLArBuffer + $FirstFrameVertDist; #FIXME: double check if cathode offset needed
 	}
     } else { #other tiles separated by VerticalPDdist
 	if ($ara < 8) {
@@ -2228,6 +2272,7 @@ print " Wire pitch in U, V, Z : $wirePitchU, $wirePitchV, $wirePitchZ\n";
 print " TPC active volume  : $driftTPCActive x $widthTPCActive x $lengthTPCActive\n";
 print " Argon volume       : ($Argon_x, $Argon_y, $Argon_z) \n";
 print " Argon buffer       : ($xLArBuffer, $yLArBuffer, $zLArBuffer) \n";
+print " Liquid above anode : $LiquidAboveAnode, gas above liquid $HeightGaseousAr, anode to roof $HeightAboveAnode \n";
 print " Detector enclosure : $DetEncX x $DetEncY x $DetEncZ\n";
 print " TPC Origin         : ($OriginXSet, $OriginYSet, $OriginZSet) \n";
 print " Field Cage         : $FieldCage_switch \n";
