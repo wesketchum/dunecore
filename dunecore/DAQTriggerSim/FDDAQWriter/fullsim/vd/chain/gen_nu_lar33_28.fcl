@@ -1,0 +1,3 @@
+# gen_nu.fcl on the trial geometry (the neutrino vertex is drawn in the TPC active volume, which has not moved).
+#include "gen_nu.fcl"
+#include "geom_lar33_28.fcl"

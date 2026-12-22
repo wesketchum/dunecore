@@ -1,0 +1,4 @@
+# Trial geometry: the full dunevd10kt with 33 cm of liquid above the top anode, 49 cm of gas and 28 cm of
+# liquid below the bottom anode (dunevd10kt_3view_30deg_v6_refactored_lar33_28.gdml and its _nowires variant).
+# Include after the chain's fcl; the geometry name is left as it is (v6), only the file changes.
+services.Geometry.GDML: "dunevd10kt_3view_30deg_v6_refactored_lar33_28.gdml"

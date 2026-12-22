@@ -1,0 +1,54 @@
+# Trial geometry dunevd10kt_3view_30deg_v6_refactored_lar33_28: 33 cm of liquid above the top anode
+# plane, 49 cm of gas above the liquid, 28 cm of liquid below the bottom anode plane
+# (gdml file written by generate_dunevd10kt_3view_30deg_v6_refactored.pl -liqtop 33 -gas 49 -floor 28).
+# Same generators and rates as gen_rad.fcl; only the cavern-wall planes move, in the frame of the
+# fcl files (cathode at x = 0). Numbers are read from the trial GDML (see AI -- geom-trial.md):
+#   liquid surface (bottom of the gas box)  x = 685.16     roof (top of the gas)  x = 734.16
+#   floor (inner face of the argon)         x = -680.00    top anode plate 652.16 to 652.17,
+#   bottom anode plate -652.01 to -652.00 (unchanged from v6)
+# Planes (1 cm thick):
+#   top:    3 cm above the liquid surface, in the gas:  x 688.16 to 689.16 (v6: 677 to 678, 25 cm above the anode)
+#   bottom: 3 cm above the floor:                       x -677.0 to -676.0 (v6: -678 to -677)
+#   y and z planes: y and z as in v6; x from 1 cm above the floor to 1 cm below the surface:
+#           x -679.0 to 684.16 (v6: -677 to 677)
+# The radon x profile (|652 - |x||) and the cathode mesh layers (x = +7.08, -6.92) are not changed:
+# the anodes and the cathode have not moved.
+
+#include "gen_rad.fcl"
+
+physics.producers.CavernwallGammasTopA.X0: [ 688.16 ]
+physics.producers.CavernwallGammasTopA.X1: [ 689.16 ]
+physics.producers.CavernwallGammasTopB.X0: [ 688.16 ]
+physics.producers.CavernwallGammasTopB.X1: [ 689.16 ]
+physics.producers.CavernwallGammasBottomA.X0: [ -677.0 ]
+physics.producers.CavernwallGammasBottomA.X1: [ -676.0 ]
+physics.producers.CavernwallGammasBottomB.X0: [ -677.0 ]
+physics.producers.CavernwallGammasBottomB.X1: [ -676.0 ]
+physics.producers.CavernwallGammasLowYA.X0: [ -679.0 ]
+physics.producers.CavernwallGammasLowYA.X1: [ 684.16 ]
+physics.producers.CavernwallGammasLowYB.X0: [ -679.0 ]
+physics.producers.CavernwallGammasLowYB.X1: [ 684.16 ]
+physics.producers.CavernwallGammasHighYA.X0: [ -679.0 ]
+physics.producers.CavernwallGammasHighYA.X1: [ 684.16 ]
+physics.producers.CavernwallGammasHighYB.X0: [ -679.0 ]
+physics.producers.CavernwallGammasHighYB.X1: [ 684.16 ]
+physics.producers.CavernwallGammasZ.X0: [ -679.0, -679.0 ]
+physics.producers.CavernwallGammasZ.X1: [ 684.16, 684.16 ]
+# The foam and neutron sources of radiological_decay0_dunevd10kt_full.fcl copy the six-plane table
+# (order: upstream z, downstream z, low y, high y, top, bottom) and are not changed by gen_rad.fcl.
+# They are generated in the small-sources chunk of the chain; here they get the same planes.
+physics.producers.foamGammasAtLArFull.X0: [ -679.0, -679.0, -679.0, -679.0, 688.16, -677.0 ]
+physics.producers.foamGammasAtLArFull.X1: [ 684.16, 684.16, 684.16, 684.16, 689.16, -676.0 ]
+physics.producers.CavernwallNeutronsAtLArFull.X0: [ -679.0, -679.0, -679.0, -679.0, 688.16, -677.0 ]
+physics.producers.CavernwallNeutronsAtLArFull.X1: [ 684.16, 684.16, 684.16, 684.16, 689.16, -676.0 ]
+physics.producers.CryostatNGammasAtLArFull.X0: [ -679.0, -679.0, -679.0, -679.0, 688.16, -677.0 ]
+physics.producers.CryostatNGammasAtLArFull.X1: [ 684.16, 684.16, 684.16, 684.16, 689.16, -676.0 ]
+physics.producers.CavernNGammasAtLArFull.X0: [ -679.0, -679.0, -679.0, -679.0, 688.16, -677.0 ]
+physics.producers.CavernNGammasAtLArFull.X1: [ 684.16, 684.16, 684.16, 684.16, 689.16, -676.0 ]
+
+# Geometry of the trial detector in every service that reads the GDML (generators with volume names
+# and all the following steps).
+#include "geom_lar33_28.fcl"
+
+# small: K40GenInAnode U238ChainGenInAnode Th232ChainGenInAnode K40GenInCathode U238ChainGenInCathode Th232ChainGenInCathode Kr85GenInLAr Ar42GenInLAr K42From42ArGenInLAr K42From42ArGenInCathodeMeshFull Rn222ChainRn222GenInLAr Rn222ChainPo218GenInLAr Rn222ChainPb214GenInLAr Rn222ChainBi214GenInLAr Rn222ChainPb210GenInLAr Rn220ChainPb212GenInLAr Rn222ChainGenInPDS Rn222ChainFromPo218GenInCathodeMeshFull Rn222ChainFromPb214GenInCathodeMeshFull Rn222ChainFromBi214GenInCathodeMeshFull Rn222ChainFromPb210GenInCathodeMeshFull Rn222ChainFromBi210GenInCathodeMeshFull Rn220ChainFromPb212GenInCathodeMeshFull foamGammasAtLArFull CavernwallNeutronsAtLArFull CryostatNGammasAtLArFull CavernNGammasAtLArFull
+# large: Ar39GenInLAr Ar39GenInLArB CavernwallGammasTopA CavernwallGammasTopB CavernwallGammasBottomA CavernwallGammasBottomB CavernwallGammasLowYA CavernwallGammasLowYB CavernwallGammasHighYA CavernwallGammasHighYB CavernwallGammasZ
