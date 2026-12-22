@@ -1,0 +1,10 @@
+# gen_cosmic.fcl for the corrected geometry (run_chain.sh -V lar33_28 uses it for -g gen_cosmic.fcl).
+# The muon box is 5 m outside the detector enclosure on the sides and 7 m above it (gen_cosmic.fcl). The enclosure of
+# dunevd10kt_3view_30deg_v6_refactored_lar33_28 is 96 cm lower in x (size 1874.4 x 2070.24 x 6760.24, centre
+# (77.08, 0, 2988.4), detector coordinates, x vertical): x from -860.12 to 1014.28. y and z are unchanged.
+#   MUSUN y (detector x): -860.12 - 500 = -1360.12 to 1014.28 + 700 = 1714.28 (v6: -1438 to 1732)
+#include "gen_cosmic.fcl"
+#include "geom_lar33_28.fcl"
+
+physics.producers.generator.Ymin: -1360.12
+physics.producers.generator.Ymax:  1714.28
