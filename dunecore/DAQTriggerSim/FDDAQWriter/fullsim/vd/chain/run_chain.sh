@@ -2,8 +2,19 @@
 # One event of the full dunevd10kt detector (beam neutrino plus radiologicals), simulated as a
 # chain of lar processes that each stay well under 2 GB.
 #
-#   run_chain.sh [-g generator fcl] [-a anodes per Wire-Cell step] [-n number of anodes]
+#   run_chain.sh [-V geometry] [-g generator fcl] [-a anodes per Wire-Cell step] [-n number of anodes]
 #                [-p photon detector groups] [-w grid spec name] stage [stage ...]
+#
+# -V  the detector geometry of every step: lar33_28 (the default) is the corrected one, 33 cm of liquid
+#     above the top anode, 49 cm of gas, 28 cm of liquid below the bottom anode
+#     (dunevd10kt_3view_30deg_v6_refactored_lar33_28.gdml, made by the generator script with
+#     -liqtop 33 -gas 49 -floor 28); v6 is the original geometry (gas from the anode up, 106 cm of
+#     liquid below the bottom anode), to reproduce samples made before. The option sets together the three
+#     GDML file names (Geometry, AuxDetGeometry, LArG4Detector) in every step and the cavern-wall
+#     planes of the radiological generators (gen_rad.fcl for v6, gen_rad_lar33_28.fcl), through
+#     geom_<V>.fcl and geom_<V>_geo.fcl: a job cannot be half switched. The TPCs, CRPs, optical
+#     detectors and the cathode are at the same coordinates in both, so the Wire-Cell wire file, the
+#     optical detector map and the trigger primitive settings are the same.
 #
 # -g  the first step's configuration: gen_nu.fcl (beam neutrino, the default), gen_atm.fcl
 #     (atmospheric neutrino) or gen_cosmic.fcl (one MUSUN muon). Radiologicals are always added.
@@ -61,10 +72,12 @@ pdgroups=6
 groupfile=""
 latelight=0
 gen=gen_nu.fcl
+geometry=lar33_28
 write=""
-usage="usage: run_chain.sh [-g generator fcl] [-a anodes per step] [-n anodes] [-p photon detector groups | -G group file] [-l] [-w grid spec name] sim|optical|raw|wire ..."
-while getopts "a:n:g:p:G:lw:" opt; do
+usage="usage: run_chain.sh [-V lar33_28|v6] [-g generator fcl] [-a anodes per step] [-n anodes] [-p photon detector groups | -G group file] [-l] [-w grid spec name] sim|optical|raw|wire ..."
+while getopts "a:n:g:p:G:lw:V:" opt; do
   case $opt in
+    V) geometry=$OPTARG ;;
     a) per_step=$OPTARG ;;
     n) nanodes=$OPTARG ;;
     g) gen=$OPTARG ;;
@@ -78,6 +91,15 @@ done
 shift $((OPTIND - 1))
 [ $# -gt 0 ] || { echo "$usage"; exit 2; }
 [ -f "$HERE/$gen" ] || { echo "run_chain.sh: no $gen in $HERE"; exit 2; }
+# the geometry: files that set every GDML name, and the radiological generator that goes with it
+case $geometry in
+  v6) radfcl=gen_rad.fcl ;;
+  lar33_28) radfcl=gen_rad_lar33_28.fcl ;;
+  *) echo "run_chain.sh: unknown geometry $geometry (lar33_28 or v6)"; exit 2 ;;
+esac
+geomg4=geom_$geometry.fcl         # steps with the generators or Geant4 (also LArG4Detector)
+geomgeo=geom_${geometry}_geo.fcl  # all other steps (Geometry and AuxDetGeometry)
+for f in $geomg4 $geomgeo $radfcl; do [ -f "$HERE/$f" ] || { echo "run_chain.sh: no $f in $HERE"; exit 2; }; done
 export FHICL_FILE_PATH=$PWD:$HERE:$VD:$FHICL_FILE_PATH
 export FW_SEARCH_PATH=$PWD:${FW_SEARCH_PATH:-}
 wirecell_path_base=${WIRECELL_PATH:-}
@@ -114,8 +136,9 @@ sim_stage() {
   small=$(sed -n 's/^# small: //p' "$HERE/gen_rad.fcl")
   large=$(sed -n 's/^# large: //p' "$HERE/gen_rad.fcl")
 
-  step gen -c "$gen" -n 1 -o gen_first.root
-  step rad -c gen_rad.fcl -s gen_first.root -o gen.root
+  printf '#include "%s"\n#include "%s"\n' "$gen" "$geomg4" > gen0.fcl
+  step gen -c gen0.fcl -n 1 -o gen_first.root
+  step rad -c "$radfcl" -s gen_first.root -o gen.root
   rm -f gen_first.root
 
   # Geant4: the first generator (label "generator") with the small sources, then each large source on its own.
@@ -124,6 +147,7 @@ sim_stage() {
     inputs=$(quoted $chunk)
     cat > g4c$k.fcl <<EOF
 #include "g4_dunevd10kt_tpconly.fcl"
+#include "$geomg4"
 process_name: G4c$k
 services.LArG4Detector.stepLimits: [ 0.4, 5.0 ]
 physics.producers.largeantc$k: { module_type: "larg4Main"  enableVisualization: false  macroPath: ".:./macros"  visMacro: "vis.mac"
@@ -161,6 +185,7 @@ EOF
 
   cat > ionandscint.fcl <<EOF
 #include "g4_dunevd10kt_tpconly.fcl"
+#include "$geomg4"
 process_name: G4IonAndScint
 physics.producers.IonAndScint.InputModuleLabels: [ "largeant" ]
 physics.simulate: [ IonAndScint ]
@@ -256,6 +281,7 @@ wirecell_stage() { # wirecell_stage raw|wire
     [ "$mode" = raw ] && sed -i 's/, "wclsFrameSaver:spsignals[0-9]*"//' "$tag.fcl"
     [ "$mode" = raw ] && tpg_config "$tag.fcl" "$first" "$last"
     cat >> "$tag.fcl" <<EOF
+#include "$geomgeo"
 process_name: detsim$tag
 physics.producers.tpcrawdecoder.wcls_main.configs: [ "fdsimchain-$mode.jsonnet" ]
 # wclsRandom first: it is seeded from the event before anything else runs
@@ -294,6 +320,7 @@ optical_stage() {
   # one readout channel per detector, numbered as the detectors.
   cat > optical_services.fcl <<EOF
 # Services of standard_g4_dunevd10kt.fcl without the photon library, the back trackers and Geant4.
+#include "$geomgeo"
 services.PhotonVisibilityService: @erase
 services.ParticleInventoryService: @erase
 services.BackTrackerService: @erase
@@ -414,6 +441,7 @@ EOF
   root -l -b -q "$HERE/branch_sizes.C(\"sim.root\")" 2>&1 | grep SIZES | tee -a chain_summary.txt
 }
 
+echo "== geometry $geometry (generator planes $radfcl, GDML names from $geomg4 / $geomgeo)" | tee -a chain_summary.txt
 for stage in "$@"; do
   echo "== stage $stage  $(date '+%Y-%m-%d %H:%M:%S')" | tee -a chain_summary.txt
   case $stage in
