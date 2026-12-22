@@ -11,6 +11,10 @@
 // and one line "<Name> lite_hash N" / "<Name> btr_hash N": an order-independent checksum of every
 // (detector, time, count) and every (detector, time, track, photons, energy, x, y, z) entry,
 // equal for two sets of collections only if they hold the same entries.
+// With MergedHash: true also "<Name> lite_merged_hash N" and "<Name> btr_merged_hash N": the same
+// checksums after summing the photons of all the listed collections per (detector, ns) and per
+// (detector, ns, track), so that light split over several collections (fast and slow) can be
+// compared with the same light in one collection.
 #include "art/Framework/Core/EDAnalyzer.h"
 #include "art/Framework/Core/ModuleMacros.h"
 #include "art/Framework/Principal/Event.h"
@@ -28,6 +32,7 @@
 #include <fstream>
 #include <map>
 #include <string>
+#include <tuple>
 #include <vector>
 
 namespace fdsim {
@@ -43,8 +48,9 @@ namespace fdsim {
     std::vector<art::InputTag> fLiteTags, fBTRTags, fDivRecTags;
     int fFineMin, fFineMax;
     std::string fOutFile;
+    bool fMerged;
     std::map<std::string, std::map<long, double>> fCounts;
-    std::uint64_t fLiteHash = 0, fBTRHash = 0;
+    std::uint64_t fLiteHash = 0, fBTRHash = 0, fLiteMergedHash = 0, fBTRMergedHash = 0;
   };
 
   namespace {
@@ -72,6 +78,7 @@ namespace fdsim {
     , fFineMin{p.get<int>("FineMin", -100)}
     , fFineMax{p.get<int>("FineMax", 2000)}
     , fOutFile{p.get<std::string>("OutFile")}
+    , fMerged{p.get<bool>("MergedHash", false)}
   {}
 
   void OpPhotonSummary::analyze(art::Event const& e)
@@ -103,6 +110,24 @@ namespace fdsim {
         }
       }
     }
+    if (fMerged) {
+      std::map<std::pair<int, int>, long> lite;
+      for (auto const& tag : fLiteTags)
+        for (auto const& ph : *e.getValidHandle<std::vector<sim::SimPhotonsLite>>(tag))
+          for (auto const& [t, n] : ph.DetectedPhotons)
+            lite[{ph.OpChannel, t}] += n;
+      for (auto const& [k, n] : lite)
+        fLiteMergedHash += mix(mix(mix(0, k.first), k.second), n);
+      std::map<std::tuple<int, std::int64_t, int>, double> btr;
+      for (auto const& tag : fBTRTags)
+        for (auto const& b : *e.getValidHandle<std::vector<sim::OpDetBacktrackerRecord>>(tag))
+          for (auto const& [t, sdps] : b.timePDclockSDPsMap())
+            for (auto const& sdp : sdps)
+              btr[{b.OpDetNum(), static_cast<std::int64_t>(t), sdp.trackID}] += sdp.numPhotons;
+      for (auto const& [k, n] : btr)
+        fBTRMergedHash += mix(mix(mix(mix(0, std::get<0>(k)), std::get<1>(k)), std::get<2>(k)),
+                              static_cast<std::int64_t>(std::llround(n)));
+    }
     for (auto const& tag : fDivRecTags) {
       auto const& v = *e.getValidHandle<std::vector<sim::OpDetDivRec>>(tag);
       for (auto const& dr : v) {
@@ -124,6 +149,8 @@ namespace fdsim {
         out << fName << ' ' << kind << ' ' << key << ' ' << val << '\n';
     if (!fLiteTags.empty()) out << fName << " lite_hash " << fLiteHash << '\n';
     if (!fBTRTags.empty()) out << fName << " btr_hash " << fBTRHash << '\n';
+    if (fMerged && !fLiteTags.empty()) out << fName << " lite_merged_hash " << fLiteMergedHash << '\n';
+    if (fMerged && !fBTRTags.empty()) out << fName << " btr_merged_hash " << fBTRMergedHash << '\n';
     mf::LogInfo("OpPhotonSummary") << "wrote " << fOutFile;
   }
 

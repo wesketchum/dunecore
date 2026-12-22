@@ -9,10 +9,17 @@
 // only one group's sim::SimPhotonsLite and sim::OpDetBacktrackerRecord.
 //
 // Differences from PDFastSimPAR:
-//  - OpDetGroup: [first, last] (inclusive). Only these optical detectors are stored; the
-//    output collections hold one entry per detector of the group (sim::SimPhotonsLite) or per
-//    detector of the group with photons (sim::OpDetBacktrackerRecord), with the detector
-//    number in OpChannel / OpDetNum. Empty: all detectors, as PDFastSimPAR.
+//  - OpDetGroup: [first, last] (inclusive), or OpDetList: [d1, d2, ...] (any detectors, in
+//    any order; not both). Only these optical detectors are stored; the output collections
+//    hold one entry per detector of the group in ascending detector number
+//    (sim::SimPhotonsLite) or per detector of the group with photons
+//    (sim::OpDetBacktrackerRecord), with the detector number in OpChannel / OpDetNum. Both
+//    empty: all detectors, as PDFastSimPAR.
+//  - SplitComponents (default false): fast and slow scintillation light are stored as two
+//    sets of products, instances <Instance>Fast and <Instance>Slow (and "Reflected" +
+//    <Instance>Fast / Slow), from the same random numbers, so that the SiPM step can apply
+//    a different efficiency to each instead of guessing the component from arrival time.
+//    Fast + Slow equals the output with SplitComponents false, photon by photon.
 //  - Random numbers: the two engines are seeded at every event from run, subrun, event and
 //    BaseSeed, not by NuRandomService. Every detector is simulated (all random numbers are
 //    drawn in the same order whatever the group), and the group only selects what is stored.
@@ -130,6 +137,14 @@ namespace fdsim {
         Name("OpDetGroup"),
         Comment("[first, last] optical detector stored (inclusive); empty: all"),
         default_group};
+      fhicl::Sequence<unsigned int> OpDetList{
+        Name("OpDetList"),
+        Comment("optical detectors stored, as a list (not together with OpDetGroup)"),
+        default_group};
+      fhicl::Atom<bool> SplitComponents{
+        Name("SplitComponents"),
+        Comment("store fast and slow light as instances <Instance>Fast and <Instance>Slow"),
+        false};
       fhicl::Atom<std::string> Instance{Name("Instance"),
                                         Comment("Instance name of the products"),
                                         ""};
@@ -192,8 +207,9 @@ namespace fdsim {
     const bool fOnlyOneCryostat;
     const bool fUseXeAbsorption;
 
-    size_t fFirst, fLast; // stored detectors, inclusive
+    std::vector<size_t> fGroup; // stored detectors, ascending
     std::vector<bool> fInGroup;
+    const bool fSplit;
     const std::string fInstance;
     const std::uint64_t fBaseSeed;
     std::uint64_t fSalt;
@@ -234,6 +250,7 @@ namespace fdsim {
     , fOnlyActiveVolume(config().OnlyActiveVolume())
     , fOnlyOneCryostat(config().OnlyOneCryostat())
     , fUseXeAbsorption(config().UseXeAbsorption())
+    , fSplit(config().SplitComponents())
     , fInstance(config().Instance())
     , fBaseSeed(config().BaseSeed())
   {
@@ -242,21 +259,34 @@ namespace fdsim {
         << "PDFastSimPARGroup supports only UseLitePhotons: true.\n";
 
     auto const group = config().OpDetGroup();
-    if (group.empty()) {
-      fFirst = 0;
-      fLast = fNOpChannels - 1;
+    auto const list = config().OpDetList();
+    fInGroup.assign(fNOpChannels, false);
+    if (!group.empty() && !list.empty())
+      throw art::Exception(art::errors::Configuration)
+        << "Give OpDetGroup or OpDetList, not both.\n";
+    if (!list.empty()) {
+      for (unsigned int d : list) {
+        if (d >= fNOpChannels)
+          throw art::Exception(art::errors::Configuration)
+            << "OpDetList: detector " << d << " is not below " << fNOpChannels << ".\n";
+        if (fInGroup[d])
+          throw art::Exception(art::errors::Configuration)
+            << "OpDetList: detector " << d << " appears twice.\n";
+        fInGroup[d] = true;
+      }
     }
+    else if (group.empty())
+      fInGroup.assign(fNOpChannels, true);
     else if (group.size() == 2 && group[0] <= group[1] && group[1] < fNOpChannels) {
-      fFirst = group[0];
-      fLast = group[1];
+      for (size_t i = group[0]; i <= group[1]; ++i)
+        fInGroup[i] = true;
     }
     else
       throw art::Exception(art::errors::Configuration)
         << "OpDetGroup must be empty or [first, last] with first <= last < " << fNOpChannels
         << ".\n";
-    fInGroup.assign(fNOpChannels, false);
-    for (size_t i = fFirst; i <= fLast; ++i)
-      fInGroup[i] = true;
+    for (size_t i = 0; i < fNOpChannels; ++i)
+      if (fInGroup[i]) fGroup.push_back(i);
     fSalt = 0;
     for (char c : config().SeedSalt())
       fSalt = splitmix64(fSalt ^ static_cast<unsigned char>(c));
@@ -302,16 +332,21 @@ namespace fdsim {
       fPropTimeModel = std::make_unique<phot::PropagationTimeModel>(
         VUVTimingParams, VISTimingParams, *fScintTimeEngine, fDoReflectedLight, fGeoPropTimeOnly);
 
-    produces<std::vector<sim::SimPhotonsLite>>(fInstance);
-    produces<std::vector<sim::OpDetBacktrackerRecord>>(fInstance);
-    if (fDoReflectedLight) {
-      produces<std::vector<sim::SimPhotonsLite>>("Reflected" + fInstance);
-      produces<std::vector<sim::OpDetBacktrackerRecord>>("Reflected" + fInstance);
+    std::vector<std::string> suffixes{""};
+    if (fSplit) suffixes = {"Fast", "Slow"};
+    for (auto const& suffix : suffixes) {
+      produces<std::vector<sim::SimPhotonsLite>>(fInstance + suffix);
+      produces<std::vector<sim::OpDetBacktrackerRecord>>(fInstance + suffix);
+      if (fDoReflectedLight) {
+        produces<std::vector<sim::SimPhotonsLite>>("Reflected" + fInstance + suffix);
+        produces<std::vector<sim::OpDetBacktrackerRecord>>("Reflected" + fInstance + suffix);
+      }
     }
 
     mf::LogInfo("PDFastSimPARGroup")
-      << "Simulating all " << fNOpChannels << " optical detectors, storing " << fFirst << " to "
-      << fLast << " as instance \"" << fInstance << "\"";
+      << "Simulating all " << fNOpChannels << " optical detectors, storing " << fGroup.size()
+      << " (" << fGroup.front() << " to " << fGroup.back() << ") as instance \"" << fInstance
+      << "\"" << (fSplit ? ", fast and slow light separately" : "");
   }
 
   std::uint32_t PDFastSimPARGroup::eventSeed(art::Event const& event, std::uint64_t stream) const
@@ -335,12 +370,19 @@ namespace fdsim {
 
     // Photons of every detector are counted in full-size vectors (an empty map per
     // detector), but only the group's detectors are filled.
+    // With SplitComponents the slow light goes to the *_slow containers.
     std::vector<sim::SimPhotonsLite> dir_phlitcol(fNOpChannels), ref_phlitcol(fNOpChannels);
+    std::vector<sim::SimPhotonsLite> dir_phlitcol_slow, ref_phlitcol_slow;
     for (unsigned int i = 0; i < fNOpChannels; i++) {
       dir_phlitcol[i].OpChannel = i;
       ref_phlitcol[i].OpChannel = i;
     }
+    if (fSplit) {
+      dir_phlitcol_slow = dir_phlitcol;
+      ref_phlitcol_slow = ref_phlitcol;
+    }
     std::map<int, sim::OBTRHelper> opbtr_helper, opbtr_helper_ref;
+    std::map<int, sim::OBTRHelper> opbtr_helper_slow, opbtr_helper_ref_slow;
 
     auto const& edeps = *event.getValidHandle<std::vector<sim::SimEnergyDeposit>>(fSimTag);
 
@@ -419,6 +461,10 @@ namespace fdsim {
           bool const store = fInGroup[channel];
           auto& phlit = Reflected ? ref_phlitcol[channel] : dir_phlitcol[channel];
           auto& helper = Reflected ? opbtr_helper_ref : opbtr_helper;
+          auto& phlit_slow = !fSplit ? phlit :
+                             Reflected ? ref_phlitcol_slow[channel] : dir_phlitcol_slow[channel];
+          auto& helper_slow = !fSplit ? helper :
+                              Reflected ? opbtr_helper_ref_slow : opbtr_helper_slow;
 
           std::vector<double> transport_time;
           if (fIncludePropTime) {
@@ -446,8 +492,8 @@ namespace fdsim {
               ++num_all;
               if (!store) continue;
               ++num_stored;
-              ++phlit.DetectedPhotons[time];
-              SimpleAddOpDetBTR(helper, channel, trackID, time, pos, edeposit, 1);
+              ++phlit_slow.DetectedPhotons[time];
+              SimpleAddOpDetBTR(helper_slow, channel, trackID, time, pos, edeposit, 1);
             }
           }
         }
@@ -460,8 +506,8 @@ namespace fdsim {
                    std::map<int, sim::OBTRHelper>& helpers,
                    std::string const& instance) {
       auto phlit = std::make_unique<std::vector<sim::SimPhotonsLite>>();
-      phlit->reserve(fLast - fFirst + 1);
-      for (size_t i = fFirst; i <= fLast; ++i)
+      phlit->reserve(fGroup.size());
+      for (size_t i : fGroup)
         phlit->push_back(std::move(phlitcol[i]));
       std::vector<sim::SimPhotonsLite>().swap(phlitcol);
       auto opbtr = std::make_unique<std::vector<sim::OpDetBacktrackerRecord>>();
@@ -480,8 +526,14 @@ namespace fdsim {
     };
     mf::LogInfo("PDFastSimPARGroup") << "detected photons: " << num_all << " in all detectors, "
                                      << num_stored << " stored";
-    put(dir_phlitcol, opbtr_helper, fInstance);
-    if (fDoReflectedLight) put(ref_phlitcol, opbtr_helper_ref, "Reflected" + fInstance);
+    std::string const fast = fSplit ? "Fast" : "";
+    put(dir_phlitcol, opbtr_helper, fInstance + fast);
+    if (fDoReflectedLight) put(ref_phlitcol, opbtr_helper_ref, "Reflected" + fInstance + fast);
+    if (fSplit) {
+      put(dir_phlitcol_slow, opbtr_helper_slow, fInstance + "Slow");
+      if (fDoReflectedLight)
+        put(ref_phlitcol_slow, opbtr_helper_ref_slow, "Reflected" + fInstance + "Slow");
+    }
   }
 
   void PDFastSimPARGroup::SimpleAddOpDetBTR(std::map<int, sim::OBTRHelper>& opbtr,
