@@ -29,7 +29,7 @@ while read name labels; do
   inputs=$(printf '"%s", ' $labels | sed 's/, $//')
   cat > g4c$k.fcl <<EOT
 #include "g4_dunevd10kt_tpconly.fcl"
-#include "geom_lar33_28.fcl"
+#include "geom_lar33_28_g4.fcl"
 process_name: G4c$k
 services.LArG4Detector.stepLimits: [ 0.4, $STEP ]
 physics.producers.largeantc$k: { module_type: "larg4Main"  enableVisualization: false  macroPath: ".:./macros"  visMacro: "vis.mac"
@@ -46,5 +46,5 @@ mv $in g4all.root
 ls -la g4all.root
 # IonAndScint per chunk and volume (the chunks stay separate: track ids restart in every chunk)
 python3 $GT/make_ias.py $k > ias_all.fcl
-sed -i 's|^process_name: G4IAS|#include "geom_lar33_28.fcl"\nprocess_name: G4IAS|' ias_all.fcl
+sed -i 's|^process_name: G4IAS|#include "geom_lar33_28_g4.fcl"\nprocess_name: G4IAS|' ias_all.fcl
 run ias -c ias_all.fcl -s g4all.root -o ias.root
