@@ -1,0 +1,7 @@
+# Geometry services of the corrected full vertical drift detector (33 cm of liquid above the top anode, 49 cm of
+# gas, 28 cm of liquid below the bottom anode): dunevd10kt_3view_30deg_v6_refactored_lar33_28.gdml. The
+# LArSoft Geometry service and AuxDetGeometry both read a GDML; AuxDetGeometry is built first and, being the last
+# ROOT geometry loaded, decides what gGeoManager holds for the radiological and GENIE generators. The geometry name
+# is left as it is (v6): only the file changes. run_chain.sh includes this file in every step (option -V).
+services.Geometry.GDML: "dunevd10kt_3view_30deg_v6_refactored_lar33_28.gdml"
+services.AuxDetGeometry.GDML: "dunevd10kt_3view_30deg_v6_refactored_lar33_28.gdml"
