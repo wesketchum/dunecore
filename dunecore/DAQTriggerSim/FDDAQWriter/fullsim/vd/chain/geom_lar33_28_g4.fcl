@@ -1,0 +1,5 @@
+# Geant4 side of the trial geometry: LArG4Detector reads its own file name and the AuxDetGeometry service
+# its own GDML key; geom_lar33_28.fcl only sets the Geometry service. Include in Geant4 and IonAndScint jobs.
+#include "geom_lar33_28.fcl"
+services.LArG4Detector.gdmlFileName_: "dunevd10kt_3view_30deg_v6_refactored_lar33_28.gdml"
+services.AuxDetGeometry.GDML: "dunevd10kt_3view_30deg_v6_refactored_lar33_28.gdml"
