@@ -24,7 +24,7 @@ static void walk(TGeoNode* n, const TGeoHMatrix& m, const std::string& path) {
   }
   if (vn.find("volTPCPlane")==0 || vn.find("volFieldShaper")==0 || vn.find("volWire")==0 || vn.find("volSteel")==0 || vn.find("volFoam")==0 ) return; // many; not needed
   // (do not descend into the plane volumes holding wires)
-  for (int i=0;i<v->GetNdaughters();i++){ TGeoNode* d=v->GetNode(i); TGeoHMatrix mm = m; mm.Multiply(d->GetMatrix()); walk(d, mm, path+"/"+d->GetName()); }
+  for (int i=0;i<v->GetNdaughters();i++){ TGeoNode* d=v->GetNode(i); TGeoHMatrix mm = m; mm.Multiply(d->GetMatrix()); walk(d, mm, path+"/"+d->GetName()+"#"+std::to_string(i)); }
 }
 void geomdump(const char* gdml, const char* out, int overlap=0) {
   TGeoManager::Import(gdml); fout = fopen(out,"w");
