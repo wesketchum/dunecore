@@ -1,0 +1,146 @@
+== 1. energy (GeV) and scintillation photons produced (unscaled) by region: v6 | trial | trial/v6
+region                                                  v6       trial    ratio
+-- energy GeV
+active volume                                         67.7        45.5    0.672
+y-side gaps (|y|>672.5)                              71.34       69.52    0.974
+z-end gaps (z<0 or >5976.5)                          22.68       22.08    0.974
+below the lower anode (x<-652.2)                     56.64       37.08    0.655
+above the top anode (x>652.2)                            0       28.25      nan
+volEnclosureTPC                                     0.8652      0.7526    0.870
+volCryostat inside the box                           1.011       1.802    1.782
+all                                                  220.2         205    0.931
+-- photons
+active volume                                    2.149e+09   1.449e+09    0.675
+y-side gaps (|y|>672.5)                          3.148e+09   3.062e+09    0.973
+z-end gaps (z<0 or >5976.5)                      9.997e+08   9.737e+08    0.974
+below the lower anode (x<-652.2)                 2.502e+09   1.638e+09    0.655
+above the top anode (x>652.2)                            0   1.247e+09      nan
+volEnclosureTPC                                  3.544e+07   2.976e+07    0.840
+volCryostat inside the box                       3.201e+07   5.295e+07    1.654
+all                                              8.866e+09   8.453e+09    0.953
+-- deposits
+active volume                                    7.768e+05   4.415e+05    0.568
+y-side gaps (|y|>672.5)                          1.015e+06   9.841e+05    0.969
+z-end gaps (z<0 or >5976.5)                      3.215e+05   3.123e+05    0.972
+below the lower anode (x<-652.2)                  8.07e+05   5.351e+05    0.663
+above the top anode (x>652.2)                            0   4.075e+05      nan
+volEnclosureTPC                                       8173        6362    0.778
+volCryostat inside the box                       1.606e+04   2.762e+04    1.720
+all                                              2.945e+06   2.714e+06    0.922
+-- active volume in pieces (volTPCActive deposits; distance from the anode d = 652.1 - |x - 0.08|)
+piece                                             E v6 GeV     E trial    ratio       ph v6    ph trial    ratio
+upper (x>0.08), anode side, d<50 cm                  23.47       3.693    0.157    7.68e+08    1.18e+08    0.154
+upper (x>0.08), d 50 to 602 cm                       14.71       14.26    0.969    4.75e+08   4.606e+08    0.970
+upper (x>0.08), cathode side, d>602 cm                 3.4       3.377    0.993   1.014e+08   1.006e+08    0.992
+lower (x<0.08), anode side, d<50 cm                  4.556       4.789    1.051   1.471e+08   1.545e+08    1.050
+lower (x<0.08), d 50 to 602 cm                       18.01       16.09    0.893   5.513e+08   5.172e+08    0.938
+lower (x<0.08), cathode side, d>602 cm               3.557       3.298    0.927   1.057e+08   9.837e+07    0.931
+
+== 2. by source: photons produced (unscaled), v6 | trial | ratio, in the regions active volume, above the top anode, below the lower anode, y and z gaps, other
+-- photons
+source                                active    v6 / trial   above top v6 / trial   below low v6 / trial   y gaps    v6 / trial   z gaps    v6 / trial   encl+cryo v6 / trial   
+top-plane gammas                       6.83e+08/5.14e+07           0/1.04e+09           0/0           9.01e+07/7.19e+06    2.86e+07/2.57e+06    5.59e+06/5.12e+05   
+bottom-plane gammas                     8.1e+07/8.65e+07           0/0           2.17e+09/1.45e+09    1.02e+07/1.17e+07    4.05e+06/4.56e+06    2.43e+06/2.27e+06   
+y-plane gammas                         8.05e+06/4.79e+06           0/6.25e+07    5.35e+07/5.08e+07    2.75e+09/2.75e+09    9.18e+07/9.23e+07    1.43e+05/2.36e+05   
+z-plane gammas                         8.36e+05/3.6e+05            0/1.76e+07    1.53e+07/1.48e+07    8.58e+04/7.02e+04    7.78e+08/7.79e+08    1.14e+04/1.79e+04   
+Ar-39                                  9.04e+08/9e+08              0/3.56e+07    1.13e+08/3e+07       1.46e+08/1.44e+08    4.97e+07/4.93e+07    9.92e+06/1e+07      
+neutrino                               9.22e+07/5.59e+07           0/0                  0/0                  0/0                  0/0           2.35e+06/1.21e+04   
+detector materials                     1.48e+08/1.43e+08           0/4.11e+07    3.87e+07/3.11e+07    3.45e+06/2.93e+06    8.84e+05/5.44e+05    4.34e+07/6.47e+07   
+LAr bulk (Kr85, Ar42, K42, Rn, PDS)    1.62e+08/1.65e+08           0/6.27e+06    2.05e+07/4.1e+06     2.45e+07/2.8e+07     9.46e+06/7.43e+06     2.1e+06/1.45e+06   
+cathode mesh                           3.87e+07/3.7e+07            0/0           1.58e+04/2.45e+05    2.98e+06/5.35e+06    1.82e+06/1.56e+06    1.28e+06/3.38e+06   
+foam and neutron gammas                3.03e+07/5.86e+06           0/4.47e+07    8.97e+07/5.95e+07    1.17e+08/1.14e+08    3.56e+07/3.62e+07    2.68e+05/1.1e+05    
+all                                    2.15e+09/1.45e+09           0/1.25e+09     2.5e+09/1.64e+09    3.15e+09/3.06e+09       1e+09/9.74e+08    6.74e+07/8.27e+07   
+-- energy GeV
+source                                active    v6 / trial   above top v6 / trial   below low v6 / trial   y gaps    v6 / trial   z gaps    v6 / trial   encl+cryo v6 / trial   
+top-plane gammas                           20.8/1.6                0/23.5               0/0               2.04/0.164          0.647/0.0587         0.138/0.0122     
+bottom-plane gammas                         2.5/2.65               0/0               49.1/32.8           0.231/0.264         0.0924/0.104         0.0562/0.0524     
+y-plane gammas                            0.241/0.151              0/1.41            1.21/1.15            62.3/62.2            2.07/2.09         0.00311/0.00552    
+z-plane gammas                           0.0234/0.0123             0/0.398          0.346/0.335        0.00193/0.00161         17.6/17.6        0.000238/0.000386   
+Ar-39                                      27.3/27.2               0/0.803           2.55/0.678           3.28/3.26            1.12/1.11           0.234/0.238      
+neutrino                                   3.82/1.78               0/0                  0/0                  0/0                  0/0             0.0605/0.000313   
+detector materials                         4.74/4.58               0/0.947          0.889/0.713         0.0785/0.0662        0.0203/0.0121          1.28/2.08       
+LAr bulk (Kr85, Ar42, K42, Rn, PDS)        5.65/5.78               0/0.167          0.565/0.0964          0.66/0.802          0.263/0.2           0.0619/0.0344     
+cathode mesh                               1.66/1.58               0/0           0.000331/0.00945         0.11/0.21          0.0708/0.0594        0.0387/0.131      
+foam and neutron gammas                   0.919/0.181              0/1.01            2.02/1.34            2.63/2.57           0.806/0.817        0.00633/0.00247    
+all                                        67.7/45.5               0/28.3            56.6/37.1            71.3/69.5            22.7/22.1            1.88/2.55       
+
+== 3. charge in the active volume (volTPCActive deposits): number of deposits and ionisation electrons, v6 | trial | trial/v6
+                                      N v6     N trial    ratio         e- v6      e- trial    ratio
+all                                 776753      441452    0.568     1.229e+09     7.907e+08    0.643
+upper volume (x>0.08)               506531      208840    0.412     7.399e+08     3.689e+08    0.499
+lower volume (x<0.08)               270222      232612    0.861     4.894e+08     4.218e+08    0.862
+-- upper volume, by distance from its anode (cm); statistical error on N is sqrt(N)
+d (cm)                N v6   N trial    ratio         e- v6      e- trial    ratio
+0-65                345862     51143    0.148     4.459e+08     7.779e+07    0.174
+65-130               18018     15703    0.872     3.313e+07     2.967e+07    0.896
+130-196              15255     15414    1.010     2.903e+07     2.963e+07    1.021
+196-261              15093     15077    0.999     2.898e+07     2.902e+07    1.001
+261-326              15193     15103    0.994     2.901e+07     2.897e+07    0.999
+326-391              14994     15028    1.002     2.847e+07      2.89e+07    1.015
+391-456              15308     14987    0.979     2.935e+07     2.857e+07    0.974
+456-522              14810     15376    1.038      2.82e+07     2.938e+07    1.042
+522-587              15345     15170    0.989       2.9e+07      2.89e+07    0.996
+587-652              36653     35839    0.978     5.889e+07     5.803e+07    0.986
+-- lower volume, by distance from its anode (cm); statistical error on N is sqrt(N)
+d (cm)                N v6   N trial    ratio         e- v6      e- trial    ratio
+0-65                 64288     67361    1.048     9.372e+07     9.772e+07    1.043
+65-130               15922     15931    1.001     3.019e+07     3.018e+07    1.000
+130-196              19676     15182    0.772     4.116e+07     2.912e+07    0.707
+196-261              39541     15084    0.381     8.135e+07     2.859e+07    0.351
+261-326              31202     14914    0.478     6.288e+07     2.859e+07    0.455
+326-391              16373     18295    1.117     3.257e+07     4.202e+07    1.290
+391-456              14886     19277    1.295     2.837e+07     4.929e+07    1.738
+456-522              14928     15492    1.038     2.866e+07     2.969e+07    1.036
+522-587              15690     15183    0.968         3e+07      2.88e+07    0.960
+587-652              37716     35893    0.952     6.047e+07     5.784e+07    0.956
+-- by source, active volume: deposits and electrons
+source                                      N v6   N trial    ratio         e- v6      e- trial    ratio
+top-plane gammas                          305766     22260    0.073     3.848e+08     3.042e+07    0.079
+bottom-plane gammas                        35657     37882    1.062     4.719e+07     4.921e+07    1.043
+y-plane gammas                              3475      2064    0.594     4.328e+06      2.94e+06    0.679
+z-plane gammas                               376       160    0.426     3.617e+05     2.722e+05    0.752
+Ar-39                                     259752    258482    0.995     4.972e+08     4.948e+08    0.995
+neutrino                                   46794      8067    0.172     1.029e+08     3.469e+07    0.337
+detector materials                         68827     66609    0.968      9.45e+07     9.203e+07    0.974
+LAr bulk (Kr85, Ar42, K42, Rn, PDS)        38359     39058    1.018     7.448e+07     7.576e+07    1.017
+cathode mesh                                4344      4338    0.999     6.699e+06     7.146e+06    1.067
+foam and neutron gammas                    13403      2532    0.189     1.682e+07     3.436e+06    0.204
+
+== 4. where the volume sources put their deposits in x (outside the active volume), v6 | trial: deposits with x above 652.2 and below -652.2, Ar-39 and LAr bulk
+Ar-39                                  v6     x range of outside deposits   -757.84 to    652.17; above 652.2:        0 (0 GeV)  below -652.2:    24216 (2.55 GeV)
+Ar-39                                  trial  x range of outside deposits   -680.00 to    685.16; above 652.2:     7611 (0.803 GeV)  below -652.2:     6435 (0.678 GeV)
+LAr bulk (Kr85, Ar42, K42, Rn, PDS)    v6     x range of outside deposits   -757.82 to    651.45; above 652.2:        0 (0 GeV)  below -652.2:     3755 (0.565 GeV)
+LAr bulk (Kr85, Ar42, K42, Rn, PDS)    trial  x range of outside deposits   -679.93 to    685.13; above 652.2:     1171 (0.167 GeV)  below -652.2:      893 (0.0964 GeV)
+top-plane gammas                       v6     x range of outside deposits    527.16 to    652.17; above 652.2:        0 (0 GeV)  below -652.2:        0 (0 GeV)
+top-plane gammas                       trial  x range of outside deposits    533.94 to    685.16; above 652.2:   345054 (23.5 GeV)  below -652.2:        0 (0 GeV)
+bottom-plane gammas                    v6     x range of outside deposits   -757.84 to   -551.57; above 652.2:        0 (0 GeV)  below -652.2:   714686 (49.1 GeV)
+bottom-plane gammas                    trial  x range of outside deposits   -680.00 to   -562.75; above 652.2:        0 (0 GeV)  below -652.2:   476810 (32.8 GeV)
+
+extreme x of all deposits (any volume): v6 -757.84 to 652.17, trial -680.00 to 685.16
+
+== 5. charge in the active volume without the neutrino chunk (the two events have different neutrinos): deposits and electrons, v6 | trial | ratio
+-- upper volume, by distance from its anode (cm)
+d (cm)                N v6   N trial    ratio         e- v6      e- trial    ratio
+0-65                345862     51143    0.148     4.459e+08     7.779e+07    0.174
+65-130               18018     15703    0.872     3.313e+07     2.967e+07    0.896
+130-196              15255     15414    1.010     2.903e+07     2.963e+07    1.021
+196-261              15093     15077    0.999     2.898e+07     2.902e+07    1.001
+261-326              15193     15103    0.994     2.901e+07     2.897e+07    0.999
+326-391              14994     15028    1.002     2.847e+07      2.89e+07    1.015
+391-456              15308     14987    0.979     2.935e+07     2.857e+07    0.974
+456-522              14810     15376    1.038      2.82e+07     2.938e+07    1.042
+522-587              15345     15170    0.989       2.9e+07      2.89e+07    0.996
+587-652              36653     35839    0.978     5.889e+07     5.803e+07    0.986
+-- lower volume, by distance from its anode (cm)
+d (cm)                N v6   N trial    ratio         e- v6      e- trial    ratio
+0-65                 64284     67361    1.048     9.372e+07     9.772e+07    1.043
+65-130               15906     15931    1.002     3.018e+07     3.018e+07    1.000
+130-196              15204     15172    0.998     2.899e+07     2.911e+07    1.004
+196-261              15339     15013    0.979     2.954e+07     2.847e+07    0.964
+261-326              14582     14837    1.017     2.792e+07     2.845e+07    1.019
+326-391              14901     15013    1.008     2.861e+07     2.868e+07    1.002
+391-456              14878     14999    1.008     2.836e+07     2.879e+07    1.015
+456-522              14928     15201    1.018     2.866e+07     2.918e+07    1.018
+522-587              15690     15125    0.964         3e+07     2.872e+07    0.957
+587-652              37716     35893    0.952     6.047e+07     5.784e+07    0.956
+all, no neutrino: N 729959 | 433385 (0.594)  e- 1.126e+09 | 7.56e+08 (0.671)
