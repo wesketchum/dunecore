@@ -2,9 +2,15 @@
 # One event of the full dunevd10kt detector (beam neutrino plus radiologicals), simulated as a
 # chain of lar processes that each stay well under 2 GB.
 #
-#   run_chain.sh [-V geometry] [-g generator fcl] [-a anodes per Wire-Cell step] [-n number of anodes]
+#   run_chain.sh [-V geometry] [-F on|off] [-s seed] [-g generator fcl] [-a anodes per Wire-Cell step] [-n number of anodes]
 #                [-p photon detector groups] [-w grid spec name] stage [stage ...]
 #
+# -F  the field outside the active volume in IonAndScint (larsim OutsideField: Formula, CageMargin 2.8 cm,
+#     MaxField 1 kV/cm): on by default with -V lar33_28, off with -V v6 (so old samples are reproduced) and
+#     whenever it is not given. It changes only deposits outside the active volume; the chain's IonAndScint step
+#     reads only the volTPCActive deposits, so for these samples it changes nothing today (see the note).
+# -s  fixed seeds for the generator, Geant4 and IonAndScint steps (NuRandomService autoIncrement, base seed N).
+#     Without -s the event seeds come from the clock (art's timestamp plugin), so every run is a different event.
 # -V  the detector geometry of every step: lar33_28 (the default) is the corrected one, 33 cm of liquid
 #     above the top anode, 49 cm of gas, 28 cm of liquid below the bottom anode
 #     (dunevd10kt_3view_30deg_v6_refactored_lar33_28.gdml, made by the generator script with
@@ -74,11 +80,15 @@ groupfile=""
 latelight=0
 gen=gen_nu.fcl
 geometry=lar33_28
+outfield=""
+seed=""
 write=""
-usage="usage: run_chain.sh [-V lar33_28|v6] [-g generator fcl] [-a anodes per step] [-n anodes] [-p photon detector groups | -G group file] [-l] [-w grid spec name] sim|optical|raw|wire ..."
-while getopts "a:n:g:p:G:lw:V:" opt; do
+usage="usage: run_chain.sh [-V lar33_28|v6] [-F on|off] [-s seed] [-g generator fcl] [-a anodes per step] [-n anodes] [-p photon detector groups | -G group file] [-l] [-w grid spec name] sim|optical|raw|wire ..."
+while getopts "a:n:g:p:G:lw:V:F:s:" opt; do
   case $opt in
     V) geometry=$OPTARG ;;
+    F) outfield=$OPTARG ;;
+    s) seed=$OPTARG ;;
     a) per_step=$OPTARG ;;
     n) nanodes=$OPTARG ;;
     g) gen=$OPTARG ;;
@@ -98,6 +108,11 @@ case $geometry in
   lar33_28) radfcl=gen_rad_lar33_28.fcl ;;
   *) echo "run_chain.sh: unknown geometry $geometry (lar33_28 or v6)"; exit 2 ;;
 esac
+# the outside field: default on for the corrected geometry, off for v6
+if [ -z "$outfield" ]; then [ "$geometry" = v6 ] && outfield=off || outfield=on; fi
+case $outfield in on | off) ;; *) echo "run_chain.sh: -F on or off"; exit 2 ;; esac
+seedline=""
+[ -n "$seed" ] && seedline="services.NuRandomService: { policy: \"autoIncrement\"  baseSeed: $seed  checkRange: false }"
 geomg4=geom_$geometry.fcl         # steps with the generators or Geant4 (also LArG4Detector)
 geomgeo=geom_${geometry}_geo.fcl  # all other steps (Geometry and AuxDetGeometry)
 # a generator fcl may have a version for the geometry (gen_cosmic_lar33_28.fcl: the muon box follows the enclosure)
@@ -140,9 +155,10 @@ sim_stage() {
   small=$(sed -n 's/^# small: //p' "$HERE/gen_rad.fcl")
   large=$(sed -n 's/^# large: //p' "$HERE/gen_rad.fcl")
 
-  printf '#include "%s"\n#include "%s"\n' "$genfcl" "$geomg4" > gen0.fcl
+  printf '#include "%s"\n#include "%s"\n%s\n' "$genfcl" "$geomg4" "$seedline" > gen0.fcl
+  printf '#include "%s"\n%s\n' "$radfcl" "$seedline" > rad0.fcl
   step gen -c gen0.fcl -n 1 -o gen_first.root
-  step rad -c "$radfcl" -s gen_first.root -o gen.root
+  step rad -c rad0.fcl -s gen_first.root -o gen.root
   rm -f gen_first.root
 
   # Geant4: the first generator (label "generator") with the small sources, then each large source on its own.
@@ -152,6 +168,7 @@ sim_stage() {
     cat > g4c$k.fcl <<EOF
 #include "g4_dunevd10kt_tpconly.fcl"
 #include "$geomg4"
+$seedline
 process_name: G4c$k
 services.LArG4Detector.stepLimits: [ 0.4, 5.0 ]
 physics.producers.largeantc$k: { module_type: "larg4Main"  enableVisualization: false  macroPath: ".:./macros"  visMacro: "vis.mac"
@@ -190,11 +207,15 @@ EOF
   cat > ionandscint.fcl <<EOF
 #include "g4_dunevd10kt_tpconly.fcl"
 #include "$geomg4"
+$seedline
 process_name: G4IonAndScint
 physics.producers.IonAndScint.InputModuleLabels: [ "largeant" ]
 physics.simulate: [ IonAndScint ]
 outputs.out1.outputCommands: [ "keep *", "drop sim::SimEnergyDeposits_largeant_*_*" ]
 EOF
+  if [ $outfield = on ]; then
+    echo 'physics.producers.IonAndScint.OutsideField: { Mode: "Formula"  CageMargin: 2.8  MaxField: 1.0 }' >> ionandscint.fcl
+  fi
   step ionscint -c ionandscint.fcl -s merged.root -o sim.root
   rm -f merged.root
 
@@ -445,7 +466,7 @@ EOF
   root -l -b -q "$HERE/branch_sizes.C(\"sim.root\")" 2>&1 | grep SIZES | tee -a chain_summary.txt
 }
 
-echo "== geometry $geometry (generator $genfcl, planes $radfcl, GDML names from $geomg4 / $geomgeo)" | tee -a chain_summary.txt
+echo "== geometry $geometry (generator $genfcl, planes $radfcl, GDML names from $geomg4 / $geomgeo); outside field $outfield; seeds ${seed:-from the clock}" | tee -a chain_summary.txt
 for stage in "$@"; do
   echo "== stage $stage  $(date '+%Y-%m-%d %H:%M:%S')" | tee -a chain_summary.txt
   case $stage in
