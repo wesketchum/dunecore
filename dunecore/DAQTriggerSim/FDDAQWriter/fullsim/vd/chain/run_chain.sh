@@ -45,8 +45,8 @@
 #     of the fcl files they include, and grid_steps.json, the grid_tarball and grid_test steps
 #     of the dunesw job service for the same chain under the given spec name.
 #     The directory must be <area>/runs/<name>. With -L the group files are copied there too, to go
-#     in the tarball; a job finds them on FW_SEARCH_PATH, which the job service's jobscript extends
-#     by the tarball's directory of shipped files.
+#     as data_files of the grid_tarball step (tarballs of their own, needing the job service's support
+#     for data_files); a job finds them on FW_SEARCH_PATH.
 #
 # Stages:
 #   sim   generation (2 steps), Geant4 in chunks (12 steps), merge and prune, IonAndScint
@@ -646,11 +646,13 @@ import glob, json, sys
 name, rel = sys.argv[1], sys.argv[2]
 stages = [dict(zip(("label", "fcl"), line.split())) for line in open("stages.txt")]
 files = sorted(glob.glob("*.fcl") + glob.glob("*.jsonnet") + glob.glob("*.json"))
-if sys.argv[3]:
-    files += sorted(glob.glob("photon_library_g*.root"))
-steps = [{"grid_tarball": {"files": ["%s/%s" % (rel, f) for f in files], "products": True}},
+data = sorted(glob.glob("photon_library_g*.root")) if sys.argv[3] else []
+tarball = {"files": ["%s/%s" % (rel, f) for f in files], "products": True}
+if data: # tarballs of their own, not sent again when only the code or the fcl files change
+    tarball["data_files"] = ["%s/%s" % (rel, f) for f in data]
+steps = [{"grid_tarball": tarball},
          {"grid_test": {"name": name, "events": 1,
                         "stages": [{"fcl": s["fcl"], "label": s["label"]} for s in stages]}}]
 json.dump(steps, open("grid_steps.json", "w"), indent=1)
-print("run_chain.sh: %d stages, %d files to ship, steps in grid_steps.json" % (len(stages), len(files)))
+print("run_chain.sh: %d stages, %d files to ship, steps in grid_steps.json" % (len(stages), len(files) + len(data)))
 PY
