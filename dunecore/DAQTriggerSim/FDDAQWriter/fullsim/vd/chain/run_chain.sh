@@ -185,11 +185,13 @@ EOF
 
   # Merge the chunks into one particle list under the usual label, pruned to the ancestors
   # of energy deposits. A step of its own: with the Geant4 services loaded it is 0.5 GB more.
+  # saveMemoryObjectThreshold: 0 makes art free ROOT's buffer of each product once it is read or
+  # written; by default it keeps them all to the end of the event (merge: 1.44 GB instead of 0.94).
   cat > merge.fcl <<EOF
 #include "simchunkmerger.fcl"
 process_name: G4Merge
 services: { TimeTracker: {}  MemoryTracker: {} }
-source: { module_type: RootInput }
+source: { module_type: RootInput  saveMemoryObjectThreshold: 0 }
 physics: {
   producers: { largeant: @local::dune_sim_chunk_merger }
   simulate: [ largeant ]
@@ -199,16 +201,23 @@ physics: {
 }
 physics.producers.largeant.InputLabels: [ $labels ]
 outputs: { out1: { module_type: RootOutput  fileName: "merged.root"  compressionLevel: 1
+  saveMemoryObjectThreshold: 0
   outputCommands: [ "keep *", "drop *_largeantc*_*_*" ] } }
 EOF
   step merge -c merge.fcl -s $in -o merged.root
   rm -f $in
 
+  # The back-tracking services would load the whole particle list, which this step does not use.
   cat > ionandscint.fcl <<EOF
 #include "g4_dunevd10kt_tpconly.fcl"
 #include "$geomg4"
 $seedline
 process_name: G4IonAndScint
+services.ParticleInventoryService: @erase
+services.BackTrackerService: @erase
+services.PhotonBackTrackerService: @erase
+source.saveMemoryObjectThreshold: 0
+outputs.out1.saveMemoryObjectThreshold: 0
 physics.producers.IonAndScint.InputModuleLabels: [ "largeant" ]
 physics.simulate: [ IonAndScint ]
 outputs.out1.outputCommands: [ "keep *", "drop sim::SimEnergyDeposits_largeant_*_*" ]
