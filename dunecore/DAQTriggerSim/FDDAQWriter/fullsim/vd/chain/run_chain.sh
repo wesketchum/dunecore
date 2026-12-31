@@ -13,7 +13,8 @@
 #     their own product IonAndScintOut; off by default. The particle list stays the same: a particle that
 #     deposits only outside the active volume is not in it, but in a small table beside it (products
 #     largeant:Pruned*, see FDSimMerge/PrunedParticles.h) under the track id its deposits keep.
-#     The optical stage reads IonAndScintOut only with -L.
+#     The optical stage reads IonAndScintOut only with -L. The sim stage notes its -O in
+#     outside_deposits.txt, and the optical stage with -L stops when its own -O differs.
 # -L  argon light from this photon library instead of the semi-analytical model (optical stage): the folded
 #     library of the full detector, whose grid and folding are set in photon_library_lar33_28.fcl. With -O on
 #     the light of the outside deposits is simulated too. Not with -l. Give the one file of the whole
@@ -28,7 +29,9 @@
 #     above the top anode, 49 cm of gas, 28 cm of liquid below the bottom anode
 #     (dunevd10kt_3view_30deg_v6_refactored_lar33_28.gdml, made by the generator script with
 #     -liqtop 33 -gas 49 -floor 28); v6 is the original geometry (gas from the anode up, 106 cm of
-#     liquid below the bottom anode), to reproduce samples made before. The option sets together the three
+#     liquid below the bottom anode), that of the samples made before. Their light also needs -X on, and
+#     even then their waveforms are not reproduced: they had dark noise added three times, now once.
+#     The option sets together the three
 #     GDML file names (Geometry, AuxDetGeometry, LArG4Detector) in every step and the cavern-wall
 #     planes of the radiological generators (gen_rad.fcl for v6, gen_rad_lar33_28.fcl), through
 #     geom_<V>.fcl and geom_<V>_geo.fcl: a job cannot be half switched (-g gen_cosmic.fcl also takes
@@ -70,7 +73,8 @@
 #         gets its own SiPM step with a fixed efficiency (Correction 0.65 fast, 0.65 x 0.31 =
 #         0.2015 slow) instead of the release's "late light" rule, which takes everything more
 #         than 10 ns after a detector's first photon in the event as slow light (with many
-#         deposits in an event, almost all light). -l restores the release's rule.
+#         deposits in an event, almost all light). -l restores the release's rule (its argon
+#         efficiencies are those with xenon only with -X on).
 #         -> sim.root, replaced, with per group g<k>: sim::SimPhotonsLite and
 #            sim::OpDetBacktrackerRecord (PDFastSimAr:g<k>Fast and :g<k>Slow, or :g<k> with -l;
 #            PDFastSimXe:g<k>), sim::OpDetDivRec (sipmArFastG<k>, sipmArSlowG<k>, or
@@ -289,6 +293,7 @@ EOF
   fi
   step ionscint -c ionandscint.fcl -s merged.root -o sim.root
   rm -f merged.root
+  [ -n "$write" ] || echo $outdeps > outside_deposits.txt # for the optical stage, maybe a later call
 
   cat > check.fcl <<EOF
 #include "simchunkmerger.fcl"
@@ -428,6 +433,12 @@ nopdets=672
 
 optical_stage() {
   [ -n "$write" ] || [ -f sim.root ] || { echo "run_chain.sh: no sim.root here; run the sim stage first"; exit 1; }
+  # Without the sim stage's -O the light of the outside deposits would be left out without a word.
+  # (With -w all stages come from this call, so from one -O.)
+  if [ -z "$write" ] && [ -n "$library" ] && [ -f outside_deposits.txt ] && [ "$(cat outside_deposits.txt)" != $outdeps ]; then
+    echo "run_chain.sh: sim.root here was made with -O $(cat outside_deposits.txt), this optical stage has -O $outdeps"
+    exit 2
+  fi
   # The release's WireReadout for dunevd10kt maps optical detectors with the ProtoDUNE-VD table
   # (40 detectors; geometry_dune.fcl marks the right one as still to be made), so detectors 40
   # and up have no readout channel and the digitiser crashes. FDVD_PDS_Mapping_identity_672.json
