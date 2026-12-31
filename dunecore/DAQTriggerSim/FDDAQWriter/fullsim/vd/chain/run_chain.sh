@@ -3,7 +3,7 @@
 # chain of lar processes that each stay well under 2 GB.
 #
 #   run_chain.sh [-V geometry] [-F on|off] [-O on|off] [-s seed] [-g generator fcl] [-a anodes per Wire-Cell step] [-n number of anodes]
-#                [-p photon detector groups] [-L photon library] [-X on|off] [-w grid spec name] stage [stage ...]
+#                [-p photon detector groups] [-L library file or directory] [-X on|off] [-w grid spec name] stage [stage ...]
 #
 # -F  the field outside the active volume in IonAndScint (larsim OutsideField: Formula, CageMargin 2.8 cm,
 #     MaxField 1 kV/cm): on by default with -V lar33_28, off with -V v6 (so old samples are reproduced) and
@@ -16,7 +16,9 @@
 #     The optical stage reads IonAndScintOut only with -L.
 # -L  argon light from this photon library instead of the semi-analytical model (optical stage): the folded
 #     library of the full detector, whose grid and folding are set in photon_library_lar33_28.fcl. With -O on
-#     the light of the outside deposits is simulated too. Not with -l, and not yet with -w.
+#     the light of the outside deposits is simulated too. Not with -l. Give the one file of the whole
+#     library, or a directory of one file per group of optical_groups16.txt (photon_library_g00.root to
+#     photon_library_g15.root, in the order of its lines; not with -p or -G). -w needs the directory.
 # -X  xenon light (semi-analytical, active volume only): off by default. With -X on the argon efficiencies
 #     are the release's for 10 ppm of xenon (0.65 of all argon light, 0.31 of that for slow light); with -X off
 #     they are those of pure argon, without either factor.
@@ -39,7 +41,9 @@
 # -w  run nothing: write every step's configuration into the current directory, with copies
 #     of the fcl files they include, and grid_steps.json, the grid_tarball and grid_test steps
 #     of the dunesw job service for the same chain under the given spec name.
-#     The directory must be <area>/runs/<name>.
+#     The directory must be <area>/runs/<name>. With -L the group files are copied there too, to go
+#     in the tarball; a job finds them on FW_SEARCH_PATH, which the job service's jobscript extends
+#     by the tarball's directory of shipped files.
 #
 # Stages:
 #   sim   generation (2 steps), Geant4 in chunks (12 steps), merge and prune, IonAndScint
@@ -103,7 +107,7 @@ outfield=""
 outdeps=off
 seed=""
 write=""
-usage="usage: run_chain.sh [-V lar33_28|v6] [-F on|off] [-O on|off] [-s seed] [-g generator fcl] [-a anodes per step] [-n anodes] [-p photon detector groups | -G group file] [-l] [-L photon library] [-X on|off] [-w grid spec name] sim|optical|raw|wire ..."
+usage="usage: run_chain.sh [-V lar33_28|v6] [-F on|off] [-O on|off] [-s seed] [-g generator fcl] [-a anodes per step] [-n anodes] [-p photon detector groups | -G group file] [-l] [-L library file or directory] [-X on|off] [-w grid spec name] sim|optical|raw|wire ..."
 while getopts "a:n:g:p:G:lL:X:w:V:F:O:s:" opt; do
   case $opt in
     V) geometry=$OPTARG ;;
@@ -136,12 +140,22 @@ if [ -z "$outfield" ]; then [ "$geometry" = v6 ] && outfield=off || outfield=on;
 case $outfield in on | off) ;; *) echo "run_chain.sh: -F on or off"; exit 2 ;; esac
 case $outdeps in on | off) ;; *) echo "run_chain.sh: -O on or off"; exit 2 ;; esac
 case $xenon in on | off) ;; *) echo "run_chain.sh: -X on or off"; exit 2 ;; esac
+libdir="" # set when -L is a directory of per-group library files
+group_library() { printf 'photon_library_g%02d.root' "$1"; } # group_library <group index>
 if [ -n "$library" ]; then
-  [ -f "$library" ] || { echo "run_chain.sh: no photon library $library"; exit 2; }
+  [ -e "$library" ] || { echo "run_chain.sh: no photon library $library"; exit 2; }
   [ "$geometry" = lar33_28 ] || { echo "run_chain.sh: -L needs -V lar33_28, the geometry of the library"; exit 2; }
   [ $latelight = 0 ] || { echo "run_chain.sh: -L and -l do not go together"; exit 2; }
-  [ -z "$write" ] || { echo "run_chain.sh: -L is not ready for -w"; exit 2; }
   library=$(readlink -f "$library")
+  if [ -d "$library" ]; then
+    libdir=$library
+    [ -z "$pdgroups$groupfile" ] || { echo "run_chain.sh: -L <directory> has the groups of optical_groups16.txt: not with -p or -G"; exit 2; }
+    for k in $(seq 0 $(($(grep -cvE '^[[:space:]]*(#|$)' "$HERE/optical_groups16.txt") - 1))); do
+      [ -f "$libdir/$(group_library $k)" ] || { echo "run_chain.sh: no $(group_library $k) in $libdir"; exit 2; }
+    done
+  else
+    [ -z "$write" ] || { echo "run_chain.sh: -w needs -L <directory of per-group library files>"; exit 2; }
+  fi
   [ -n "$pdgroups$groupfile" ] || groupfile=$HERE/optical_groups16.txt
 fi
 pdgroups=${pdgroups:-6}
@@ -464,11 +478,21 @@ EOF
   if [ $latelight = 1 ]; then split=false; else split=true; fi
   # Argon light from the library: fast and slow light, inside and (with -O on) outside deposits.
   # The library is found on FW_SEARCH_PATH, which starts with this directory.
-  local where W shift seeds species_list=ar
+  local where W shift seeds libfile species_list=ar
   if [ -n "$library" ]; then
     species_list=""
-    ln -sfn "$library" photon_library.root
+    [ -n "$libdir" ] || ln -sfn "$library" photon_library.root
     for k in $(seq 0 $((pdgroups - 1))); do
+      libfile=photon_library.root
+      if [ -n "$libdir" ]; then
+        libfile=$(group_library $k)
+        # a grid job gets a copy from the tarball (it takes plain files only); here a link is enough
+        if [ -n "$write" ]; then
+          cp --remove-destination "$libdir/$libfile" "$libfile" || exit 1
+        else
+          ln -sfn "$libdir/$libfile" "$libfile"
+        fi
+      fi
       for where in in out; do
         if [ $where = in ]; then W=""; shift=0; else W=Out; shift=10; [ $outdeps = on ] || continue; fi
         tag=optlib$k$where
@@ -482,6 +506,7 @@ EOF
 $seeds
 process_name: OptLib$k$where
 # only the library channels this group needs are loaded
+services.PhotonVisibilityService.LibraryFile: "$libfile"
 services.PhotonVisibilityService.Mapping.OpDetList: [ ${groups[$k]} ]
 physics.producers: {
   PDFastSimArFast${W}G$k: @local::standard_pdfastsim_pvs
@@ -605,11 +630,13 @@ fi
 for f in "$HERE"/*.fcl "$VD"/*.fcl; do
   [ -f "$(basename "$f")" ] || cp "$f" .
 done
-python3 - "$write" "runs/${PWD##*/runs/}" <<'PY'
+python3 - "$write" "runs/${PWD##*/runs/}" "${libdir:+library}" <<'PY'
 import glob, json, sys
 name, rel = sys.argv[1], sys.argv[2]
 stages = [dict(zip(("label", "fcl"), line.split())) for line in open("stages.txt")]
 files = sorted(glob.glob("*.fcl") + glob.glob("*.jsonnet") + glob.glob("*.json"))
+if sys.argv[3]:
+    files += sorted(glob.glob("photon_library_g*.root"))
 steps = [{"grid_tarball": {"files": ["%s/%s" % (rel, f) for f in files], "products": True}},
          {"grid_test": {"name": name, "events": 1,
                         "stages": [{"fcl": s["fcl"], "label": s["label"]} for s in stages]}}]
