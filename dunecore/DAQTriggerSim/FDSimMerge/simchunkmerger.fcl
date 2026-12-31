@@ -11,6 +11,7 @@ dune_sim_chunk_merger:
   EnergyDepositInstances: [ "LArG4DetectorServicevolTPCActive" ]
   Prune:                  true
   PruneInstances:         []   # deposits that decide which particles are kept; empty: all merged ones
+  StorePrunedParticles:   false  # true: a small table of the pruned particles behind the other deposits
   ReleaseInputs:          true
 }
 
@@ -19,6 +20,7 @@ dune_sim_chunk_merge_check:
   module_type:   "SimChunkMergeCheck"
   ParticleLabel: "largeant"
   DepositLabels: [ "largeant:LArG4DetectorServicevolTPCActive" ]
+  TableDepositLabels: []   # deposits whose track ids must be in the particle list or in that table
   FailOnError:   true
 }
 

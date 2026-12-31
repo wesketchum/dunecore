@@ -30,6 +30,11 @@
 // which particles are kept. Deposits of the other instances are merged all
 // the same, and the particle their track id names may not be stored.
 //
+// With StorePrunedParticles those particles, and their ancestors, go into a
+// small table instead (track id, PDG code, mother, start point and time,
+// kinetic energy, MCTruth): see PrunedParticles.h. A particle is in the
+// MCParticle list or in the table, never in both.
+//
 // With ReleaseInputs: true each input product is dropped from memory as
 // soon as it has been merged, so the peak is the merged products plus
 // one chunk. This only works for products read from the input file.
@@ -48,6 +53,7 @@
 #include "fhiclcpp/types/Sequence.h"
 #include "messagefacility/MessageLogger/MessageLogger.h"
 
+#include "dunecore/DAQTriggerSim/FDSimMerge/PrunedParticles.h"
 #include "lardataobj/Simulation/GeneratedParticleInfo.h"
 #include "lardataobj/Simulation/ParticleAncestryMap.h"
 #include "lardataobj/Simulation/SimEnergyDeposit.h"
@@ -62,6 +68,7 @@
 #include <memory>
 #include <set>
 #include <string>
+#include <type_traits>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -92,6 +99,11 @@ public:
       fhicl::Name("PruneInstances"),
       fhicl::Comment("Energy deposit instances that decide which particles Prune keeps (empty: all)"),
       std::vector<std::string>{}};
+    fhicl::Atom<bool> StorePrunedParticles{
+      fhicl::Name("StorePrunedParticles"),
+      fhicl::Comment("Write a small table of the pruned particles that made deposits of the "
+                     "instances not in PruneInstances"),
+      false};
     fhicl::Atom<bool> ReleaseInputs{
       fhicl::Name("ReleaseInputs"),
       fhicl::Comment("Drop each input product from memory once it is merged"),
@@ -112,6 +124,7 @@ private:
   int const fStep;
   std::vector<std::string> const fInstances;
   bool const fPrune;
+  bool const fStorePruned;
   bool const fRelease;
   std::vector<bool> fKeepsParticles; // for each of fInstances: its deposits keep their particles
 
@@ -125,6 +138,7 @@ dune::SimChunkMerger::SimChunkMerger(Parameters const& params)
   , fStep{params().TrackIDOffsetStep()}
   , fInstances{params().EnergyDepositInstances()}
   , fPrune{params().Prune()}
+  , fStorePruned{params().StorePrunedParticles()}
   , fRelease{params().ReleaseInputs()}
 {
   if (fInputLabels.empty())
@@ -142,6 +156,9 @@ dune::SimChunkMerger::SimChunkMerger(Parameters const& params)
       << "SimChunkMerger: Prune needs at least one energy deposit instance\n";
 
   auto const pruneInstances = params().PruneInstances();
+  if (fStorePruned && (!fPrune || pruneInstances.empty()))
+    throw art::Exception(art::errors::Configuration)
+      << "SimChunkMerger: StorePrunedParticles needs Prune and PruneInstances\n";
   for (auto const& instance : pruneInstances)
     if (std::find(fInstances.begin(), fInstances.end(), instance) == fInstances.end())
       throw art::Exception(art::errors::Configuration)
@@ -165,6 +182,10 @@ dune::SimChunkMerger::SimChunkMerger(Parameters const& params)
   produces<sim::ParticleAncestryMap>();
   for (auto const& instance : fInstances)
     produces<Deposits>(instance);
+  if (fStorePruned)
+    PrunedParticleColumns{}.forEach([this](char const* name, [[maybe_unused]] auto& column) {
+      produces<std::decay_t<decltype(column)>>(name);
+    });
 }
 
 int dune::SimChunkMerger::offsetId(int id, int offset) const
@@ -187,6 +208,8 @@ void dune::SimChunkMerger::produce(art::Event& e)
   auto particles = std::make_unique<Particles>();
   auto assns = std::make_unique<TruthAssns>();
   std::map<int, std::set<int>> ancestry;
+  PrunedParticleColumns table;
+  std::map<art::Ptr<simb::MCTruth>, int> truthRow; // row of table.truthTag
   std::vector<std::unique_ptr<Deposits>> deposits;
   for (std::size_t j = 0; j < fInstances.size(); ++j)
     deposits.push_back(std::make_unique<Deposits>());
@@ -200,6 +223,7 @@ void dune::SimChunkMerger::produce(art::Event& e)
 
     // Energy deposits first: they say which particles to keep.
     std::unordered_set<int> seeds;
+    std::unordered_set<int> tableSeeds; // from deposits that do not keep their particles
     std::size_t nDeposits = 0;
     for (std::size_t j = 0; j < fInstances.size(); ++j) {
       art::InputTag const tag{label, fInstances[j]};
@@ -223,8 +247,12 @@ void dune::SimChunkMerger::produce(art::Event& e)
                          offsetId(d.TrackID(), offset),
                          d.PdgCode(),
                          offsetId(d.OrigTrackID(), offset));
-        if (fPrune && fKeepsParticles[j] && d.TrackID() != 0 && d.TrackID() != sim::NoParticleId)
-          seeds.insert(std::abs(d.TrackID()));
+        if (fPrune && d.TrackID() != 0 && d.TrackID() != sim::NoParticleId) {
+          if (fKeepsParticles[j])
+            seeds.insert(std::abs(d.TrackID()));
+          else if (fStorePruned)
+            tableSeeds.insert(std::abs(d.TrackID()));
+        }
       }
       nDeposits += handle->size();
       if (fRelease) handle.removeProduct();
@@ -238,27 +266,34 @@ void dune::SimChunkMerger::produce(art::Event& e)
 
     // Which particles to keep: with pruning, the deposit makers and their ancestors.
     std::vector<char> keep(input.size(), fPrune ? 0 : 1);
+    // For the table: the makers of the other deposits and their ancestors, if not kept.
+    std::vector<char> tabled(input.size(), 0);
     std::unordered_map<int, std::size_t> indexOfId;
     std::size_t nSeedsMissing = 0;
     if (fPrune) {
       indexOfId.reserve(input.size());
       for (std::size_t k = 0; k < input.size(); ++k)
         indexOfId.emplace(input[k].TrackId(), k);
-      for (int const seed : seeds) {
-        int id = seed;
-        bool first = true;
-        while (id > 0) {
-          auto const found = indexOfId.find(id);
-          if (found == indexOfId.end()) {
-            if (first) ++nSeedsMissing;
-            break;
+      auto const markWithAncestors = [&](std::unordered_set<int> const& makers,
+                                         std::vector<char>& mark) {
+        for (int const maker : makers) {
+          int id = maker;
+          bool first = true;
+          while (id > 0) {
+            auto const found = indexOfId.find(id);
+            if (found == indexOfId.end()) {
+              if (first) ++nSeedsMissing;
+              break;
+            }
+            if (keep[found->second] || mark[found->second]) break;
+            mark[found->second] = 1;
+            id = input[found->second].Mother();
+            first = false;
           }
-          if (keep[found->second]) break;
-          keep[found->second] = 1;
-          id = input[found->second].Mother();
-          first = false;
         }
-      }
+      };
+      markWithAncestors(seeds, keep);
+      markWithAncestors(tableSeeds, tabled); // needs the complete keep
     }
 
     std::vector<std::size_t> newIndex(input.size(), dropped);
@@ -279,6 +314,14 @@ void dune::SimChunkMerger::produce(art::Event& e)
       newIndex[k] = particles->size() - 1;
     }
 
+    // Chunks come in the order of their offsets, so sorting each one sorts the table.
+    std::vector<std::size_t> tableInputs;
+    for (std::size_t k = 0; k < input.size(); ++k)
+      if (tabled[k]) tableInputs.push_back(k);
+    std::sort(tableInputs.begin(), tableInputs.end(), [&input](std::size_t a, std::size_t b) {
+      return input[a].TrackId() < input[b].TrackId();
+    });
+
     std::size_t nNoTruth = 0;
     {
       art::FindOneP<simb::MCTruth, sim::GeneratedParticleInfo> const truthOf(
@@ -292,6 +335,42 @@ void dune::SimChunkMerger::produce(art::Event& e)
           continue;
         }
         assns->addSingle(truth, makeParticlePtr(newIndex[k]), info.ref());
+      }
+      for (std::size_t const k : tableInputs) {
+        auto const& p = input[k];
+        checkId(p.TrackId(), label);
+        if (p.NumberTrajectoryPoints() == 0)
+          throw art::Exception(art::errors::LogicError)
+            << "SimChunkMerger: particle " << p.TrackId() << " of " << label
+            << " has no start point\n";
+        table.trackID.push_back(offsetId(p.TrackId(), offset));
+        table.pdg.push_back(p.PdgCode());
+        table.mother.push_back(p.Mother() > 0 ? offsetId(p.Mother(), offset) : 0);
+        table.x.push_back(static_cast<float>(p.Vx()));
+        table.y.push_back(static_cast<float>(p.Vy()));
+        table.z.push_back(static_cast<float>(p.Vz()));
+        table.t.push_back(p.T());
+        table.kineticEnergy.push_back(static_cast<float>(p.E() - p.Mass()));
+        int row = -1;
+        int truthParticle = -1;
+        auto const& truth = truthOf.at(k);
+        if (truth.isNull()) {
+          ++nNoTruth;
+        }
+        else {
+          auto const [it, isNew] =
+            truthRow.try_emplace(truth, static_cast<int>(table.truthTag.size()));
+          if (isNew) {
+            table.truthTag.push_back(tagOfPtr(e, truth));
+            table.truthKey.push_back(static_cast<int>(truth.key()));
+          }
+          row = it->second;
+          auto const info = truthOf.data(k);
+          if (info.isValid() && info.ref().hasGeneratedParticleIndex())
+            truthParticle = static_cast<int>(info.ref().generatedParticleIndex());
+        }
+        table.truth.push_back(row);
+        table.truthParticle.push_back(truthParticle);
       }
     }
 
@@ -319,9 +398,10 @@ void dune::SimChunkMerger::produce(art::Event& e)
 
     mf::LogInfo("SimChunkMerger")
       << label << ": offset " << offset << ", kept " << nKept << " of " << newIndex.size()
-      << " particles, " << nDeposits << " deposits, " << nAncestors << " ancestry entries, "
+      << " particles, " << tableInputs.size() << " more in the table, " << nDeposits
+      << " deposits, " << nAncestors << " ancestry entries, "
       << nSeedsMissing << " deposit ids without a particle, " << nNoTruth
-      << " kept particles without an MCTruth";
+      << " kept or table particles without an MCTruth";
   }
 
   mf::LogInfo("SimChunkMerger") << "merged " << fInputLabels.size() << " chunks into "
@@ -333,6 +413,10 @@ void dune::SimChunkMerger::produce(art::Event& e)
   e.put(std::make_unique<sim::ParticleAncestryMap>(ancestry));
   for (std::size_t j = 0; j < fInstances.size(); ++j)
     e.put(std::move(deposits[j]), fInstances[j]);
+  if (fStorePruned)
+    table.forEach([&e](char const* name, auto& column) {
+      e.put(std::make_unique<std::decay_t<decltype(column)>>(std::move(column)), name);
+    });
 }
 
 DEFINE_ART_MODULE(dune::SimChunkMerger)

@@ -11,7 +11,8 @@
 #     reads only the volTPCActive deposits unless -O on is given, so without -O it changes nothing (see the note).
 # -O  carry the energy deposits outside the active volume (volCryostat and volEnclosureTPC) to sim.root, as
 #     their own product IonAndScintOut; off by default. The particle list stays the same: a particle that
-#     deposits only outside the active volume is not stored, though the deposits keep its track id.
+#     deposits only outside the active volume is not in it, but in a small table beside it (products
+#     largeant:Pruned*, see FDSimMerge/PrunedParticles.h) under the track id its deposits keep.
 #     No later stage reads IonAndScintOut yet.
 # -s  fixed seeds for the generator, Geant4 and IonAndScint steps (NuRandomService autoIncrement, base seed N).
 #     Without -s the event seeds come from the clock (art's timestamp plugin), so every run is a different event.
@@ -215,6 +216,7 @@ EOF
     cat >> merge.fcl <<EOF
 physics.producers.largeant.EnergyDepositInstances: [ "LArG4DetectorServicevolTPCActive", "LArG4DetectorServicevolCryostat", "LArG4DetectorServicevolEnclosureTPC" ]
 physics.producers.largeant.PruneInstances: [ "LArG4DetectorServicevolTPCActive" ]
+physics.producers.largeant.StorePrunedParticles: true
 EOF
   fi
   step merge -c merge.fcl -s $in -o merged.root
@@ -255,6 +257,9 @@ source: { module_type: RootInput }
 physics: { analyzers: { check: @local::dune_sim_chunk_merge_check }  e: [ check ]  end_paths: [ e ] }
 physics.analyzers.check.DepositLabels: [ "IonAndScint" ]
 EOF
+  if [ $outdeps = on ]; then
+    echo 'physics.analyzers.check.TableDepositLabels: [ "IonAndScintOut" ]' >> check.fcl
+  fi
   # The check writes no file, so it is not a step of the grid job.
   [ -n "$write" ] && return 0
   step check -c check.fcl -s sim.root

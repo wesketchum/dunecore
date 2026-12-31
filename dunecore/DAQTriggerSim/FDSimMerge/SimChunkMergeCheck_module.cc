@@ -14,6 +14,12 @@
 // energy), a secondary whose MCTruth differs from its mother's, and an
 // energy deposit whose particle is not in the list. With FailOnError
 // the job throws at the first event that has any.
+//
+// With TableDepositLabels it also checks the table of pruned particles
+// (PrunedParticles.h): its rows are sorted, none is in the particle list,
+// every mother is in the table or the list, every primary matches the
+// generator particle it names, and every deposit of those collections has
+// its particle in the table or the list.
 ////////////////////////////////////////////////////////////////////////
 
 #include "art/Framework/Core/EDAnalyzer.h"
@@ -26,6 +32,7 @@
 #include "fhiclcpp/types/Atom.h"
 #include "fhiclcpp/types/Sequence.h"
 
+#include "dunecore/DAQTriggerSim/FDSimMerge/PrunedParticles.h"
 #include "lardataobj/Simulation/GeneratedParticleInfo.h"
 #include "lardataobj/Simulation/ParticleAncestryMap.h"
 #include "lardataobj/Simulation/SimEnergyDeposit.h"
@@ -55,6 +62,11 @@ public:
     fhicl::Sequence<art::InputTag> DepositLabels{
       fhicl::Name("DepositLabels"),
       fhicl::Comment("sim::SimEnergyDeposit collections whose track ids must be in the list")};
+    fhicl::Sequence<art::InputTag> TableDepositLabels{
+      fhicl::Name("TableDepositLabels"),
+      fhicl::Comment("sim::SimEnergyDeposit collections whose track ids must be in the list or in "
+                     "the table of pruned particles"),
+      std::vector<art::InputTag>{}};
     fhicl::Atom<bool> FailOnError{fhicl::Name("FailOnError"), true};
   };
   using Parameters = art::EDAnalyzer::Table<Config>;
@@ -66,6 +78,7 @@ public:
 private:
   art::InputTag const fParticleLabel;
   std::vector<art::InputTag> const fDepositLabels;
+  std::vector<art::InputTag> const fTableDepositLabels;
   bool const fFailOnError;
 };
 
@@ -73,6 +86,7 @@ dune::SimChunkMergeCheck::SimChunkMergeCheck(Parameters const& params)
   : EDAnalyzer{params}
   , fParticleLabel{params().ParticleLabel()}
   , fDepositLabels{params().DepositLabels()}
+  , fTableDepositLabels{params().TableDepositLabels()}
   , fFailOnError{params().FailOnError()}
 {}
 
@@ -188,6 +202,91 @@ void dune::SimChunkMergeCheck::analyze(art::Event const& e)
     std::cout << tag << "deposits " << label.encode() << " " << deposits.size() << " energy_MeV "
               << energy << " electrons " << electrons << " negative_ids " << nNegative
               << " deposits_without_particle " << nMissing << "\n";
+  }
+
+  if (!fTableDepositLabels.empty()) {
+    dune::PrunedParticleColumns table;
+    if (!dune::readPrunedParticles(e, fParticleLabel, table))
+      throw art::Exception(art::errors::ProductNotFound)
+        << "SimChunkMergeCheck: no table of pruned particles from " << fParticleLabel << "\n";
+    std::size_t const nRows = table.trackID.size();
+    std::size_t nWrongSize = 0;
+    table.forEach([&](std::string const& name, auto const& column) {
+      bool const perTruth = name == "PrunedTruthTag" || name == "PrunedTruthKey";
+      if (column.size() != (perTruth ? table.truthTag.size() : nRows)) ++nWrongSize;
+    });
+    if (nWrongSize > 0)
+      throw art::Exception(art::errors::DataCorruption)
+        << "SimChunkMergeCheck: columns of the table of pruned particles differ in length\n";
+
+    std::vector<simb::MCTruth const*> generators;
+    for (std::size_t r = 0; r < table.truthTag.size(); ++r) {
+      auto const handle = e.getHandle<std::vector<simb::MCTruth>>(art::InputTag{table.truthTag[r]});
+      auto const key = static_cast<std::size_t>(table.truthKey[r]);
+      generators.push_back(handle && key < handle->size() ? &(*handle)[key] : nullptr);
+    }
+    std::size_t nUnsorted = 0, nInList = 0, nTableMotherMissing = 0, nTablePrimaries = 0;
+    std::size_t nTableNoTruth = 0, nTableMismatch = 0, nTableEnergyDiffers = 0;
+    for (std::size_t r = 0; r < nRows; ++r) {
+      if (table.trackID[r] <= (r == 0 ? 0 : table.trackID[r - 1])) ++nUnsorted;
+      if (indexOfId.count(table.trackID[r]) != 0) ++nInList;
+      int const mother = table.mother[r];
+      if (mother != 0 && indexOfId.count(mother) == 0 && table.find(mother) < 0)
+        ++nTableMotherMissing;
+      int const t = table.truth[r];
+      if (t < 0 || t >= static_cast<int>(generators.size()) || generators[t] == nullptr) {
+        ++nTableNoTruth;
+        continue;
+      }
+      if (mother != 0) continue;
+      ++nTablePrimaries;
+      int const index = table.truthParticle[r];
+      if (index < 0 || index >= generators[t]->NParticles()) {
+        ++nTableMismatch;
+        continue;
+      }
+      // The columns are floats: good to 0.00025 cm at z = 6000 cm.
+      auto const& g = generators[t]->GetParticle(index);
+      if (g.PdgCode() != table.pdg[r] || std::abs(g.Vx() - table.x[r]) > 2e-3 ||
+          std::abs(g.Vy() - table.y[r]) > 2e-3 || std::abs(g.Vz() - table.z[r]) > 2e-3)
+        ++nTableMismatch;
+      double const kineticEnergy = g.E() - g.Mass();
+      if (std::abs(kineticEnergy - table.kineticEnergy[r]) > 1e-9 + 1e-4 * kineticEnergy)
+        ++nTableEnergyDiffers;
+    }
+    nErrors += nUnsorted + nInList + nTableMotherMissing + nTableNoTruth + nTableMismatch;
+    std::cout << tag << "table_rows " << nRows << " primaries " << nTablePrimaries
+              << " truth_products " << generators.size() << " unsorted " << nUnsorted
+              << " also_in_list " << nInList << " mothers_not_found " << nTableMotherMissing
+              << " without_truth " << nTableNoTruth << " primaries_not_matching_generator "
+              << nTableMismatch << " kinetic_energy_differs " << nTableEnergyDiffers << "\n";
+
+    std::unordered_set<int> idsInList, idsInTable;
+    for (auto const& label : fTableDepositLabels) {
+      auto const& deposits = e.getProduct<std::vector<sim::SimEnergyDeposit>>(label);
+      std::size_t nList = 0, nTable = 0, nMissing = 0;
+      for (auto const& d : deposits) {
+        if (d.TrackID() == sim::NoParticleId) continue;
+        int const id = std::abs(d.TrackID());
+        if (indexOfId.count(id) != 0) {
+          ++nList;
+          idsInList.insert(id);
+        }
+        else if (table.find(id) >= 0) {
+          ++nTable;
+          idsInTable.insert(id);
+        }
+        else {
+          ++nMissing;
+        }
+      }
+      nErrors += nMissing;
+      std::cout << tag << "table_deposits " << label.encode() << " " << deposits.size()
+                << " particle_in_list " << nList << " particle_in_table " << nTable
+                << " particle_in_neither " << nMissing << "\n";
+    }
+    std::cout << tag << "table_deposit_track_ids in_list " << idsInList.size() << " in_table "
+              << idsInTable.size() << "\n";
   }
 
   // How many particles lead to a deposit: the deposit makers and their ancestors.
