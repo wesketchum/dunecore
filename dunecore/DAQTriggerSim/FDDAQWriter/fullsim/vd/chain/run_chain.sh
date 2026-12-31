@@ -17,8 +17,9 @@
 # -L  argon light from this photon library instead of the semi-analytical model (optical stage): the folded
 #     library of the full detector, whose grid and folding are set in photon_library_lar33_28.fcl. With -O on
 #     the light of the outside deposits is simulated too. Not with -l, and not yet with -w.
-# -X  xenon light (semi-analytical, active volume only): off by default. The argon efficiencies are those of
-#     the release for 10 ppm of xenon with -X on and off.
+# -X  xenon light (semi-analytical, active volume only): off by default. With -X on the argon efficiencies
+#     are the release's for 10 ppm of xenon (0.65 of all argon light, 0.31 of that for slow light); with -X off
+#     they are those of pure argon, without either factor.
 # -s  fixed seeds for the generator, Geant4 and IonAndScint steps (NuRandomService autoIncrement, base seed N).
 #     Without -s the event seeds come from the clock (art's timestamp plugin), so every run is a different event.
 # -V  the detector geometry of every step: lar33_28 (the default) is the corrected one, 33 cm of liquid
@@ -544,7 +545,9 @@ EOF
   # late-light rule; slow argon light: the release's late-light factor 0.31 applied to all of it.
   # SIPMOpSensorSim adds dark noise to every detector with a record in its input, so only the
   # first module, on the largest collection, has it.
-  local sipms
+  # Those are for argon with 10 ppm of xenon; without xenon light (-X off) argon has neither factor.
+  local sipms fast=0.65 slow=0.2015 late=""
+  [ $xenon = off ] && { fast=1.0; slow=1.0; late=1.0; }
   for k in $(seq 0 $((pdgroups - 1))); do
     tag=optdet$k
     cat > $tag.fcl <<EOF
@@ -556,16 +559,16 @@ physics.producers: { opdigi10ppmG$k: @local::standard_vddaphne_xe10ppm }
 EOF
     sipms=""
     if [ $latelight = 1 ]; then
-      sipm_config $tag.fcl sipmAr10ppmG$k "PDFastSimAr:g$k" ar ""
+      sipm_config $tag.fcl sipmAr10ppmG$k "PDFastSimAr:g$k" ar "$late"
     elif [ -z "$library" ]; then
-      sipm_config $tag.fcl sipmArSlowG$k "PDFastSimAr:g${k}Slow" ar 0.2015
-      sipm_config $tag.fcl sipmArFastG$k "PDFastSimAr:g${k}Fast" ar 0.65
+      sipm_config $tag.fcl sipmArSlowG$k "PDFastSimAr:g${k}Slow" ar $slow
+      sipm_config $tag.fcl sipmArFastG$k "PDFastSimAr:g${k}Fast" ar $fast
     else
-      sipm_config $tag.fcl sipmArSlowG$k "PDFastSimArSlowG$k" ar 0.2015
-      sipm_config $tag.fcl sipmArFastG$k "PDFastSimArFastG$k" ar 0.65
+      sipm_config $tag.fcl sipmArSlowG$k "PDFastSimArSlowG$k" ar $slow
+      sipm_config $tag.fcl sipmArFastG$k "PDFastSimArFastG$k" ar $fast
       if [ $outdeps = on ]; then
-        sipm_config $tag.fcl sipmArSlowOutG$k "PDFastSimArSlowOutG$k" ar 0.2015
-        sipm_config $tag.fcl sipmArFastOutG$k "PDFastSimArFastOutG$k" ar 0.65
+        sipm_config $tag.fcl sipmArSlowOutG$k "PDFastSimArSlowOutG$k" ar $slow
+        sipm_config $tag.fcl sipmArFastOutG$k "PDFastSimArFastOutG$k" ar $fast
       fi
     fi
     [ $xenon = on ] && sipm_config $tag.fcl sipmXe10ppmG$k "PDFastSimXe:g$k" xe ""
