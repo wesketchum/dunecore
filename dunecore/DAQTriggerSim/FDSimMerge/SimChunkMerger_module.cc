@@ -26,6 +26,10 @@
 // that were pruned (simb::MCParticle already allows daughters that are
 // not in the particle list).
 //
+// With PruneInstances only the deposits of the instances named there decide
+// which particles are kept. Deposits of the other instances are merged all
+// the same, and the particle their track id names may not be stored.
+//
 // With ReleaseInputs: true each input product is dropped from memory as
 // soon as it has been merged, so the peak is the merged products plus
 // one chunk. This only works for products read from the input file.
@@ -51,6 +55,7 @@
 #include "nusimdata/SimulationBase/MCParticle.h"
 #include "nusimdata/SimulationBase/MCTruth.h"
 
+#include <algorithm>
 #include <cstdlib>
 #include <limits>
 #include <map>
@@ -83,6 +88,10 @@ public:
       fhicl::Name("Prune"),
       fhicl::Comment("Keep only particles that are ancestors of a merged energy deposit"),
       true};
+    fhicl::Sequence<std::string> PruneInstances{
+      fhicl::Name("PruneInstances"),
+      fhicl::Comment("Energy deposit instances that decide which particles Prune keeps (empty: all)"),
+      std::vector<std::string>{}};
     fhicl::Atom<bool> ReleaseInputs{
       fhicl::Name("ReleaseInputs"),
       fhicl::Comment("Drop each input product from memory once it is merged"),
@@ -104,6 +113,7 @@ private:
   std::vector<std::string> const fInstances;
   bool const fPrune;
   bool const fRelease;
+  std::vector<bool> fKeepsParticles; // for each of fInstances: its deposits keep their particles
 
   int offsetId(int id, int offset) const;
   void checkId(int id, std::string const& label) const;
@@ -130,6 +140,17 @@ dune::SimChunkMerger::SimChunkMerger(Parameters const& params)
   if (fPrune && fInstances.empty())
     throw art::Exception(art::errors::Configuration)
       << "SimChunkMerger: Prune needs at least one energy deposit instance\n";
+
+  auto const pruneInstances = params().PruneInstances();
+  for (auto const& instance : pruneInstances)
+    if (std::find(fInstances.begin(), fInstances.end(), instance) == fInstances.end())
+      throw art::Exception(art::errors::Configuration)
+        << "SimChunkMerger: " << instance
+        << " in PruneInstances is not one of EnergyDepositInstances\n";
+  for (auto const& instance : fInstances)
+    fKeepsParticles.push_back(
+      pruneInstances.empty() ||
+      std::find(pruneInstances.begin(), pruneInstances.end(), instance) != pruneInstances.end());
 
   for (auto const& label : fInputLabels) {
     consumes<Particles>(label);
@@ -202,7 +223,7 @@ void dune::SimChunkMerger::produce(art::Event& e)
                          offsetId(d.TrackID(), offset),
                          d.PdgCode(),
                          offsetId(d.OrigTrackID(), offset));
-        if (fPrune && d.TrackID() != 0 && d.TrackID() != sim::NoParticleId)
+        if (fPrune && fKeepsParticles[j] && d.TrackID() != 0 && d.TrackID() != sim::NoParticleId)
           seeds.insert(std::abs(d.TrackID()));
       }
       nDeposits += handle->size();

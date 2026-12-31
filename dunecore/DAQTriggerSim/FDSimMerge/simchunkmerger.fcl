@@ -10,6 +10,7 @@ dune_sim_chunk_merger:
   TrackIDOffsetStep:      10000000
   EnergyDepositInstances: [ "LArG4DetectorServicevolTPCActive" ]
   Prune:                  true
+  PruneInstances:         []   # deposits that decide which particles are kept; empty: all merged ones
   ReleaseInputs:          true
 }
 
