@@ -1,0 +1,31 @@
+# The folded argon photon library of the full detector (geometry lar33_28), read through
+# PhotonVisibilityService. Include it after the services. The library file is photon_library.root on
+# FW_SEARCH_PATH; run_chain.sh -L links it into the run directory.
+# The grid and the folding are those the library was built and merged with. The last four of the 125
+# x columns are not places: they hold the side of a column that an anode plate or the cathode cuts in
+# two, and ColumnSplits says which positions read them. Interpolate must stay false for that.
+services.PhotonVisibilityService: {
+  LibraryFile: "photon_library.root"
+  DoNotLoadLibrary: false
+  UseCryoBoundary: false
+  Interpolate: false
+  XMin: -756.65  XMax: 805.85  NX: 125
+  YMin: -760  YMax: 760  NY: 152
+  ZMin: 0  ZMax: 1314.8960  NZ: 132
+  # two timing parameters per entry: mean and rms of log(delay / ns), used by PDFastSimPVS (TimeFromLibrary)
+  ParametrisedTimePropagation: true
+  ParametrisedTimePropagationNParameters: 2
+  ParametrisedTimePropagationFittedFormula: ""
+  ParametrisedTimePropagationMaxRange: 2000
+  Mapping: {
+    tool_type: "PhotonMappingFoldedTransformations"
+    Period: 298.84  CellZ0: 0  RotationZ: 5976.8  EndPeriods: 3  EndShellZMin: -119.5360
+    LibraryZMin: 0  RelativePeriods: 3  ReferencePeriod: 9
+    ColumnSplits: [
+      # behind the lower anode plate, behind the upper anode plate, the two halves of the cathode
+      { XMin: -656.65  XMax: -644.15  YMin: -670  YMax: 670  ZLibMax: 1195.36  Split: -652.005  LowShift: 1412.5  HighShift: 0 },
+      { XMin: 643.35  XMax: 655.85  YMin: -670  YMax: 670  ZLibMax: 1195.36  Split: 652.165  LowShift: 0  HighShift: 125 },
+      { XMin: -6.65  XMax: 5.85  YMin: -670  YMax: 670  ZLibMax: 1195.36  Split: 0.08  LowShift: 787.5  HighShift: 800 }
+    ]
+  }
+}

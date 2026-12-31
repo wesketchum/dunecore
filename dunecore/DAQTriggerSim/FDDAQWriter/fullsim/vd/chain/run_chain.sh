@@ -3,7 +3,7 @@
 # chain of lar processes that each stay well under 2 GB.
 #
 #   run_chain.sh [-V geometry] [-F on|off] [-O on|off] [-s seed] [-g generator fcl] [-a anodes per Wire-Cell step] [-n number of anodes]
-#                [-p photon detector groups] [-w grid spec name] stage [stage ...]
+#                [-p photon detector groups] [-L photon library] [-X on|off] [-w grid spec name] stage [stage ...]
 #
 # -F  the field outside the active volume in IonAndScint (larsim OutsideField: Formula, CageMargin 2.8 cm,
 #     MaxField 1 kV/cm): on by default with -V lar33_28, off with -V v6 (so old samples are reproduced) and
@@ -13,7 +13,12 @@
 #     their own product IonAndScintOut; off by default. The particle list stays the same: a particle that
 #     deposits only outside the active volume is not in it, but in a small table beside it (products
 #     largeant:Pruned*, see FDSimMerge/PrunedParticles.h) under the track id its deposits keep.
-#     No later stage reads IonAndScintOut yet.
+#     The optical stage reads IonAndScintOut only with -L.
+# -L  argon light from this photon library instead of the semi-analytical model (optical stage): the folded
+#     library of the full detector, whose grid and folding are set in photon_library_lar33_28.fcl. With -O on
+#     the light of the outside deposits is simulated too. Not with -l, and not yet with -w.
+# -X  xenon light (semi-analytical, active volume only): off by default. The argon efficiencies are those of
+#     the release for 10 ppm of xenon with -X on and off.
 # -s  fixed seeds for the generator, Geant4 and IonAndScint steps (NuRandomService autoIncrement, base seed N).
 #     Without -s the event seeds come from the clock (art's timestamp plugin), so every run is a different event.
 # -V  the detector geometry of every step: lar33_28 (the default) is the corrected one, 33 cm of liquid
@@ -49,9 +54,13 @@
 #   optical  photon simulation of the TPC active volume on sim.root, in groups of optical
 #         detectors: -p groups of consecutive detector numbers (default 6), or -G FILE with one
 #         group per line (detector numbers and ranges a-b, separated by spaces; every detector
-#         once). Argon and xenon light with PDFastSimPARGroup (the release's semi-analytical
-#         model, one group per step), then per group the SiPM response and the digitiser (the
-#         release's detsim modules).
+#         once). Argon light (and xenon light with -X on) with PDFastSimPARGroup (the release's
+#         semi-analytical model, one group per step), then per group the SiPM response and the
+#         digitiser (the release's detsim modules). Dark noise is added once per detector.
+#         With -L argon light comes from PDFastSimPVS and the library, by default in the 16 groups
+#         of optical_groups16.txt (chosen so that a group needs few library channels), one step for
+#         the active volume and with -O on one for the deposits outside it. The arrival times are
+#         the library's too. The digitiser of a group adds up all its light before it triggers.
 #         Argon light is stored as fast and slow light separately (SplitComponents) and each
 #         gets its own SiPM step with a fixed efficiency (Correction 0.65 fast, 0.65 x 0.31 =
 #         0.2015 slow) instead of the release's "late light" rule, which takes everything more
@@ -61,9 +70,11 @@
 #            sim::OpDetBacktrackerRecord (PDFastSimAr:g<k>Fast and :g<k>Slow, or :g<k> with -l;
 #            PDFastSimXe:g<k>), sim::OpDetDivRec (sipmArFastG<k>, sipmArSlowG<k>, or
 #            sipmAr10ppmG<k> with -l; sipmXe10ppmG<k>) and raw::OpDetWaveform (opdigi10ppmG<k>).
+#            With -L the argon light is PDFastSimArFastG<k> and PDFastSimArSlowG<k>, and
+#            PDFastSimArFastOutG<k> and PDFastSimArSlowOutG<k> from outside (SiPM: sipmAr...G<k>).
 #            Run it before raw or wire (run_chain.sh sim optical raw) to have both in one file.
-#            Not simulated: light from outside the active volume (the release's photon-library
-#            modules, which are made for the 1x8x14 geometry).
+#            Not simulated without -L and -O on: light from outside the active volume (the
+#            release's photon-library modules are made for the 1x8x14 geometry).
 #
 # Every step reads the output of the step before it as its primary input. art then copies
 # the earlier products to the new file without loading them (fast cloning), so a step holds
@@ -80,8 +91,10 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 VD=$(dirname "$HERE")
 per_step=""
 nanodes=320
-pdgroups=6
+pdgroups=""
 groupfile=""
+library=""
+xenon=off
 latelight=0
 gen=gen_nu.fcl
 geometry=lar33_28
@@ -89,8 +102,8 @@ outfield=""
 outdeps=off
 seed=""
 write=""
-usage="usage: run_chain.sh [-V lar33_28|v6] [-F on|off] [-O on|off] [-s seed] [-g generator fcl] [-a anodes per step] [-n anodes] [-p photon detector groups | -G group file] [-l] [-w grid spec name] sim|optical|raw|wire ..."
-while getopts "a:n:g:p:G:lw:V:F:O:s:" opt; do
+usage="usage: run_chain.sh [-V lar33_28|v6] [-F on|off] [-O on|off] [-s seed] [-g generator fcl] [-a anodes per step] [-n anodes] [-p photon detector groups | -G group file] [-l] [-L photon library] [-X on|off] [-w grid spec name] sim|optical|raw|wire ..."
+while getopts "a:n:g:p:G:lL:X:w:V:F:O:s:" opt; do
   case $opt in
     V) geometry=$OPTARG ;;
     F) outfield=$OPTARG ;;
@@ -102,6 +115,8 @@ while getopts "a:n:g:p:G:lw:V:F:O:s:" opt; do
     p) pdgroups=$OPTARG ;;
     G) groupfile=$OPTARG ;;
     l) latelight=1 ;;
+    L) library=$OPTARG ;;
+    X) xenon=$OPTARG ;;
     w) write=$OPTARG ;;
     *) echo "$usage"; exit 2 ;;
   esac
@@ -119,6 +134,16 @@ esac
 if [ -z "$outfield" ]; then [ "$geometry" = v6 ] && outfield=off || outfield=on; fi
 case $outfield in on | off) ;; *) echo "run_chain.sh: -F on or off"; exit 2 ;; esac
 case $outdeps in on | off) ;; *) echo "run_chain.sh: -O on or off"; exit 2 ;; esac
+case $xenon in on | off) ;; *) echo "run_chain.sh: -X on or off"; exit 2 ;; esac
+if [ -n "$library" ]; then
+  [ -f "$library" ] || { echo "run_chain.sh: no photon library $library"; exit 2; }
+  [ "$geometry" = lar33_28 ] || { echo "run_chain.sh: -L needs -V lar33_28, the geometry of the library"; exit 2; }
+  [ $latelight = 0 ] || { echo "run_chain.sh: -L and -l do not go together"; exit 2; }
+  [ -z "$write" ] || { echo "run_chain.sh: -L is not ready for -w"; exit 2; }
+  library=$(readlink -f "$library")
+  [ -n "$pdgroups$groupfile" ] || groupfile=$HERE/optical_groups16.txt
+fi
+pdgroups=${pdgroups:-6}
 seedline=""
 [ -n "$seed" ] && seedline="services.NuRandomService: { policy: \"autoIncrement\"  baseSeed: $seed  checkRange: false }"
 geomg4=geom_$geometry.fcl         # steps with the generators or Geant4 (also LArG4Detector)
@@ -367,6 +392,22 @@ EOF
   root -l -b -q "$HERE/branch_sizes.C(\"event_$mode.root\")" 2>&1 | grep SIZES | tee -a chain_summary.txt
 }
 
+sipm_config() { # sipm_config <fcl> <module label> <input tag> ar|xe <efficiency Correction, or "" for the release's rule>
+  cat >> $1 <<EOF
+physics.producers.$2: @local::dunefdvd_xarapuca_$4_xe10ppm
+physics.producers.$2.InputTag: "$3"
+EOF
+  if [ -n "$5" ]; then
+    cat >> $1 <<EOF
+physics.producers.$2.Correction: $5
+physics.producers.$2.LateLightCorrection: @erase
+physics.producers.$2.LateLightBoundary: @erase
+EOF
+  fi
+  [ -n "$sipms" ] && echo "physics.producers.$2.DarkNoiseRate: 0" >> $1
+  sipms="$sipms${sipms:+ }$2"
+}
+
 # Optical detectors of dunevd10kt (geo::GeometryCore::NOpDets() with the full geometry).
 nopdets=672
 
@@ -420,9 +461,62 @@ EOF
     && [ "$(echo "$all" | head -1)" -eq 0 ] && [ "$(echo "$all" | tail -1)" -eq $((nopdets - 1)) ] \
     || { echo "run_chain.sh: the optical detector groups must hold detectors 0 to $((nopdets - 1)) once each"; exit 2; }
   if [ $latelight = 1 ]; then split=false; else split=true; fi
-  # Light: every step simulates all detectors with the same random numbers (seeded from the
-  # event and BaseSeed) and stores only its group, so the groups together are one simulation.
-  for species in ar xe; do
+  # Argon light from the library: fast and slow light, inside and (with -O on) outside deposits.
+  # The library is found on FW_SEARCH_PATH, which starts with this directory.
+  local where W shift seeds species_list=ar
+  if [ -n "$library" ]; then
+    species_list=""
+    ln -sfn "$library" photon_library.root
+    for k in $(seq 0 $((pdgroups - 1))); do
+      for where in in out; do
+        if [ $where = in ]; then W=""; shift=0; else W=Out; shift=10; [ $outdeps = on ] || continue; fi
+        tag=optlib$k$where
+        # Without -s the seeds come from the event, the process name and the module label.
+        seeds=""
+        [ -n "$seed" ] && seeds="services.NuRandomService: { policy: \"autoIncrement\"  baseSeed: $((seed + 100000 + 20 * k + shift))  checkRange: false }"
+        cat > $tag.fcl <<EOF
+#include "standard_g4_dunevd10kt.fcl"
+#include "optical_services.fcl"
+#include "photon_library_lar33_28.fcl"
+$seeds
+process_name: OptLib$k$where
+# only the library channels this group needs are loaded
+services.PhotonVisibilityService.Mapping.OpDetList: [ ${groups[$k]} ]
+physics.producers: {
+  PDFastSimArFast${W}G$k: @local::standard_pdfastsim_pvs
+  PDFastSimArSlow${W}G$k: @local::standard_pdfastsim_pvs
+}
+physics.producers.PDFastSimArFast${W}G$k: {
+  @table::physics.producers.PDFastSimArFast${W}G$k
+  SimulationLabel: "IonAndScint$W"
+  ScintTimeTool: @local::dunevd_pdfastsim_par_ar.ScintTimeTool
+  DoFastComponent: true
+  DoSlowComponent: false
+  IncludePropTime: false
+  TimeFromLibrary: true
+  LibraryGroupVelocity: 13.0
+  OpDetList: [ ${groups[$k]} ]
+}
+physics.producers.PDFastSimArSlow${W}G$k: {
+  @table::physics.producers.PDFastSimArFast${W}G$k
+  DoFastComponent: false
+  DoSlowComponent: true
+}
+physics.simulate: [ PDFastSimArFast${W}G$k, PDFastSimArSlow${W}G$k ]
+source.saveMemoryObjectThreshold: 0
+outputs.out1.saveMemoryObjectThreshold: 0
+EOF
+        step $tag -c $tag.fcl -s $in -o $tag.root
+        [ $in != sim.root ] && rm -f $in
+        in=$tag.root
+      done
+    done
+  fi
+  [ $xenon = on ] && species_list="$species_list xe"
+  # Light from the semi-analytical model: every step simulates all detectors with the same random
+  # numbers (seeded from the event and BaseSeed) and stores only its group, so the groups together
+  # are one simulation.
+  for species in $species_list; do
     if [ $species = ar ]; then S=Ar; else S=Xe; fi
     for k in $(seq 0 $((pdgroups - 1))); do
       tag=opt$species$k
@@ -445,53 +539,42 @@ EOF
     done
   done
   # SiPM response and digitiser, one group per step: the release's sipmAr10ppm, sipmXe10ppm
-  # and opdigi10ppm (workflow_detsim_dunevd10kt.fcl) on that group's collections; with the
-  # split argon light, two argon SiPM steps (fast and slow) with fixed efficiencies.
+  # and opdigi10ppm (workflow_detsim_dunevd10kt.fcl) on that group's collections, one SiPM module
+  # per collection. Fast argon light: the release's efficiency (QE 0.027 x Correction 0.65), no
+  # late-light rule; slow argon light: the release's late-light factor 0.31 applied to all of it.
+  # SIPMOpSensorSim adds dark noise to every detector with a record in its input, so only the
+  # first module, on the largest collection, has it.
+  local sipms
   for k in $(seq 0 $((pdgroups - 1))); do
     tag=optdet$k
+    cat > $tag.fcl <<EOF
+#include "workflow_detsim_dunevd10kt.fcl"
+#include "standard_g4_dunevd10kt.fcl"
+#include "optical_services.fcl"
+process_name: OptDet$k
+physics.producers: { opdigi10ppmG$k: @local::standard_vddaphne_xe10ppm }
+EOF
+    sipms=""
     if [ $latelight = 1 ]; then
-    cat > $tag.fcl <<EOF
-#include "workflow_detsim_dunevd10kt.fcl"
-#include "standard_g4_dunevd10kt.fcl"
-#include "optical_services.fcl"
-process_name: OptDet$k
-physics.producers: {
-  sipmAr10ppmG$k: @local::dunefdvd_xarapuca_ar_xe10ppm
-  sipmXe10ppmG$k: @local::dunefdvd_xarapuca_xe_xe10ppm
-  opdigi10ppmG$k: @local::standard_vddaphne_xe10ppm
-}
-physics.producers.sipmAr10ppmG$k.InputTag: "PDFastSimAr:g$k"
-physics.producers.sipmXe10ppmG$k.InputTag: "PDFastSimXe:g$k"
-physics.producers.opdigi10ppmG$k.InputTags: [ "sipmAr10ppmG$k", "sipmXe10ppmG$k" ]
-physics.simulate: [ sipmAr10ppmG$k, sipmXe10ppmG$k, opdigi10ppmG$k ]
-EOF
+      sipm_config $tag.fcl sipmAr10ppmG$k "PDFastSimAr:g$k" ar ""
+    elif [ -z "$library" ]; then
+      sipm_config $tag.fcl sipmArSlowG$k "PDFastSimAr:g${k}Slow" ar 0.2015
+      sipm_config $tag.fcl sipmArFastG$k "PDFastSimAr:g${k}Fast" ar 0.65
     else
-    cat > $tag.fcl <<EOF
-#include "workflow_detsim_dunevd10kt.fcl"
-#include "standard_g4_dunevd10kt.fcl"
-#include "optical_services.fcl"
-process_name: OptDet$k
-physics.producers: {
-  sipmArFastG$k: @local::dunefdvd_xarapuca_ar_xe10ppm
-  sipmXe10ppmG$k: @local::dunefdvd_xarapuca_xe_xe10ppm
-  opdigi10ppmG$k: @local::standard_vddaphne_xe10ppm
-}
-# fast argon light: the release's efficiency (QE 0.027 x Correction 0.65), no late-light rule
-physics.producers.sipmArFastG$k.InputTag: "PDFastSimAr:g${k}Fast"
-physics.producers.sipmArFastG$k.Correction: 0.65
-physics.producers.sipmArFastG$k.LateLightCorrection: @erase
-physics.producers.sipmArFastG$k.LateLightBoundary: @erase
-# slow argon light: the release's late-light factor 0.31 applied to all of it
-physics.producers.sipmArSlowG$k: @local::physics.producers.sipmArFastG$k
-physics.producers.sipmArSlowG$k.InputTag: "PDFastSimAr:g${k}Slow"
-physics.producers.sipmArSlowG$k.Correction: 0.2015
-physics.producers.sipmXe10ppmG$k.InputTag: "PDFastSimXe:g$k"
-physics.producers.opdigi10ppmG$k.InputTags: [ "sipmArFastG$k", "sipmArSlowG$k", "sipmXe10ppmG$k" ]
-physics.simulate: [ sipmArFastG$k, sipmArSlowG$k, sipmXe10ppmG$k, opdigi10ppmG$k ]
-EOF
+      sipm_config $tag.fcl sipmArSlowG$k "PDFastSimArSlowG$k" ar 0.2015
+      sipm_config $tag.fcl sipmArFastG$k "PDFastSimArFastG$k" ar 0.65
+      if [ $outdeps = on ]; then
+        sipm_config $tag.fcl sipmArSlowOutG$k "PDFastSimArSlowOutG$k" ar 0.2015
+        sipm_config $tag.fcl sipmArFastOutG$k "PDFastSimArFastOutG$k" ar 0.65
+      fi
     fi
+    [ $xenon = on ] && sipm_config $tag.fcl sipmXe10ppmG$k "PDFastSimXe:g$k" xe ""
+    cat >> $tag.fcl <<EOF
+physics.producers.opdigi10ppmG$k.InputTags: [ $(quoted $sipms) ]
+physics.simulate: [ ${sipms// /, }, opdigi10ppmG$k ]
+EOF
     step $tag -c $tag.fcl -s $in -o $tag.root
-    rm -f $in
+    [ $in != sim.root ] && rm -f $in
     in=$tag.root
   done
   [ -n "$write" ] && return 0
@@ -500,7 +583,7 @@ EOF
   root -l -b -q "$HERE/branch_sizes.C(\"sim.root\")" 2>&1 | grep SIZES | tee -a chain_summary.txt
 }
 
-echo "== geometry $geometry (generator $genfcl, planes $radfcl, GDML names from $geomg4 / $geomgeo); outside field $outfield; outside deposits $outdeps; seeds ${seed:-from the clock}" | tee -a chain_summary.txt
+echo "== geometry $geometry (generator $genfcl, planes $radfcl, GDML names from $geomg4 / $geomgeo); outside field $outfield; outside deposits $outdeps; photon library ${library:-none}; xenon $xenon; seeds ${seed:-from the clock}" | tee -a chain_summary.txt
 for stage in "$@"; do
   echo "== stage $stage  $(date '+%Y-%m-%d %H:%M:%S')" | tee -a chain_summary.txt
   case $stage in
